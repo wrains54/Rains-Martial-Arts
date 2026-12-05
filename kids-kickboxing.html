@@ -116,12 +116,12 @@
           <div class="prog-sched-row">
             <span class="prog-sched-dot"></span>
             <span class="prog-sched-day">Tuesday</span>
-            <span class="prog-sched-time">5:30 to 6:30 PM</span>
+            <span class="prog-sched-time">6:30 to 7:30 PM</span>
           </div>
           <div class="prog-sched-row">
             <span class="prog-sched-dot"></span>
             <span class="prog-sched-day">Thursday</span>
-            <span class="prog-sched-time">5:30 to 6:30 PM</span>
+            <span class="prog-sched-time">6:30 to 7:30 PM</span>
           </div>
         </div>
       </div>
@@ -204,7 +204,7 @@
     document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
     const ffor=document.getElementById('ffor'),cnw=document.getElementById('childNameWrap'),caw=document.getElementById('childAgeWrap'),fsn=document.getElementById('fsname'),fsa=document.getElementById('fsage');
     ffor.addEventListener('change',function(){var c=ffor.value==='My Child';cnw.style.display=c?'block':'none';caw.style.display=c?'block':'none';fsn.required=c;fsa.required=c;});
-    const SCHED={'Young Warriors':[{day:1,time:'5:45 PM',label:'Monday, 5:45 to 6:15 PM'},{day:3,time:'5:45 PM',label:'Wednesday, 5:45 to 6:15 PM'}],'Kids Karate':[{day:1,time:'4:30 PM',label:'Monday, 4:30 to 5:30 PM'},{day:3,time:'4:30 PM',label:'Wednesday, 4:30 to 5:30 PM'}],'Kids Kickboxing':[{day:2,time:'5:30 PM',label:'Tuesday, 5:30 to 6:30 PM'},{day:4,time:'5:30 PM',label:'Thursday, 5:30 to 6:30 PM'}],"Women's Kickboxing":[{day:1,time:'6:30 PM',label:'Monday, 6:30 to 7:30 PM'},{day:3,time:'6:30 PM',label:'Wednesday, 6:30 to 7:30 PM'}],'Karate (All Ages)':[{day:2,time:'6:30 PM',label:'Tuesday, 6:30 to 7:30 PM'},{day:4,time:'6:30 PM',label:'Thursday, 6:30 to 7:30 PM'}],'Adult Kickboxing':[{day:1,time:'7:30 PM',label:'Monday, 7:30 to 8:30 PM'},{day:2,time:'7:30 PM',label:'Tuesday, 7:30 to 8:30 PM'},{day:3,time:'7:30 PM',label:'Wednesday, 7:30 to 8:30 PM'},{day:4,time:'7:30 PM',label:'Thursday, 7:30 to 8:30 PM'}],'Private Lessons':[{day:null,time:null,label:'Contact us to schedule'}],'Fight Night':[{day:5,time:'7:00 PM',label:'Friday, 7:00 to 9:00 PM'}]};
+    const SCHED={'Young Warriors':[{day:1,time:'5:45 PM',label:'Monday, 5:45 to 6:15 PM'},{day:3,time:'5:45 PM',label:'Wednesday, 5:45 to 6:15 PM'}],'Kids Karate':[{day:1,time:'4:30 PM',label:'Monday, 4:30 to 5:30 PM'},{day:3,time:'4:30 PM',label:'Wednesday, 4:30 to 5:30 PM'}],'Kids Kickboxing':[{day:2,time:'6:30 PM',label:'Tuesday, 6:30 to 7:30 PM'},{day:4,time:'6:30 PM',label:'Thursday, 6:30 to 7:30 PM'}],"Women's Kickboxing":[{day:1,time:'6:30 PM',label:'Monday, 6:30 to 7:30 PM'},{day:3,time:'6:30 PM',label:'Wednesday, 6:30 to 7:30 PM'}],'Karate (All Ages)':[{day:2,time:'5:30 PM',label:'Tuesday, 5:30 to 6:30 PM'},{day:4,time:'5:30 PM',label:'Thursday, 5:30 to 6:30 PM'}],'Adult Kickboxing':[{day:1,time:'7:30 PM',label:'Monday, 7:30 to 8:30 PM'},{day:2,time:'7:30 PM',label:'Tuesday, 7:30 to 8:30 PM'},{day:3,time:'7:30 PM',label:'Wednesday, 7:30 to 8:30 PM'},{day:4,time:'7:30 PM',label:'Thursday, 7:30 to 8:30 PM'}],'Private Lessons':[{day:null,time:null,label:'Contact us to schedule'}],'Fight Night':[{day:5,time:'7:00 PM',label:'Friday, 7:00 to 9:00 PM'}]};
     function pt(t){var p=t.split(' '),c=p[0].split(':'),m=p[1],h=+c[0],mn=+c[1];if(m==='PM'&&h!==12)h+=12;if(m==='AM'&&h===12)h=0;return{h:h,m:mn};}
     function nxt(s,n){var now=new Date(),res=[],d=new Date(now),t=0;d.setHours(0,0,0,0);while(res.length<n&&t<60){var dw=d.getDay();s.forEach(function(x){if(x.day===dw){var nd=new Date(d),p=pt(x.time);nd.setHours(p.h,p.m,0,0);if(nd>now)res.push(d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' · '+x.label);}});d.setDate(d.getDate()+1);t++;}return res.slice(0,n);}
     const fc=document.getElementById('fclass'),ft=document.getElementById('ftime');
