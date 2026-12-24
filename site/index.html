@@ -142,9 +142,9 @@ body.white{background:#fff}
 @media(max-width:560px){.bgs{grid-template-columns:repeat(3,1fr)}}
 
 /* black belts: name embroidered on a taller belt */
-.tile .belt.sewn,#grid .tile .belt.sewn{height:32px}#grid .tile.bb,.tile.bb{padding-bottom:38px}#grid .tile.bb .em{font-size:calc(var(--em)*1.15)}
-#grid.large .tile .belt.sewn{height:40px}#grid.large .tile.bb{padding-bottom:46px}
-.sewn svg{position:absolute;inset:0;width:100%;height:100%}.sewn text{font:700 14px Barlow,sans-serif;letter-spacing:.07em;stroke-width:.3;paint-order:stroke}
+.tile .belt.sewn,#grid .tile .belt.sewn{height:26px}#grid .tile.bb,.tile.bb{padding-bottom:32px}#grid .tile.bb .em{font-size:calc(var(--em)*1.15)}
+#grid.large .tile .belt.sewn{height:32px}#grid.large .tile.bb{padding-bottom:38px}
+.sewn svg{position:absolute;inset:0;width:100%;height:100%}.sewn text{font:700 13px Barlow,sans-serif;letter-spacing:.07em;stroke-width:.3;paint-order:stroke}
 .ths{display:grid;grid-template-columns:repeat(10,1fr);gap:9px}.ths button{aspect-ratio:1;border-radius:50%}.ths button[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:560px){.ths{grid-template-columns:repeat(5,1fr)}}
 
@@ -153,6 +153,8 @@ body.white{background:#fff}
 #home>img{width:min(600px,74vw,calc((100vh - var(--tick,0px)) * .74))}#home{padding:20px 24px 30px;gap:clamp(24px,5.5vh,72px)}
 
 body.noticker header{padding-top:calc(12px + var(--drop,0px))}body.noticker .gear:not(.light){top:calc(17px + var(--drop,0px))}
+
+.gapr{display:flex;gap:10px;align-items:center;max-width:520px;padding:10px 0;border-bottom:1px solid var(--line)}.gapr span{flex:1;font-size:17px;font-weight:600}.gapr small{display:block;color:var(--mute);font-size:15px;font-weight:500;margin-top:2px}.gapr .btn{min-width:92px}
 </style></head><body><div class="ticker" id="ticker" hidden></div>
 <main id="home"><img src="logo-home.png" alt="Rains Martial Arts" width="1433" height="966"><div class="pair"><figure><button class="slab red" id="bcheck"><b>Check in</b></button><figcaption id="hsub"></figcaption></figure><figure><button class="slab" id="bnew"><b>New member</b></button><figcaption>First time here? Sign the waiver</figcaption></figure></div></main>
 <div id="waiver" hidden><div class="wbar"><h1>New member waiver</h1><a href="https://docs.google.com/forms/d/e/1FAIpQLSeLdhzmApSAMucKtEJwxGw4sC4qHzzOjAY1eor9z64eTN3LDg/viewform" target="_blank" rel="noopener">Form not loading?</a><button id="wdone">Back to home</button></div><div id="wframe"></div></div>
@@ -257,8 +259,7 @@ function idle(){clearTimeout(idleT);if(screen==='check')idleT=setTimeout(()=>{if
 /* ───────── Scrolling text ───────── */
 const SPEEDS={slow:45,normal:80,fast:130};
 /* Gap above the bar: iPads can blur the strip along the very top of the screen. */
-const DROPS=[['None',0],['Small',30],['Medium',60],['Large',95],['Extra large',130]];
-const dropOf=(c,scr)=>{const n=DROPS.map(d=>d[1]),h=n.includes(c.drop)?c.drop:60;return scr==='check'?(n.includes(c.dropCheck)?c.dropCheck:n[Math.min(n.indexOf(h)+1,n.length-1)]):h};
+const GAP_MAX=160,dropOf=(c,scr)=>{const ok=n=>Number.isFinite(n)&&n>=0&&n<=GAP_MAX,h=ok(c.drop)?c.drop:60;return scr==='check'?(ok(c.gapCheck)?c.gapCheck:60):h};
 const DEF_TICKER={drop:60,on:true,speed:'normal',home:true,check:true,lines:['Welcome to Rains Martial Arts','Tap Check In, then find your name','New here? Tap New Member to sign the waiver']};
 const tickerSet=()=>{const x=load(K.ticker,null);return x&&Array.isArray(x.lines)?{...DEF_TICKER,...x}:DEF_TICKER};
 function fillTicker(el,c){const lines=c.lines.map(x=>x.trim()).filter(Boolean);el.innerHTML='';if(!lines.length)return false;
@@ -284,8 +285,8 @@ document.addEventListener('error',e=>{const i=e.target;if(i.classList?.contains(
 const BLACK=BELTS.length-1,isBlack=s=>s.belt===BLACK&&ranksUp(s);
 const THREADS={gold:['Gold','#ffd21f','#c98a00'],white:['White','#ffffff','#b9bdc6'],silver:['Silver','#c3c9d4','#7f8794'],red:['Red','#ff4545','#b01217'],orange:['Orange','#ff9430','#c25a00'],green:['Green','#4ade80','#15803d'],teal:['Teal','#2dd4bf','#0f766e'],blue:['Blue','#5aa2ff','#1d5fd0'],purple:['Purple','#b98aff','#7a3fe0'],pink:['Pink','#ff7ac0','#cf2f86']};
 const threadOf=k=>typeof k?.thread==='string'&&Object.hasOwn(THREADS,k.thread)?k.thread:'gold';let sewn=0;
-function stitched(s,k){const t=s.name.trim().toUpperCase(),w=Math.ceil(t.length*9.9+18),[,c,d]=THREADS[threadOf(k)],g='th'+(++sewn);
-  return belt(s.belt,s.stripes).replace('class="belt"','class="belt sewn"').replace(/<\/(div|span)>\s*$/,m=>`<svg viewBox="0 0 ${w} 20" aria-hidden="true"><defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1.1" y2="1.1" spreadMethod="repeat"><stop offset="0" stop-color="${c}"/><stop offset=".62" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs><text x="${w/2}" y="15" text-anchor="middle" fill="url(#${g})" stroke="${d}">${esc(t)}</text></svg>${m}`)}
+function stitched(s,k){const t=s.name.trim().toUpperCase(),w=Math.ceil(t.length*9.3+24),[,c,d]=THREADS[threadOf(k)],g='th'+(++sewn);
+  return belt(s.belt,s.stripes).replace('class="belt"','class="belt sewn"').replace(/<\/(div|span)>\s*$/,m=>`<svg viewBox="0 0 ${w} 26" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1.1" y2="1.1" spreadMethod="repeat"><stop offset="0" stop-color="${c}"/><stop offset=".62" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs><text x="15" y="17.6" fill="url(#${g})" stroke="${d}">${esc(t)}</text></svg>${m}`)}
 
 /* ───────── Check-in screen ───────── */
 let lastKey='';
@@ -449,7 +450,7 @@ function vTicker(){const c=tickerSet(),sw=(k,t)=>`<label class="sw1"><input type
   <div class="tlines">${c.lines.map((x,i)=>`<div class="row"><input class="f grow" data-line="${i}" maxlength="160" aria-label="Message ${i+1}" value="${esc(x)}" placeholder="Type a message"><button class="x" data-up="${i}" aria-label="Move message ${i+1} up"${i?'':' disabled'}>↑</button><button class="x" data-rm="${i}" aria-label="Delete message ${i+1}">✕</button></div>`).join('')}</div>
   <div class="row" style="margin-top:14px"><button class="btn go" data-add>Add a message</button></div>
   <h3>Speed</h3><div class="chips">${Object.keys(SPEEDS).map(s=>`<button class="chip" data-speed="${s}" aria-pressed="${c.speed===s}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}</div>
-  ${[['home','Space at the top of the home page'],['check','Space at the top of the check-in screen']].map(([k,t])=>`<h3>${t}</h3><div class="chips">${DROPS.map(([l,n])=>`<button class="chip" data-drop="${n}" data-on="${k}" aria-pressed="${dropOf(c,k)===n}">${l}</button>`).join('')}</div>`).join('')}<p class="hint" style="margin-top:10px">If anything at the top looks blurry on the iPad, pick a bigger space.</p>
+  <h3>Move the screens up or down</h3>${[['home','Home page'],['check','Check-in screen']].map(([k,t])=>{const n=dropOf(c,k);return `<div class="gapr"><span>${t}<small>${n?n+' down from the top':'At the very top'}</small></span><button class="btn" data-gap="-10" data-on="${k}"${n<=0?' disabled':''}>Up</button><button class="btn" data-gap="10" data-on="${k}"${n>=GAP_MAX?' disabled':''}>Down</button></div>`}).join('')}<p class="hint" style="margin-top:10px">Each tap moves it a little. If the top looks blurry on the iPad, move it down.</p>
   <h3>Where it shows</h3>${sw('on','Scrolling text is on')}${sw('home','Show on the home page')}${sw('check','Show on the check-in screen')}`}
 function wireTicker(){const cur=()=>JSON.parse(JSON.stringify(tickerSet())),a=$('#admin');
   const prev=()=>{const c=tickerSet();if(!c.on||!fillTicker($('#tprev'),c))$('#tprev').innerHTML=`<p>${c.on?'Add a message to see it here':'Scrolling text is off'}</p>`};prev();
@@ -459,7 +460,7 @@ function wireTicker(){const cur=()=>JSON.parse(JSON.stringify(tickerSet())),a=$(
   $$('[data-rm]',a).forEach(b=>b.onclick=()=>{const c=cur(),old=cur();c.lines.splice(+b.dataset.rm,1);save(c,1);toast('Message deleted',()=>{store(K.ticker,old);ticker();admin()})});
   $('[data-add]',a).onclick=()=>{const c=cur();c.lines.push('');save(c,1);$$('[data-line]',a).at(-1).focus()};
   $$('[data-speed]',a).forEach(b=>b.onclick=()=>{const c=cur();c.speed=b.dataset.speed;save(c,1)});
-  $$('[data-drop]',a).forEach(b=>b.onclick=()=>{const c=cur();c.dropCheck=dropOf(c,'check');c[b.dataset.on==='check'?'dropCheck':'drop']=+b.dataset.drop;save(c,1)});
+  $$('[data-gap]',a).forEach(b=>b.onclick=()=>{const c=cur(),k=b.dataset.on,y=a.scrollTop;c[k==='check'?'gapCheck':'drop']=Math.min(GAP_MAX,Math.max(0,dropOf(c,k)+ +b.dataset.gap));save(c,1);a.scrollTop=y});
   $$('[data-k]',a).forEach(b=>b.onchange=()=>{const c=cur();c[b.dataset.k]=b.checked;save(c)})}
 
 /* Attendance */

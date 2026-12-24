@@ -140,9 +140,9 @@ body.white{background:#fff}
 @media(max-width:560px){.bgs{grid-template-columns:repeat(3,1fr)}}
 
 /* black belts: name embroidered on a taller belt */
-.tile .belt.sewn,#grid .tile .belt.sewn{height:32px}#grid .tile.bb,.tile.bb{padding-bottom:38px}#grid .tile.bb .em{font-size:calc(var(--em)*1.15)}
-#grid.large .tile .belt.sewn{height:40px}#grid.large .tile.bb{padding-bottom:46px}
-.sewn svg{position:absolute;inset:0;width:100%;height:100%}.sewn text{font:700 14px Barlow,sans-serif;letter-spacing:.07em;stroke-width:.3;paint-order:stroke}
+.tile .belt.sewn,#grid .tile .belt.sewn{height:26px}#grid .tile.bb,.tile.bb{padding-bottom:32px}#grid .tile.bb .em{font-size:calc(var(--em)*1.15)}
+#grid.large .tile .belt.sewn{height:32px}#grid.large .tile.bb{padding-bottom:38px}
+.sewn svg{position:absolute;inset:0;width:100%;height:100%}.sewn text{font:700 13px Barlow,sans-serif;letter-spacing:.07em;stroke-width:.3;paint-order:stroke}
 .ths{display:grid;grid-template-columns:repeat(10,1fr);gap:9px}.ths button{aspect-ratio:1;border-radius:50%}.ths button[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:560px){.ths{grid-template-columns:repeat(5,1fr)}}
 
@@ -151,3 +151,5 @@ body.white{background:#fff}
 #home>img{width:min(600px,74vw,calc((100vh - var(--tick,0px)) * .74))}#home{padding:20px 24px 30px;gap:clamp(24px,5.5vh,72px)}
 
 body.noticker header{padding-top:calc(12px + var(--drop,0px))}body.noticker .gear:not(.light){top:calc(17px + var(--drop,0px))}
+
+.gapr{display:flex;gap:10px;align-items:center;max-width:520px;padding:10px 0;border-bottom:1px solid var(--line)}.gapr span{flex:1;font-size:17px;font-weight:600}.gapr small{display:block;color:var(--mute);font-size:15px;font-weight:500;margin-top:2px}.gapr .btn{min-width:92px}
