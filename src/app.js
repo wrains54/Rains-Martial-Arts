@@ -1,0 +1,310 @@
+'use strict';
+/* ───────── Belts, looks, programs (same order as before: saved belts are stored by position) ───────── */
+const BELTS=[
+ {name:'White',main:'#e8e8e8',stripes:true,months:3},{name:'Orange',main:'#f97316',stripes:true,months:3},
+ {name:'Yellow',main:'#eab308',stripes:true,months:3},{name:'Yellow / Purple Tip',main:'#eab308',tip:'#6d28d9',months:3},
+ {name:'Purple',main:'#6d28d9',stripes:true,months:3},{name:'Green',main:'#16a34a',stripes:true,months:3},
+ {name:'Blue',main:'#2563eb',stripes:true,months:3},{name:'Blue / Brown Tip',main:'#2563eb',tip:'#5b3218',months:3},
+ {name:'Brown',main:'#5b3218',stripes:true,months:3},{name:'Red',main:'#dc2626',stripes:true,months:6},
+ {name:'Red / Black Tip',main:'#dc2626',tip:'#0a0a0a',months:6},{name:'Black',main:'#0a0a0a',months:null}];
+const MAX_STRIPES=2;
+const BASE_PROGRAMS=[['Young Warriors',1],['Kids Karate',1],['Adult Karate',1],['Kids Kickboxing',0],['Adult Kickboxing',0],["Women's Kickboxing",0]];
+const EXTRA_CLASSES=['Karate (All Ages)','Fight Night','Private Lesson','Open Gym'];
+const COLORS=['#b91c1c','#c2410c','#d97706','#ca8a04','#65a30d','#16a34a','#0d9488','#0891b2','#1d4ed8','#4f46e5','#7c3aed','#9333ea','#be185d','#db2777','#475569','#92400e'];
+const EMOJIS=['🥋','🥊','👊','💪','🏆','🎯','⚔️','🛡️','🔥','💥','⭐','🌟','🐉','🦁','🐯','🦅','🦊','🐺','🚀','⚡','🌈','🎮','🤖','🏅'];
+const CLASS_COLORS={'Kids Karate':'#b5141f','Karate (All Ages)':'#a3411a','Adult Karate':'#8a3324','Young Warriors':'#7a5a10','Kids Kickboxing':'#1f5fa8',"Women's Kickboxing":'#8b2f74','Adult Kickboxing':'#34457a','Fight Night':'#4a4a55'};
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const PLAN_DAYS=[1,2,3,4,5,6],DAY_START=16*60+30,DAY_END=20*60+30,LAST_END=21*60+30,STEP=15,ROW=27;
+
+/* ───────── Storage. Student keys are unchanged, so existing data is read in place ───────── */
+const K={students:'rma2_students',log:'rma2_log',prefs:'rma2_prefs',pin:'rma2_pin',sync:'rma2_sync_report',auto:'rma2_auto_backup',last:'rma2_last_backup',sched:'rma3_schedule',vault:'rma3_vault',state:'rma3_state'};
+let blocked=false;
+function load(k,fb){const raw=localStorage.getItem(k);if(raw===null)return fb;try{const v=JSON.parse(raw);return v===null?fb:v}catch(e){
+  // Never treat unreadable data as "empty": that would let the next save wipe it
+  if([K.students,K.prefs,K.log].includes(k)){blocked=true;if(!localStorage.getItem(k+'_unreadable'))try{localStorage.setItem(k+'_unreadable',raw)}catch(_){}}return fb}}
+function store(k,v){if(blocked){toast('Saved data could not be read, so nothing was changed.');return false}
+  try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Could not save. This device is out of storage.');return false}}
+const students=()=>load(K.students,[]),log=()=>load(K.log,[]),prefs=()=>load(K.prefs,{}),state=()=>load(K.state,{});
+const setState=o=>store(K.state,Object.assign(state(),o));
+const find=id=>students().find(s=>s.id===id);
+function update(id,fn){const a=students(),s=a.find(x=>x.id===id);if(s){fn(s);return store(K.students,a)}}
+const newId=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function makeVault(){ // one-time copy of everything from before this version. Nothing in the app edits or deletes it.
+  if(localStorage.getItem(K.vault))return;
+  const raw={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^rma2?_/.test(k)&&k!==K.auto)raw[k]=localStorage.getItem(k)}
+  if(!raw[K.students])return;
+  try{localStorage.setItem(K.vault,JSON.stringify({savedAt:new Date().toISOString(),raw}))}catch(e){try{localStorage.removeItem(K.auto);localStorage.setItem(K.vault,JSON.stringify({savedAt:new Date().toISOString(),raw}))}catch(_){}}}
+
+/* ───────── Helpers ───────── */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const tm=m=>{const h=Math.floor(m/60)%24;return `${h%12||12}:${pad(m%60)} ${h>=12?'PM':'AM'}`};
+const mins=d=>d.getHours()*60+d.getMinutes(),fTime=d=>tm(mins(d));
+const fDate=d=>`${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`,ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const isoDate=i=>i&&!isNaN(new Date(i))?fDate(new Date(i)):'date unknown';
+const noon=v=>{const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d,12).toISOString()};
+const norm=n=>String(n||'').trim().toLowerCase().replace(/\s+/g,' ');
+const beltNo=n=>BELTS.findIndex(b=>norm(b.name)===norm(n));
+const months=i=>i?(Date.now()-new Date(i))/(864e5*30.44):0;
+const span=m=>m<1?(d=>d<1?'less than a day':d+(d===1?' day':' days'))(Math.floor(m*30.44)):(m<10?m.toFixed(1):Math.round(m))+' months';
+const isIn=(id,cls,day,l)=>l.some(e=>e.id===id&&e.class===cls&&new Date(e.ts).toDateString()===day);
+function belt(i,n){const b=BELTS[i]||BELTS[0],k=b.stripes?Math.min(n||0,MAX_STRIPES):0;
+  return `<span class="belt" role="img" aria-label="${esc(b.name)} belt${k?`, ${k} stripe${k>1?'s':''}`:''}"><i style="background:${b.main}"></i>${b.tip?`<u style="background:${b.tip}"></u>`:''}${Array.from({length:k},(_,j)=>`<s style="right:${10+j*13}px"></s>`).join('')}</span>`}
+let toastT;function toast(msg,undo){let t=$('#toast');if(t)t.remove();t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.textContent=msg;
+  if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{t.remove();undo()};t.append(b)}document.body.append(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),undo?6500:3600)}
+function sheet(html,wide){const v=document.createElement('div');v.className='veil';v.innerHTML=`<div class="sheet${wide?' wide':''}" role="dialog" aria-modal="true">${html}</div>`;document.body.append(v);
+  v.close=()=>v.remove();v.addEventListener('click',e=>{if(e.target===v||e.target.closest('[data-x]')){v.close();v.onclose&&v.onclose()}});return v}
+function ask(title,body,ok,bad){return new Promise(r=>{const v=sheet(`<h2>${esc(title)}</h2><p>${esc(body)}</p><div class="row end"><button class="btn grow" data-x>Cancel</button><button class="btn grow ${bad?'bad':'go'}" data-ok>${esc(ok)}</button></div>`);v.onclose=()=>r(false);$('[data-ok]',v).onclick=()=>{v.close();r(true)}})}
+
+/* ───────── Schedule ───────── */
+function defaultSchedule(){const c=[],a=(days,name,s,e)=>days.forEach(day=>c.push({id:newId(),day,name,s,e,o:s-(s===990?30:15),c:e+15}));
+  a([1,3],'Kids Karate',990,1050);a([1,3],'Young Warriors',1065,1095);a([1,3],"Women's Kickboxing",1110,1170);a([1,3],'Adult Kickboxing',1170,1230);
+  a([2,4],'Karate (All Ages)',1050,1110);a([2,4],'Kids Kickboxing',1110,1170);a([2,4],'Adult Kickboxing',1170,1230);a([5],'Fight Night',1140,1260);
+  return{v:1,classes:c,custom:{}}}
+function sched(){let s=load(K.sched,null);if(!s||!Array.isArray(s.classes)){s=defaultSchedule();store(K.sched,s)}s.custom=s.custom||{};return s}
+const dayClasses=d=>sched().classes.filter(c=>c.day===d).sort((a,b)=>a.s-b.s||a.e-b.e);
+const openNow=(now=new Date())=>dayClasses(now.getDay()).filter(c=>mins(now)>=c.o&&mins(now)<=c.c);
+function nextClass(now=new Date()){for(let i=0;i<8;i++){const d=new Date(now);d.setDate(d.getDate()+i);const c=dayClasses(d.getDay()).filter(x=>i||x.o>mins(now)).sort((a,b)=>a.o-b.o)[0];if(c)return{c,when:i===0?'today':i===1?'tomorrow':DAYS[d.getDay()]}}return null}
+const classNames=()=>[...new Set([...sched().classes.map(c=>c.name),...BASE_PROGRAMS.map(p=>p[0]),...EXTRA_CLASSES])];
+function programs(){const c=sched().custom;return[...BASE_PROGRAMS.map(([name,r])=>({name,ranks:!!r})),...Object.keys(c).map(name=>({name,ranks:!!c[name].ranks}))]}
+const ranksUp=(s,p=programs())=>(s.programs||[]).some(n=>/karate/i.test(n)||p.some(x=>x.name===n&&x.ranks));
+const classFor=n=>n==='Karate (All Ages)'?[n,'Kids Karate','Adult Karate']:[n];
+const classColor=n=>CLASS_COLORS[n]||COLORS[[...n].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7)%COLORS.length];
+
+/* ───────── Check-in screen ───────── */
+let lastKey='';
+function tick(force){const now=new Date(),open=openNow(now);
+  $('#date').textContent=`${DAYS[now.getDay()]}, ${MON[now.getMonth()]} ${now.getDate()}`;$('#time').textContent=fTime(now);
+  const key=now.toDateString()+open.map(c=>c.id+c.name+c.c).join()+(open.length?'':mins(now));
+  if(key===lastKey&&!force)return;lastKey=key;
+  const n=$('.now');n.classList.toggle('open',!!open.length);
+  if(open.length){$('h1',n).textContent=open.map(c=>c.name).join(' / ');$('p',n).textContent='Check-in is open. Tap your name.'}
+  else{const x=nextClass(now);$('h1',n).textContent='Check-in is closed';$('p',n).textContent=x?`Next: ${x.c.name}, opens ${x.when==='today'?'at':x.when+' at'} ${tm(x.c.o)}`:'No classes on the schedule'}
+  grid(open)}
+function grid(open=openNow()){const p=prefs(),pr=programs(),l=log(),day=new Date().toDateString();
+  const all=students().filter(s=>s.active!==false).sort((a,b)=>a.name.localeCompare(b.name));
+  if(!all.length){$('#grid').innerHTML=`<div class="empty"><h2>No students on this device</h2><p>Open settings to add students or restore a backup file.</p></div>`;return}
+  const tile=s=>{const k=p[s.id],inn=open.length&&open.some(c=>isIn(s.id,c.name,day,l));
+    return `<button class="tile${k?'':' plain'}${inn?' in':''}" data-in="${esc(s.id)}"${k?` style="--c:${esc(k.color)}"`:''}><span class="em">${k?esc(k.emoji):'👤'}</span><span class="nm">${esc(s.name)}</span>${ranksUp(s,pr)?belt(s.belt,s.stripes):''}</button>`};
+  const want=new Set(open.flatMap(c=>classFor(c.name))),mine=all.filter(s=>(s.programs||[]).some(x=>want.has(x))),rest=all.filter(s=>!mine.includes(s));
+  const block=(t,a)=>a.length?`<section class="sec">${t?`<h2>${esc(t)}</h2>`:''}<div class="grid">${a.map(tile).join('')}</div></section>`:'';
+  $('#grid').innerHTML=mine.length&&rest.length?block(open.map(c=>c.name).join(' / '),mine)+block('Everyone else',rest):block('',all)}
+function tap(id){if(!prefs()[id])return picker(id,()=>choose(id));choose(id)}
+function choose(id){const s=find(id),open=openNow();if(!s)return;
+  if(!open.length){const x=nextClass();const v=sheet(`<h2>Check-in is closed</h2><p>${x?`${esc(x.c.name)} is next. Check-in opens ${x.when==='today'?'':esc(x.when)+' '}at ${tm(x.c.o)}.`:'There are no classes on the schedule.'}</p><div class="row end"><button class="btn go grow" data-x>OK</button></div>`);setTimeout(v.close,6000);return}
+  if(open.length===1)return record(id,open[0]);
+  const fit=c=>(s.programs||[]).some(p=>classFor(c.name).includes(p)),list=[...open].sort((a,b)=>fit(b)-fit(a)||a.s-b.s);
+  const v=sheet(`<h2>Which class, ${esc(s.name.split(' ')[0])}?</h2>${list.map((c,i)=>`<button class="big${fit(c)?' pick':''}" data-i="${i}">${esc(c.name)}<small>${tm(c.s)} to ${tm(c.e)}</small></button>`).join('')}<div class="row end"><button class="btn grow" data-x>Cancel</button></div>`);
+  $$('[data-i]',v).forEach(b=>b.onclick=()=>{v.close();record(id,list[+b.dataset.i])})}
+let doneT;
+function record(id,c){const s=find(id),l=log(),dup=isIn(id,c.name,new Date().toDateString(),l),p=prefs()[id]||{},r=ranksUp(s),ts=new Date().toISOString();
+  if(!dup){l.push({id,name:s.name,class:c.name,ts,belt:r?BELTS[s.belt].name:'',stripes:r?(s.stripes||0):''});if(!store(K.log,l))return}
+  $('#done')?.remove();const o=document.createElement('div');o.id='done';o.setAttribute('role','status');o.style.setProperty('--c',p.color||'#b91c1c');
+  o.innerHTML=`<div><div class="em">${esc(p.emoji||'🥋')}</div><h2>${esc(s.name)}</h2><p>${dup?'You already checked in for':'Checked in for'} ${esc(c.name)}</p>${r?belt(s.belt,s.stripes):''}${dup?'':'<button>Not you? Undo</button>'}</div>`;
+  const end=()=>{clearTimeout(doneT);o.remove();grid()};o.onclick=e=>{if(e.target.tagName==='BUTTON'){store(K.log,log().filter(e=>!(e.id===id&&e.ts===ts)));toast('Check-in removed')}end()};
+  document.body.append(o);clearTimeout(doneT);doneT=setTimeout(end,dup?2200:3200)}
+function picker(id,then){const s=find(id),cur=prefs()[id];let c=cur?.color||COLORS[0],e=cur?.emoji||EMOJIS[0];
+  const v=sheet(`<h2>${then?'Pick your look, ':''}${esc(s.name)}</h2><div style="width:176px;margin:18px auto 0"><div class="tile" id="pv"><span class="em"></span><span class="nm">${esc(s.name)}</span></div></div><span class="lab">Color</span><div class="sw">${COLORS.map((x,i)=>`<button data-c="${i}" aria-label="Color ${i+1}" style="background:${x}"></button>`).join('')}</div><span class="lab">Icon</span><div class="sw">${EMOJIS.map((x,i)=>`<button data-e="${i}">${x}</button>`).join('')}</div><div class="row end"><button class="btn grow" data-x>Cancel</button><button class="btn go grow" data-ok>${then?'Save and check in':'Save'}</button></div>`);
+  const draw=()=>{$('#pv',v).style.setProperty('--c',c);$('#pv .em',v).textContent=e;$$('[data-c]',v).forEach(b=>b.setAttribute('aria-pressed',COLORS[b.dataset.c]===c));$$('[data-e]',v).forEach(b=>b.setAttribute('aria-pressed',EMOJIS[b.dataset.e]===e))};draw();
+  v.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.c)c=COLORS[b.dataset.c];if(b.dataset.e)e=EMOJIS[b.dataset.e];draw();
+    if('ok'in b.dataset){const p=prefs();p[id]={color:c,emoji:e};if(store(K.prefs,p)){v.close();grid();then?then():admin()}}})}
+
+/* ───────── Admin ───────── */
+let tab='schedule',q='',view='active',lq='';
+function pinGate(){const v=sheet(`<h2>Staff PIN</h2><label for="pin">4 digits</label><input id="pin" class="f pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><p class="err" role="alert"></p><div class="row"><button class="btn grow" data-x>Cancel</button></div>`);
+  const i=$('#pin',v);i.focus();i.oninput=()=>{if(i.value.length<4)return;if(i.value===(localStorage.getItem(K.pin)||'1234')){v.close();$('#admin').hidden=false;admin()}else{i.value='';$('.err',v).textContent='Wrong PIN. Try again.'}}}
+function admin(){const a=$('#admin');if(a.hidden)return;const y=a.scrollTop;
+  a.innerHTML=`<div class="abar"><div class="row"><h2>RMA staff</h2><button class="btn sm" data-act="exit">Back to check-in</button></div><div class="tabs" role="tablist">${[['schedule','Class schedule'],['students','Students and ranks'],['attendance','Attendance'],['data','Backup and settings']].map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${t}</button>`).join('')}</div></div><div class="body">${({schedule:vSchedule,students:vStudents,attendance:vAttendance,data:vData})[tab]()}</div>`;
+  a.scrollTop=y;if(tab==='schedule')wirePlan();
+  const f=$('#q',a);if(f)f.oninput=()=>{q=f.value;$('#slist').innerHTML=studentRows()};const g=$('#lq',a);if(g)g.oninput=()=>{lq=g.value;$('#ltab').innerHTML=logTable()};
+  const vw=$('#view',a);if(vw)vw.onchange=()=>{view=vw.value;$('#slist').innerHTML=studentRows()};const rf=$('#restore',a);if(rf)rf.onchange=()=>readFile(rf,restore);const mf=$('#merge',a);if(mf)mf.onchange=()=>readFile(mf,mergeRanks)}
+
+/* Schedule planner */
+function vSchedule(){const cs=sched().classes,end=Math.max(DAY_END,...cs.map(c=>c.e)),rows=(end-DAY_START)/STEP,h=rows*ROW,today=new Date().getDay();
+  return `<h3>Class schedule</h3><p class="hint">Tap a class to edit it. Drag it to move it. Tap an empty spot to add one. Changes show on the check-in screen right away.</p><div class="row" style="margin-top:14px"><button class="btn go" data-act="addclass">Add a class</button></div>
+  <div class="plan"><div class="hd d"></div>${PLAN_DAYS.map(d=>`<div class="hd d${d===today?' today':''}">${DAYS[d].slice(0,3)}</div>`).join('')}
+  <div class="tcol" style="height:${h+14}px">${Array.from({length:Math.floor(rows/2)+1},(_,i)=>i?`<span style="top:${i*2*ROW}px">${tm(DAY_START+i*30).replace(' PM','')}</span>`:'').join('')}</div>
+  ${PLAN_DAYS.map(d=>`<div class="dcol" data-day="${d}" style="height:${h+14}px;background-size:100% ${ROW*2}px">${lanes(dayClasses(d)).map(({c,i,n})=>`<button class="blk${c.e-c.s<=30?" short":""}" data-id="${c.id}" style="--c:${classColor(c.name)};top:${(c.s-DAY_START)/STEP*ROW+1}px;height:${(c.e-c.s)/STEP*ROW-2}px;left:calc(${i/n*100}% + 3px);width:calc(${100/n}% - 6px)"><b>${esc(c.name)}</b><span>${tm(c.s).replace(' PM','')} to ${tm(c.e).replace(' PM','')}</span></button>`).join('')}</div>`).join('')}</div>
+  <h3>Check-in windows</h3><p class="hint">Students can only check in while a window is open. If two are open at once, the student picks the class.</p>
+  <table><tr><th>Day</th><th>Class</th><th>Class time</th><th>Check-in open</th><th></th></tr>${PLAN_DAYS.flatMap(dayClasses).map(c=>`<tr><td>${DAYS[c.day].slice(0,3)}</td><td>${esc(c.name)}</td><td>${tm(c.s)} to ${tm(c.e)}</td><td>${tm(c.o)} to ${tm(c.c)}</td><td><button class="btn sm" data-act="editclass" data-id="${c.id}">Edit</button></td></tr>`).join('')||'<tr><td colspan="5">No classes yet.</td></tr>'}</table>`}
+function lanes(cs){const out=[];let g=[],ge=-1;const flush=()=>{const L=[];g.forEach(c=>{let i=L.findIndex(e=>e<=c.s);if(i<0){i=L.length;L.push(0)}L[i]=c.e;out.push({c,i})});out.slice(-g.length||out.length).forEach(o=>o.n=L.length);g=[]};
+  cs.forEach(c=>{if(g.length&&c.s>=ge)flush();g.push(c);ge=g.length===1?c.e:Math.max(ge,c.e)});if(g.length)flush();return out}
+function saveSched(s,msg){const before=localStorage.getItem(K.sched);if(!store(K.sched,s))return;admin();tick(true);toast(msg,()=>{localStorage.setItem(K.sched,before);admin();tick(true)})}
+function wirePlan(){let drag=null;
+  $$('.blk').forEach(b=>{b.onpointerdown=e=>{if(e.button)return;drag={b,x:e.clientX,y:e.clientY,top:b.offsetTop,moved:false};b.setPointerCapture(e.pointerId)};
+    b.onpointermove=e=>{if(!drag||drag.b!==b)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<8)return;drag.moved=true;b.classList.add('drag');
+      const cols=$$('.dcol'),t=cols.find(c=>{const r=c.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<r.right})||b.parentElement;
+      const c=sched().classes.find(x=>x.id===b.dataset.id),s=Math.max(DAY_START,Math.min(DAY_END,LAST_END-(c.e-c.s),DAY_START+Math.round((drag.top+dy)/ROW)*STEP));
+      drag.day=+t.dataset.day;drag.s=s;const pr=b.parentElement.getBoundingClientRect(),tr=t.getBoundingClientRect();
+      b.style.transform=`translate(${tr.left-pr.left}px,${(s-DAY_START)/STEP*ROW+1-drag.top}px)`;$('span',b).textContent=`${tm(s)} to ${tm(s+c.e-c.s)}`};
+    b.onpointerup=()=>{const d=drag;drag=null;if(!d)return;if(!d.moved)return classSheet(b.dataset.id);
+      const s=sched(),c=s.classes.find(x=>x.id===b.dataset.id),df=d.s-c.s;if(!df&&d.day===c.day)return admin();c.day=d.day;c.s+=df;c.e+=df;c.o+=df;c.c+=df;saveSched(s,`${c.name} moved to ${DAYS[c.day]} at ${tm(c.s)}`)};
+    b.onpointercancel=()=>{drag=null;admin()};b.onclick=e=>{e.stopPropagation();if(e.detail===0)classSheet(b.dataset.id)}});
+  $$('.dcol').forEach(c=>c.onclick=e=>{if(e.target!==c)return;const m=DAY_START+Math.floor((e.clientY-c.getBoundingClientRect().top)/ROW)*STEP;classSheet(null,+c.dataset.day,Math.min(m,DAY_END))})}
+function classSheet(id,day=1,at=DAY_START){const S=sched(),c=id?S.classes.find(x=>x.id===id):{name:'',day,s:at,e:Math.min(at+60,LAST_END),o:at-15,c:Math.min(at+60,LAST_END)+15};if(!c)return;
+  const sib=id?S.classes.filter(x=>x.id!==id&&x.name===c.name&&x.s===c.s&&x.e===c.e&&x.day!==c.day):[],on=new Set([c.day,...sib.map(x=>x.day)]);
+  const names=classNames(),opt=(a,b,sel,note)=>{let o='';for(let m=a;m<=b;m+=STEP)o+=`<option value="${m}"${m===sel?' selected':''}>${tm(m)}${note?note(m):''}</option>`;return o};
+  const v=sheet(`<h2>${id?'Edit class':'Add a class'}</h2><label for="cn">Class</label><select class="f" id="cn">${id?'':'<option value="">Choose a class</option>'}${names.map(n=>`<option${n===c.name?' selected':''}>${esc(n)}</option>`).join('')}<option value="+">New class name…</option></select>
+   <div id="cx" hidden><label for="cnew">New class name</label><input class="f" id="cnew" maxlength="40"><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="crank" style="width:22px;height:22px"> Students earn belts in this class</label></div>
+   <span class="lab">${id?`Days. ${DAYS[c.day]} always changes; pick any others to match it`:'Days'}</span><div class="chips">${PLAN_DAYS.map(d=>`<button class="chip" data-d="${d}" aria-pressed="${on.has(d)}"${id&&d===c.day?' disabled':''}>${DAYS[d].slice(0,3)}</button>`).join('')}</div>
+   <div class="two"><div><label for="cs">Starts</label><select class="f" id="cs">${opt(DAY_START,DAY_END,c.s)}</select></div><div><label for="ce">Ends</label><select class="f" id="ce"></select></div><div><label for="co">Check-in opens</label><select class="f" id="co"></select></div><div><label for="cc">Check-in closes</label><select class="f" id="cc"></select></div></div>
+   <p class="err" role="alert"></p><div class="row">${id?'<button class="btn bad" data-del>Delete</button>':''}<button class="btn grow" data-x>Cancel</button><button class="btn go grow" data-ok>${id?'Save':'Add class'}</button></div>`);
+  let s=c.s,e=c.e,o=c.o,z=c.c;const E=$('#ce',v),O=$('#co',v),C=$('#cc',v);
+  const draw=()=>{E.innerHTML=opt(s+STEP,LAST_END,e);O.innerHTML=opt(Math.min(o,s-60),s,o,m=>m===s?' (class start)':` (${s-m} min early)`);C.innerHTML=opt(s,Math.max(e+60,z),z,m=>m===e?' (class end)':'')};draw();
+  $('#cs',v).onchange=ev=>{const n=+ev.target.value,d=n-s;s=n;o+=d;e=Math.min(e+d,LAST_END);if(e<=s)e=s+STEP;z=Math.max(z+d,s);draw()};
+  E.onchange=()=>{const d=+E.value-e;e=+E.value;z=Math.max(z+d,s);draw()};O.onchange=()=>o=+O.value;C.onchange=()=>z=+C.value;
+  $('#cn',v).onchange=ev=>{$('#cx',v).hidden=ev.target.value!=='+';if(ev.target.value==='+')$('#cnew',v).focus()};
+  $$('[data-d]',v).forEach(b=>b.onclick=()=>{const d=+b.dataset.d;on.has(d)?on.delete(d):on.add(d);b.setAttribute('aria-pressed',on.has(d))});
+  $('[data-ok]',v).onclick=()=>{let name=$('#cn',v).value;const er=$('.err',v);if(name==='+'){name=$('#cnew',v).value.trim().replace(/\s+/g,' ');const same=names.find(n=>norm(n)===norm(name));if(same)name=same;else if(name)S.custom[name]={ranks:$('#crank',v).checked}}
+    if(!name)return er.textContent='Choose or type a class name.';if(!on.size)return er.textContent='Pick at least one day.';
+    const twin=S.classes.find(x=>x.id!==id&&!sib.includes(x)&&x.name===name&&x.s===s&&on.has(x.day));if(twin)return er.textContent=`${name} is already on ${DAYS[twin.day]} at ${tm(s)}.`;
+    const vals={name,s,e,o,c:z};for(const d of on){const t=d===c.day&&id?c:sib.find(x=>x.day===d);if(t)Object.assign(t,vals);else S.classes.push({id:newId(),day:d,...vals})}
+    v.close();saveSched(S,id?`${name} saved`:`${name} added`)};
+  const del=$('[data-del]',v);if(del)del.onclick=()=>{v.close();const go=ids=>{S.classes=S.classes.filter(x=>!ids.includes(x.id));w.close();saveSched(S,`${c.name} deleted`)};
+    const w=sheet(`<h2>Delete ${esc(c.name)}?</h2><p>It comes off the schedule and the check-in screen. Past attendance is kept.</p><button class="big" data-one>Delete ${DAYS[c.day]} only</button>${sib.length?`<button class="big" data-all>Delete all ${sib.length+1} days<small>${[c.day,...sib.map(x=>x.day)].sort().map(d=>DAYS[d]).join(', ')}</small></button>`:''}<div class="row end"><button class="btn grow" data-x>Cancel</button></div>`);
+    $('[data-one]',w).onclick=()=>go([c.id]);if(sib.length)$('[data-all]',w).onclick=()=>go([c.id,...sib.map(x=>x.id)])}}
+
+/* Students and ranks */
+const resetTs=()=>{const r=load(K.sync,null);return r&&r.rebuilt?new Date(r.when).getTime():0};
+const wasReset=(s,t=resetTs())=>!!t&&!!s.beltDate&&Math.abs(new Date(s.beltDate)-t)<10000;
+function vStudents(){const pr=programs(),lost=students().filter(s=>s.active!==false&&ranksUp(s,pr)&&wasReset(s));
+  return `${lost.length?`<div class="card alert"><h3>Check ${lost.length} rank date${lost.length>1?'s':''}</h3><p class="hint">When the app moved to this address on ${isoDate(load(K.sync,{}).when)}, belts and icons came across but the dates belts were earned started over. Import a file from the older app to fill them in, or open a student and set the date.</p><div class="row" style="margin-top:14px"><button class="btn" data-act="merge">Import rank dates</button></div></div>`:''}
+  <h3>Students and ranks</h3><div class="row"><input class="f grow" id="q" placeholder="Search students" aria-label="Search students" value="${esc(q)}" style="flex-basis:200px"><select class="f" id="view" aria-label="Show" style="width:210px">${[['active','On check-in screen'],['rank','Belt students'],['hold','On hold'],['off','Hidden'],['all','Everyone']].map(([k,t])=>`<option value="${k}"${view===k?' selected':''}>${t}</option>`).join('')}</select><button class="btn go" data-act="addstudent">Add a student</button></div><div id="slist" style="margin-top:12px">${studentRows()}</div>`}
+function studentRows(){const pr=programs(),p=prefs(),F={active:s=>s.active!==false,off:s=>s.active===false,rank:s=>s.active!==false&&ranksUp(s,pr),hold:s=>s.hold,all:()=>true}[view];
+  const a=students().filter(s=>F(s)&&s.name.toLowerCase().includes(q.toLowerCase())).map(s=>[s,ranksUp(s,pr)]).sort(([a,x],[b,y])=>y-x||(x?b.belt-a.belt||(b.stripes||0)-(a.stripes||0):0)||a.name.localeCompare(b.name));
+  return a.map(([s,r])=>`<button class="st" data-act="student" data-id="${esc(s.id)}"><span class="av"${p[s.id]?` style="--c:${esc(p[s.id].color)}"`:''}>${esc(p[s.id]?.emoji||'👤')}</span><span><b>${esc(s.name)}</b>${s.hold?'<span class="tag">On hold</span>':''}${s.active===false?'<span class="tag">Hidden</span>':''}<small>${r?`${BELTS[s.belt].name}, ${wasReset(s)||!s.beltDate?'date needs checking':span(months(s.beltDate))}`:esc((s.programs||[]).join(', '))}</small></span>${r?belt(s.belt,s.stripes):''}</button>`).join('')||'<p class="hint">No students match.</p>'}
+function sightings(id,l=log()){const out=[];l.filter(e=>e.id===id&&e.belt).sort((a,b)=>a.ts<b.ts?-1:1).forEach(e=>{const x=out.at(-1),n=+e.stripes||0;if(x&&x.belt===e.belt&&x.stripes===n)x.last=e.ts;else out.push({belt:e.belt,stripes:n,first:e.ts,last:e.ts})});return out}
+function seenAll(s){const out=[];[...(s.seen||[]),...sightings(s.id)].forEach(e=>{const x=out.at(-1);if(x&&x.belt===e.belt&&x.stripes===e.stripes){if(e.last>x.last)x.last=e.last}else out.push({...e})});return out}
+function timeline(s){const li=(b,n,t,sub,x='')=>`<li>${belt(b,n)}<span>${t}<small>${sub}</small></span>${x}</li>`,rows=[];
+  rows.push([s.beltDate,li(s.belt,0,`${BELTS[s.belt].name} belt (now)`,wasReset(s)?'Date needs checking':`Earned ${isoDate(s.beltDate)}`)]);
+  (s.history||[]).forEach((h,i)=>{const b=beltNo(h.belt);rows.push([h.from,li(Math.max(b,0),0,`${esc(h.belt)} belt`,`${isoDate(h.from)}${h.to?` to ${isoDate(h.to)}`:''}`,`<button class="x" data-hx="${i}" aria-label="Remove ${esc(h.belt)} from timeline">✕</button>`)])});
+  (s.events||[]).forEach(e=>rows.push([e.ts,li(e.belt,e.stripes,`${e.type==='stripe'?'Stripe '+e.stripes:'Stripe removed'}`,`${BELTS[e.belt].name}, ${isoDate(e.ts)}`)]));
+  if(s.stripeDate&&s.stripes&&!(s.events||[]).some(e=>e.ts===s.stripeDate))rows.push([s.stripeDate,li(s.belt,s.stripes,`Stripe ${s.stripes}`,`${BELTS[s.belt].name}, ${isoDate(s.stripeDate)}`)]);
+  return `<ul class="tl">${rows.sort((a,b)=>String(b[0]||'').localeCompare(String(a[0]||''))).map(r=>r[1]).join('')}</ul>`}
+function studentSheet(id){const s=find(id);if(!s)return;const r=ranksUp(s),b=BELTS[s.belt]||BELTS[0],p=prefs()[id],see=r?seenAll(s):[];
+  const v=sheet(`<div class="row"><span class="av"${p?` style="--c:${esc(p.color)}"`:''}>${esc(p?.emoji||'👤')}</span><h2 class="grow">${esc(s.name)}</h2><button class="btn sm" data-do="look">Change icon</button></div>
+   ${r?`<div style="margin-top:20px">${belt(s.belt,s.stripes).replace('class="belt"','class="belt" style="height:26px"')}</div><p>${b.name}${b.stripes?`, ${s.stripes||0} of ${MAX_STRIPES} stripes`:''}. ${wasReset(s)||!s.beltDate?'The date earned needs checking.':`${span(months(s.beltDate))} at this belt${b.months?`, usually ${b.months}`:''}.`}${s.hold?` On hold${s.holdNote?`: ${esc(s.holdNote)}`:''}.`:''}</p>
+   <div class="row" style="margin-top:14px"><button class="btn go sm" data-do="promote"${BELTS[s.belt+1]?'':' disabled'}>Promote</button><button class="btn sm" data-do="stripe"${b.stripes&&(s.stripes||0)<MAX_STRIPES?'':' disabled'}>Add stripe</button><button class="btn sm" data-do="unstripe"${s.stripes&&b.stripes?'':' disabled'}>Remove stripe</button><button class="btn sm" data-do="demote"${s.belt?'':' disabled'}>Back one belt</button><button class="btn sm" data-do="hold">${s.hold?'Release hold':'Hold'}</button></div>
+   <h3 style="font-size:26px;margin-top:26px">Rank timeline</h3>${timeline(s)}<div class="row" style="margin-top:12px"><button class="btn sm" data-do="past">Add a past belt</button></div>
+   ${see.length?`<h3 style="font-size:26px;margin-top:26px">Rank at check-in</h3><p class="hint">What the check-in log showed. Handy for working out a missing date.</p><ul class="tl">${see.slice().reverse().map(x=>`<li>${belt(Math.max(beltNo(x.belt),0),x.stripes)}<span>${esc(x.belt)}${x.stripes?`, ${x.stripes} stripe${x.stripes>1?'s':''}`:''}<small>${isoDate(x.first)}${x.last!==x.first?` to ${isoDate(x.last)}`:''}</small></span></li>`).join('')}</ul>`:''}`:`<p>${esc((s.programs||[]).join(', '))}. No belts in ${(s.programs||[]).length>1?'these programs':'this program'}.</p>`}
+   <div class="row end"><button class="btn bad" data-do="remove">Remove</button><button class="btn grow" data-do="edit">Edit details</button><button class="btn go grow" data-x>Done</button></div>`,true);
+  const again=()=>{v.close();admin();grid();studentSheet(id)},now=()=>new Date().toISOString();
+  $$('[data-hx]',v).forEach(x=>x.onclick=async()=>{const h=s.history[+x.dataset.hx];if(await ask(`Remove ${h.belt}?`,`This takes the ${h.belt} belt (${isoDate(h.from)}) off ${s.name}'s timeline.`,'Remove',1)){update(id,t=>t.history.splice(+x.dataset.hx,1));again()}});
+  v.addEventListener('click',async ev=>{const d=ev.target.closest('[data-do]')?.dataset.do;if(!d)return;
+    if(d==='look'){v.close();return picker(id)}
+    if(d==='edit'){v.close();return editSheet(id)}
+    if(d==='stripe'){const t=now();update(id,x=>{x.stripes=Math.min((x.stripes||0)+1,MAX_STRIPES);x.stripeDate=t;(x.events=x.events||[]).push({type:'stripe',belt:x.belt,stripes:x.stripes,ts:t})});return again()}
+    if(d==='unstripe'){update(id,x=>{x.stripes=Math.max((x.stripes||0)-1,0);(x.events=x.events||[]).push({type:'unstripe',belt:x.belt,stripes:x.stripes,ts:now()})});return again()}
+    if(d==='promote'){const n=BELTS[s.belt+1].name;if(!await ask(`Promote to ${n}?`,`${s.name} moves from ${b.name} to ${n}. Today is saved as the date earned.`,'Promote'))return;const t=now();
+      update(id,x=>{(x.history=x.history||[]).push({belt:BELTS[x.belt].name,from:x.beltDate,to:t,stripes:x.stripes||0,stripeDate:x.stripeDate||null});x.belt++;x.stripes=0;x.beltDate=t;x.stripeDate=null;x.hold=false;x.holdNote=''});return again()}
+    if(d==='demote'){const n=BELTS[s.belt-1].name;if(!await ask(`Move back to ${n}?`,`${s.name} goes from ${b.name} back to ${n}. If you promoted by mistake, the old ${n} date comes back.`,`Move to ${n}`,1))return;
+      update(id,x=>{const i=(x.history||[]).findLastIndex(h=>beltNo(h.belt)===x.belt-1),h=i>=0?x.history.splice(i,1)[0]:null;x.belt--;x.stripes=h?.stripes||0;x.beltDate=h?.from||now();x.stripeDate=h?.stripeDate||null});return again()}
+    if(d==='hold'){if(s.hold){update(id,x=>{x.hold=false;x.holdNote=''});return again()}
+      const w=sheet(`<h2>Hold at ${esc(b.name)}</h2><label for="hn">Reason (optional)</label><input class="f" id="hn" maxlength="120"><div class="row end"><button class="btn grow" data-x>Cancel</button><button class="btn go grow" data-ok>Hold</button></div>`);$('[data-ok]',w).onclick=()=>{update(id,x=>{x.hold=true;x.holdNote=$('#hn',w).value.trim()});w.close();again()};return}
+    if(d==='past'){const w=sheet(`<h2>Add a past belt</h2><label for="pb">Belt</label><select class="f" id="pb">${BELTS.map((x,i)=>`<option value="${i}">${x.name}</option>`).join('')}</select><label for="pf">Date earned</label><input class="f" id="pf" type="date" max="${ymd(new Date())}"><p class="err" role="alert"></p><div class="row"><button class="btn grow" data-x>Cancel</button><button class="btn go grow" data-ok>Add</button></div>`);
+      $('[data-ok]',w).onclick=()=>{const f=$('#pf',w).value;if(!f)return $('.err',w).textContent='Pick the date it was earned.';update(id,x=>(x.history=x.history||[]).push({belt:BELTS[$('#pb',w).value].name,from:noon(f),to:null}));w.close();again()};return}
+    if(d==='remove'){if(!await ask(`Remove ${s.name}?`,'This deletes their rank, timeline and icon from this iPad. To keep all of that and just take them off the check-in screen, use Edit details instead.','Remove for good',1))return;snapshot(`before removing ${s.name}`);
+      store(K.students,students().filter(x=>x.id!==id));const pp=prefs();delete pp[id];store(K.prefs,pp);v.close();admin();grid();toast(`${s.name} removed`,()=>{const a=students();a.push(s);store(K.students,a);if(p){const y=prefs();y[id]=p;store(K.prefs,y)}admin();grid()})}})}
+function editSheet(id){const s=id?find(id):{name:'',programs:[],belt:0,stripes:0,active:true};const pr=programs(),names=[...new Set([...pr.map(p=>p.name),...(s.programs||[])])],on=new Set(s.programs);
+  const v=sheet(`<h2>${id?'Edit '+esc(s.name):'Add a student'}</h2><label for="en">Name</label><input class="f" id="en" maxlength="60" autocomplete="off" value="${esc(s.name)}"><span class="lab">Programs</span><div class="chips">${names.map(n=>`<button class="chip" data-p="${esc(n)}" aria-pressed="${on.has(n)}">${esc(n)}</button>`).join('')}</div>
+   <div id="er"><div class="two"><div><label for="eb">Belt</label><select class="f" id="eb">${BELTS.map((b,i)=>`<option value="${i}"${i===s.belt?' selected':''}>${b.name}</option>`).join('')}</select></div><div><label for="es">Stripes</label><select class="f" id="es"></select></div></div><label for="ed">Date this belt was earned</label><input class="f" id="ed" type="date" max="${ymd(new Date())}" value="${s.beltDate?ymd(new Date(s.beltDate)):ymd(new Date())}"></div>
+   <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="ea" style="width:22px;height:22px"${s.active!==false?' checked':''}> Show on the check-in screen</label><p class="err" role="alert"></p><div class="row"><button class="btn grow" data-x>Cancel</button><button class="btn go grow" data-ok>Save</button></div>`);
+  const E=$('#es',v),B=$('#eb',v),rk=()=>ranksUp({programs:[...on]}),str=n=>{const k=BELTS[B.value].stripes;E.disabled=!k;E.innerHTML=k?[0,1,2].map(i=>`<option${i===n?' selected':''}>${i}</option>`).join(''):'<option value="0">None on this belt</option>'},vis=()=>$('#er',v).hidden=!rk();str(s.stripes||0);vis();B.onchange=()=>str(0);
+  $$('[data-p]',v).forEach(b=>b.onclick=()=>{const n=b.dataset.p;on.has(n)?on.delete(n):on.add(n);b.setAttribute('aria-pressed',on.has(n));vis()});
+  $('[data-ok]',v).onclick=()=>{const name=$('#en',v).value.trim().replace(/\s+/g,' '),er=$('.err',v),clash=students().find(x=>x.id!==id&&norm(x.name)===norm(name));
+    if(!name)return er.textContent='Type a name.';if(clash)return er.textContent=clash.active===false?`${clash.name} is already saved but hidden. Find them under Hidden.`:`${clash.name} is already on the list.`;if(!on.size)return er.textContent='Pick at least one program.';
+    const bi=+B.value,st=+E.value||0,dv=$('#ed',v).value,act=$('#ea',v).checked,now=new Date().toISOString();
+    const put=x=>{x.name=name;x.programs=[...on];x.active=act;if(rk()){if(st!==(x.stripes||0)&&bi===x.belt)(x.events=x.events||[]).push({type:st>(x.stripes||0)?'stripe':'unstripe',belt:bi,stripes:st,ts:now});if(st>(x.stripes||0)&&bi===x.belt)x.stripeDate=now;x.belt=bi;x.stripes=st;if(dv&&(!x.beltDate||ymd(new Date(x.beltDate))!==dv||wasReset(x)))x.beltDate=noon(dv)}};
+    if(id)update(id,put);else{const x={id:newId(),name,programs:[],belt:0,stripes:0,beltDate:now,stripeDate:null,hold:false,holdNote:'',joined:now,active:true,history:[]};put(x);x.events=[];const a=students();a.push(x);store(K.students,a)}
+    v.close();admin();grid();toast(id?'Saved':`${name} added`)}}
+
+/* Attendance */
+function vAttendance(){const l=log(),day=new Date().toDateString(),t=l.filter(e=>new Date(e.ts).toDateString()===day),cls=[...new Set(t.map(e=>e.class))];
+  return `<h3>Today</h3><div class="nums"><div><b class="d">${t.length}</b><span>check-ins today</span></div><div><b class="d">${new Set(t.map(e=>e.id||e.name)).size}</b><span>students today</span></div><div><b class="d">${l.length}</b><span>check-ins saved</span></div></div>${cls.length?`<p class="hint">${cls.map(c=>`${esc(c)}: ${t.filter(e=>e.class===c).length}`).join(' &nbsp; ')}</p>`:''}
+  <div class="row" style="margin-top:14px"><button class="btn go" data-act="addentry">Add a missed check-in</button><button class="btn" data-act="csv">Export attendance</button></div>${freshCard()}
+  <h3>All check-ins</h3><input class="f" id="lq" placeholder="Search by student or class" aria-label="Search check-ins" value="${esc(lq)}" style="max-width:360px"><div id="ltab">${logTable()}</div>`}
+function logTable(){const x=lq.toLowerCase(),a=log().filter(e=>(e.name+' '+e.class).toLowerCase().includes(x)).sort((a,b)=>a.ts<b.ts?1:-1);
+  return a.length?`<table><tr><th>Date</th><th>Time</th><th>Student</th><th>Class</th><th></th></tr>${a.slice(0,200).map(e=>{const d=new Date(e.ts);return`<tr><td>${fDate(d)}</td><td>${fTime(d)}${e.manual?' (added)':''}</td><td>${esc(e.name)}</td><td>${esc(e.class)}</td><td><button class="x" data-act="delentry" data-ts="${esc(e.ts)}" data-id="${esc(e.id||'')}" aria-label="Remove ${esc(e.name)}">✕</button></td></tr>`}).join('')}</table>${a.length>200?`<p class="hint" style="margin-top:10px">Showing the latest 200 of ${a.length}. Search or export to see the rest.</p>`:''}`:'<p class="hint" style="margin-top:14px">No check-ins to show.</p>'}
+function entrySheet(){const v=sheet(`<h2>Add a missed check-in</h2><label for="ms">Student</label><select class="f" id="ms"><option value="">Choose a student</option>${students().sort((a,b)=>a.name.localeCompare(b.name)).map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select><label for="mc">Class</label><select class="f" id="mc">${classNames().map(n=>`<option>${esc(n)}</option>`).join('')}</select><div class="two"><div><label for="md">Date</label><input class="f" id="md" type="date" value="${ymd(new Date())}" max="${ymd(new Date())}"></div><div><label for="mt">Time (blank uses class start)</label><input class="f" id="mt" type="time"></div></div><p class="err" role="alert"></p><div class="row"><button class="btn grow" data-x>Cancel</button><button class="btn go grow" data-ok>Add</button></div>`);
+  $('[data-ok]',v).onclick=()=>{const s=find($('#ms',v).value),n=$('#mc',v).value,d=$('#md',v).value,t=$('#mt',v).value,er=$('.err',v);if(!s)return er.textContent='Choose a student.';if(!d)return er.textContent='Pick a date.';
+    const[y,m,dd]=d.split('-').map(Number),wd=new Date(y,m-1,dd).getDay(),hit=dayClasses(wd).find(c=>c.name===n)||sched().classes.find(c=>c.name===n),mm=t?+t.slice(0,2)*60+ +t.slice(3,5):hit?hit.s:1080,w=new Date(y,m-1,dd,0,mm);
+    if(w>Date.now()+6e4)return er.textContent='That time has not happened yet.';const l=log();if(isIn(s.id,n,w.toDateString(),l))return er.textContent=`${s.name} is already checked in for ${n} that day.`;const r=ranksUp(s);
+    l.push({id:s.id,name:s.name,class:n,ts:w.toISOString(),belt:r?BELTS[s.belt].name:'',stripes:r?(s.stripes||0):'',manual:true});if(store(K.log,l)){v.close();admin();grid();toast(`${s.name} added to ${n}`)}}}
+
+/* Fresh start: clears check-ins only, and only after both files are saved */
+function freshCard(){const st=state(),n=log().length;if(st.freshDone||!n)return '';
+  const cur=k=>st[k]&&st[k].n===n;
+  return `<div class="card"><h3 style="margin-top:0">Start with a clean attendance log</h3><p class="hint">This clears the ${n} saved check-ins. Students, icons, colors, belts and rank timelines all stay.</p>
+  <div class="stepr"><span>1. Save a full backup<small>Everything on this iPad, in one file</small></span>${cur('bk')?'<em>Saved</em>':''}<button class="btn sm" data-act="backup">${cur('bk')?'Save again':'Save backup'}</button></div>
+  <div class="stepr"><span>2. Export attendance<small>Spreadsheet of every check-in</small></span>${cur('cv')?'<em>Saved</em>':''}<button class="btn sm" data-act="csv">${cur('cv')?'Export again':'Export'}</button></div>
+  <div class="stepr"><span>3. Clear the check-ins<small>${cur('bk')&&cur('cv')?'Ready':'Finish steps 1 and 2 first'}</small></span><button class="btn sm bad" data-act="fresh"${cur('bk')&&cur('cv')?'':' disabled'}>Clear ${n} check-ins</button></div></div>`}
+async function fresh(){const l=log();if(!await ask('Clear all check-ins?',`${l.length} check-ins come off this iPad. Open the two files you saved and make sure they look right first. Students, icons, colors, belts and timelines are not touched.`,'Clear check-ins',1))return;
+  snapshot('before clearing attendance');const a=students(),count=a.length;a.forEach(s=>{const x=seenAll(s);if(x.length)s.seen=x}); // keep the rank evidence that lived in the log
+  if(!store(K.students,a)||students().length!==count)return;if(!store(K.log,[]))return;setState({freshDone:new Date().toISOString()});admin();grid();toast('Attendance cleared. Students and ranks are all still here.')}
+
+/* Backup and settings */
+function vData(){const last=localStorage.getItem(K.last),old=!last||Date.now()-new Date(last)>14*864e5,au=load(K.auto,null),va=load(K.vault,null);
+  return `<h3>Backup</h3><p class="hint">Everything lives in this iPad's browser. Save a backup every couple of weeks so a lost iPad or cleared browser can't take your ranks with it.</p><p class="hint" style="margin-top:8px;color:${old?'var(--warn)':'var(--ok)'}">${last?`Last backup: ${isoDate(last)}.`:'No backup saved from this iPad yet.'}</p>
+  <div class="row" style="margin-top:14px"><button class="btn go" data-act="backup">Save backup</button><button class="btn" data-act="restore">Restore from a file</button>${au?.students?`<button class="btn" data-act="undoauto">Undo to ${isoDate(au.savedAt)}</button>`:''}</div>
+  ${va?`<p class="hint" style="margin-top:16px">A copy of everything from before this update was locked away on ${isoDate(va.savedAt)}.</p><div class="row" style="margin-top:10px"><button class="btn sm" data-act="vault">Save that copy as a file</button></div>`:''}
+  ${freshCard()}
+  <h3>Export for Excel</h3><div class="row"><button class="btn" data-act="csv">Attendance</button><button class="btn" data-act="rcsv">Students and ranks</button></div>
+  <h3>Import rank dates</h3><p class="hint">Fills in belt dates, past belts and missing icons from an older app's backup or roster file. It never lowers a belt or removes anything.</p><div class="row" style="margin-top:12px"><button class="btn" data-act="merge">Choose a file</button></div>
+  <h3>Staff PIN</h3><div class="row"><button class="btn" data-act="pin">Change PIN</button></div>
+  <input type="file" id="restore" accept=".json,application/json" hidden>`}
+const capture=()=>({app:'rma-checkin',version:'3',savedAt:new Date().toISOString(),students:students(),log:log(),prefs:prefs(),pin:localStorage.getItem(K.pin),schedule:sched()});
+function snapshot(reason){const s=capture();if(!s.students.length&&!s.log.length)return;s.reason=reason;try{localStorage.setItem(K.auto,JSON.stringify(s))}catch(e){}}
+async function saveFile(text,name,type){const f=new File([text],name,{type});
+  if(navigator.maxTouchPoints>1&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError')return false}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);return true}
+async function backup(){const n=log().length;if(await saveFile(JSON.stringify(capture()),`rma_kiosk_backup_${ymd(new Date())}.json`,'application/json')){localStorage.setItem(K.last,new Date().toISOString());setState({bk:{n}});admin();toast('Backup saved')}}
+const csv=r=>r.map(x=>x.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
+async function exportLog(){const l=log();if(!l.length)return toast('No check-ins to export yet.');const n=l.length,r=[['Date','Time','Name','Class','Belt','Stripes','Entered']];
+  l.sort((a,b)=>a.ts<b.ts?-1:1).forEach(e=>{const t=new Date(e.ts);r.push([ymd(t),fTime(t),e.name,e.class,e.belt||'',e.stripes??'',e.manual?'Manual':'Kiosk'])});
+  if(await saveFile(csv(r),`rma_attendance_${ymd(new Date())}.csv`,'text/csv')){setState({cv:{n}});admin();toast(`${n} check-ins exported`)}}
+async function exportRoster(){const p=prefs(),l=log(),r=[['Name','Programs','Ranks Up','Belt','Stripes','Belt Earned','Months In Rank','On Hold','Hold Note','Check-ins','Joined','On Kiosk','Color','Emoji','Past Belts']];
+  students().sort((a,b)=>a.name.localeCompare(b.name)).forEach(s=>{const k=ranksUp(s),b=BELTS[s.belt],q=p[s.id]||{};r.push([s.name,(s.programs||[]).join(' + '),k?'Yes':'No',k?b.name:'',k&&b.stripes?(s.stripes||0):'',k&&s.beltDate?ymd(new Date(s.beltDate)):'',k?months(s.beltDate).toFixed(1):'',s.hold?'Yes':'No',s.holdNote||'',l.filter(e=>e.id===s.id).length,s.joined?ymd(new Date(s.joined)):'',s.active===false?'No':'Yes',q.color||'',q.emoji||'',(s.history||[]).map(h=>`${h.belt}: ${h.from?ymd(new Date(h.from)):'?'}${h.to?' to '+ymd(new Date(h.to)):''}`).join('; ')])});
+  if(await saveFile('\ufeff'+csv(r),`rma_roster_${ymd(new Date())}.csv`,'text/csv'))toast('Students and ranks exported')}
+function readFile(inp,fn){const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();r.onload=()=>fn(String(r.result));r.readAsText(f)}
+const parse=t=>{try{const b=JSON.parse(t);return b&&Array.isArray(b.students)&&b.students.every(s=>s&&s.id&&s.name)?b:null}catch(e){return null}};
+function apply(b){const ok=store(K.students,b.students)&&store(K.log,b.log||[])&&store(K.prefs,b.prefs||{});if(ok){if(b.pin)localStorage.setItem(K.pin,b.pin);if(b.schedule?.classes)store(K.sched,b.schedule)}admin();tick(true);return ok}
+async function restore(t){const b=parse(t);if(!b)return toast("That file isn't a check-in backup.");if(!await ask('Restore this backup?',`From ${isoDate(b.savedAt)}: ${b.students.length} students, ${(b.log||[]).length} check-ins, ${Object.keys(b.prefs||{}).length} icons.\n\nIt replaces what's on this iPad now. You can undo it.`,'Restore'))return;blocked=false;snapshot('before restoring a backup');if(apply(b))toast('Backup restored')}
+function parseCSV(t){const R=[];let r=[],c='',Q=false;t=t.replace(/^\ufeff/,'');for(let i=0;i<t.length;i++){const x=t[i];if(Q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else Q=false}else c+=x}else if(x==='"')Q=true;else if(x===','){r.push(c);c=''}else if(x==='\n'){r.push(c.replace(/\r$/,''));R.push(r);r=[];c=''}else c+=x}if(c||r.length){r.push(c);R.push(r)}return R}
+// Match names between files: exact, a one- or two-letter typo, or a first name only one student has
+function editDist(a,b){let r=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(n[j-1]+1,r[j]+1,r[j-1]+(a[i-1]===b[j-1]?0:1));r=n}return r[b.length]}
+function matchName(name,list){const k=norm(name),x=list.find(s=>norm(s.name)===k);if(x)return x;
+  const c=list.filter(s=>k.includes(' ')?editDist(k,norm(s.name))<=2:norm(s.name).split(' ')[0]===k);return c.length===1?c[0]:null}
+async function mergeRanks(t){let src=[],b=parse(t);
+  if(b)src=b.students.map(s=>({...s,look:(b.prefs||{})[s.id]}));
+  else{const[h,...rows]=parseCSV(t),i=n=>(h||[]).indexOf(n);if(i('Name')<0||i('Belt Earned')<0)return toast("That file doesn't have rank dates in it.");
+    src=rows.filter(r=>r[i('Name')]).map(r=>({name:r[i('Name')],belt:beltNo(r[i('Belt')]),stripes:+r[i('Stripes')]||0,beltDate:/^\d{4}-\d\d-\d\d$/.test(r[i('Belt Earned')])?noon(r[i('Belt Earned')]):null,joined:/^\d{4}-\d\d-\d\d$/.test(r[i('Joined')]||'')?noon(r[i('Joined')]):null,history:[],look:i('Color')>=0&&r[i('Color')]?{color:r[i('Color')],emoji:r[i('Emoji')]}:null}))}
+  const a=students(),p=prefs(),pr=programs();let dates=0,past=0,looks=0;const diff=[];
+  for(const f of src){const s=matchName(f.name,a);if(!s)continue;
+    if(f.look?.color&&!p[s.id]){p[s.id]={color:f.look.color,emoji:f.look.emoji||'🥋'};looks++}
+    if(f.joined&&(!s.joined||f.joined<s.joined))s.joined=f.joined;
+    if(!ranksUp(s,pr))continue;
+    (f.history||[]).forEach(h=>{if(!(s.history||[]).some(x=>x.belt===h.belt&&String(x.from).slice(0,10)===String(h.from).slice(0,10))){(s.history=s.history||[]).push(h);past++}});
+    (f.events||[]).forEach(e=>{if(!(s.events||[]).some(x=>x.ts===e.ts))(s.events=s.events||[]).push(e)});
+    if(f.belt===s.belt){if(f.beltDate&&(!s.beltDate||f.beltDate<s.beltDate)){s.beltDate=f.beltDate;dates++}if(f.stripeDate&&!s.stripeDate&&f.stripes===s.stripes)s.stripeDate=f.stripeDate}
+    else if(f.belt>=0)diff.push(`${s.name}: ${BELTS[s.belt].name} here, ${BELTS[f.belt].name} in the file`)}
+  if(!dates&&!past&&!looks)return toast('Nothing new in that file. No changes made.');
+  if(!await ask('Fill in from this file?',`${dates} belt date${dates===1?'':'s'}, ${past} past belt${past===1?'':'s'}, ${looks} icon${looks===1?'':'s'}.${diff.length?`\n\nBelts that don't match are left as they are here:\n${diff.join('\n')}`:''}`,'Fill them in'))return;
+  snapshot('before importing rank dates');if(store(K.students,a)&&store(K.prefs,p)){admin();grid();toast('Rank dates filled in')}}
+const pickFile=(id,fn)=>{const i=document.createElement('input');i.type='file';i.accept='.json,.csv,application/json,text/csv';i.style.display='none';document.body.append(i);i.onchange=()=>{readFile(i,fn);i.remove()};i.click()};
+function changePin(){const v=sheet(`<h2>Change staff PIN</h2><label for="np">New 4-digit PIN</label><input class="f pin" id="np" inputmode="numeric" maxlength="4" autocomplete="off"><p class="err" role="alert"></p><div class="row"><button class="btn grow" data-x>Cancel</button><button class="btn go grow" data-ok>Save</button></div>`);$('[data-ok]',v).onclick=()=>{const n=$('#np',v).value;if(!/^\d{4}$/.test(n))return $('.err',v).textContent='Use exactly 4 digits.';localStorage.setItem(K.pin,n);v.close();toast('PIN changed')}}
+
+/* ───────── Wiring ───────── */
+const ACT={exit(){$('#admin').hidden=true;tick(true)},addclass(){classSheet(null)},editclass:b=>classSheet(b.dataset.id),addstudent(){editSheet(null)},student:b=>studentSheet(b.dataset.id),addentry:entrySheet,csv:exportLog,rcsv:exportRoster,backup,fresh,pin:changePin,
+  restore(){pickFile('restore',restore)},merge(){pickFile('merge',mergeRanks)},
+  async vault(){const v=load(K.vault,null);if(!v)return;const g=k=>{try{return JSON.parse(v.raw[k])}catch(e){return null}};if(await saveFile(JSON.stringify({app:'rma-checkin',version:'2',savedAt:v.savedAt,students:g(K.students)||[],log:g(K.log)||[],prefs:g(K.prefs)||{},pin:v.raw[K.pin]||null}),`rma_kiosk_before_update_${ymd(new Date(v.savedAt))}.json`,'application/json'))toast('Copy saved')},
+  async undoauto(){const b=load(K.auto,null);if(!b?.students)return;if(await ask(`Go back to ${isoDate(b.savedAt)}?`,`Saved ${b.reason||'automatically'}: ${b.students.length} students, ${(b.log||[]).length} check-ins.`,'Go back')){snapshot('before undo');if(apply(b))toast('Restored')}},
+  async delentry(b){const l=log(),i=l.findIndex(e=>e.ts===b.dataset.ts&&(e.id||'')===b.dataset.id);if(i<0)return;const e=l[i];l.splice(i,1);if(store(K.log,l)){admin();toast(`${e.name} removed`,()=>{const x=log();x.push(e);store(K.log,x);admin()})}}};
+$('#admin').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;$('#admin').scrollTop=0;return admin()}const b=e.target.closest('[data-act]');if(b&&ACT[b.dataset.act])ACT[b.dataset.act](b)});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-in]');if(b)tap(b.dataset.in)});
+$('.gear').onclick=pinGate;
+makeVault();students();prefs();log();
+if(blocked)toast('Some saved data could not be read. Nothing has been changed.');
+if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
+tick(true);setInterval(tick,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick(true)});
