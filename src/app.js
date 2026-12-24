@@ -1,12 +1,13 @@
 'use strict';
 /* ───────── Belts, looks, programs (same order as before: saved belts are stored by position) ───────── */
 const BELTS=[
- {name:'White',main:'#e8e8e8',stripes:true,months:3},{name:'Orange',main:'#f97316',stripes:true,months:3},
- {name:'Yellow',main:'#eab308',stripes:true,months:3},{name:'Yellow / Purple Tip',main:'#eab308',tip:'#6d28d9',months:3},
- {name:'Purple',main:'#6d28d9',stripes:true,months:3},{name:'Green',main:'#16a34a',stripes:true,months:3},
- {name:'Blue',main:'#2563eb',stripes:true,months:3},{name:'Blue / Brown Tip',main:'#2563eb',tip:'#5b3218',months:3},
- {name:'Brown',main:'#5b3218',stripes:true,months:3},{name:'Red',main:'#dc2626',stripes:true,months:6},
+ {name:'White',main:'#efefef',stripe:'#f97316',months:3},{name:'Orange',main:'#f97316',stripe:'#fde047',months:3},
+ {name:'Yellow',main:'#facc15',stripe:'#6d28d9',months:3},{name:'Yellow / Purple Tip',main:'#facc15',tip:'#6d28d9',months:3},
+ {name:'Purple',main:'#6d28d9',stripe:'#22c55e',months:3},{name:'Green',main:'#16a34a',stripe:'#1d4ed8',months:3},
+ {name:'Blue',main:'#2563eb',months:3},{name:'Blue / Brown Tip',main:'#2563eb',tip:'#5b3218',months:3},
+ {name:'Brown',main:'#5b3218',stripe:'#ef2b2d',months:3},{name:'Red',main:'#dc2626',months:6},
  {name:'Red / Black Tip',main:'#dc2626',tip:'#0a0a0a',months:6},{name:'Black',main:'#0a0a0a',months:null}];
+BELTS.forEach(b=>b.stripes=!!b.stripe);
 const MAX_STRIPES=2;
 const BASE_PROGRAMS=[['Young Warriors',1],['Kids Karate',1],['Adult Karate',1],['Kids Kickboxing',0],['Adult Kickboxing',0],["Women's Kickboxing",0]];
 const EXTRA_CLASSES=['Karate (All Ages)','Fight Night','Private Lesson','Open Gym'];
@@ -17,7 +18,8 @@ const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturda
 const PLAN_DAYS=[1,2,3,4,5,6],DAY_START=16*60+30,DAY_END=20*60+30,LAST_END=21*60+30,STEP=15,ROW=27;
 
 /* ───────── Storage. Student keys are unchanged, so existing data is read in place ───────── */
-const K={students:'rma2_students',log:'rma2_log',prefs:'rma2_prefs',pin:'rma2_pin',sync:'rma2_sync_report',auto:'rma2_auto_backup',last:'rma2_last_backup',sched:'rma3_schedule',vault:'rma3_vault',state:'rma3_state'};
+const K={students:'rma2_students',log:'rma2_log',prefs:'rma2_prefs',pin:'rma2_pin',sync:'rma2_sync_report',auto:'rma2_auto_backup',last:'rma2_last_backup',sched:'rma3_schedule',vault:'rma3_vault',state:'rma3_state',ticker:'rma3_ticker',size:'rma3_size'};
+const WAIVER='https://docs.google.com/forms/d/e/1FAIpQLSeLdhzmApSAMucKtEJwxGw4sC4qHzzOjAY1eor9z64eTN3LDg/viewform';
 let blocked=false;
 function load(k,fb){const raw=localStorage.getItem(k);if(raw===null)return fb;try{const v=JSON.parse(raw);return v===null?fb:v}catch(e){
   // Never treat unreadable data as "empty": that would let the next save wipe it
@@ -47,10 +49,15 @@ const noon=v=>{const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d,12)
 const norm=n=>String(n||'').trim().toLowerCase().replace(/\s+/g,' ');
 const beltNo=n=>BELTS.findIndex(b=>norm(b.name)===norm(n));
 const months=i=>i?(Date.now()-new Date(i))/(864e5*30.44):0;
+// Calendar time since a date: "7 mo 23 d"
+function since(iso){if(!iso)return null;const a=new Date(iso),b=new Date();a.setHours(0,0,0,0);b.setHours(0,0,0,0);if(isNaN(a)||a>b)return{m:0,d:0};
+  let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();const step=n=>{const x=new Date(a.getFullYear(),a.getMonth()+n,1);x.setDate(Math.min(a.getDate(),new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x};
+  if(step(m)>b)m--;return{m,d:Math.round((b-step(m))/864e5)}}
+const timeIn=iso=>{const x=since(iso);if(!x)return 'No date';const y=Math.floor(x.m/12),m=x.m%12;return y?`${y} yr${m?` ${m} mo`:''}`:x.m?`${m} mo${x.d?` ${x.d} d`:''}`:x.d?`${x.d} day${x.d===1?'':'s'}`:'Today'};
 const span=m=>m<1?(d=>d<1?'less than a day':d+(d===1?' day':' days'))(Math.floor(m*30.44)):(m<10?m.toFixed(1):Math.round(m))+' months';
 const isIn=(id,cls,day,l)=>l.some(e=>e.id===id&&e.class===cls&&new Date(e.ts).toDateString()===day);
 function belt(i,n){const b=BELTS[i]||BELTS[0],k=b.stripes?Math.min(n||0,MAX_STRIPES):0;
-  return `<span class="belt" role="img" aria-label="${esc(b.name)} belt${k?`, ${k} stripe${k>1?'s':''}`:''}"><i style="background:${b.main}"></i>${b.tip?`<u style="background:${b.tip}"></u>`:''}${Array.from({length:k},(_,j)=>`<s style="right:${10+j*13}px"></s>`).join('')}</span>`}
+  return `<span class="belt" role="img" aria-label="${esc(b.name)} belt${k?`, ${k} stripe${k>1?'s':''}`:''}"><i style="background:${b.main}"></i>${b.tip?`<u style="background:${b.tip}"></u>`:''}${Array.from({length:k},(_,j)=>`<s style="right:${9+j*16}px;background:${b.stripe}"></s>`).join('')}</span>`}
 let toastT;function toast(msg,undo){let t=$('#toast');if(t)t.remove();t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.textContent=msg;
   if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{t.remove();undo()};t.append(b)}document.body.append(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),undo?6500:3600)}
 function sheet(html,wide){const v=document.createElement('div');v.className='veil';v.innerHTML=`<div class="sheet${wide?' wide':''}" role="dialog" aria-modal="true">${html}</div>`;document.body.append(v);
@@ -72,12 +79,38 @@ const ranksUp=(s,p=programs())=>(s.programs||[]).some(n=>/karate/i.test(n)||p.so
 const classFor=n=>n==='Karate (All Ages)'?[n,'Kids Karate','Adult Karate']:[n];
 const classColor=n=>CLASS_COLORS[n]||COLORS[[...n].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7)%COLORS.length];
 
+/* ───────── Screens: home, check-in, waiver ───────── */
+let screen='home',idleT,waiverT,waiverLoads=0;
+function go(to){screen=to;$('#home').hidden=to!=='home';$('#kiosk').hidden=to!=='check';$('#waiver').hidden=to!=='waiver';
+  $('.gear').hidden=to==='waiver';$('.gear').classList.toggle('light',to==='home');document.body.classList.toggle('white',to!=='check');
+  clearTimeout(waiverT);const box=$('#wframe');box.innerHTML='';
+  if(to==='waiver'){waiverLoads=0;$('#wdone').textContent='Back to home';$('#wdone').classList.remove('hot');
+    const f=document.createElement('iframe');f.title='RMA waiver form';f.src=WAIVER+'?embedded=true';
+    f.onload=()=>{waiverLoads++;if(waiverLoads<2)return;$('#wdone').textContent='Done, back to home';$('#wdone').classList.add('hot');clearTimeout(waiverT);waiverT=setTimeout(()=>go('home'),6e4)};
+    box.append(f);waiverT=setTimeout(()=>go('home'),15*6e4)}
+  scrollTo(0,0);ticker();if(to!=='waiver')tick(true);idle()}
+function idle(){clearTimeout(idleT);if(screen==='check')idleT=setTimeout(()=>{if(!$('#admin').hidden||$('#done'))return idle();$$('.veil').forEach(v=>v.remove());go('home')},9e4)}
+
+/* ───────── Scrolling text ───────── */
+const SPEEDS={slow:45,normal:80,fast:130};
+const DEF_TICKER={on:true,speed:'normal',home:true,check:true,lines:['Welcome to Rains Martial Arts','Tap Check In, then find your name','New here? Tap New Member to sign the waiver']};
+const tickerSet=()=>{const x=load(K.ticker,null);return x&&Array.isArray(x.lines)?{...DEF_TICKER,...x}:DEF_TICKER};
+function fillTicker(el,c){const lines=c.lines.map(x=>x.trim()).filter(Boolean);el.innerHTML='';if(!lines.length)return false;
+  const run=document.createElement('div');run.className='run';const one=lines.map(x=>`<span>${esc(x)}</span><i></i>`).join('');
+  run.innerHTML=`<div>${one}</div>`;el.append(run);const w=run.firstChild.offsetWidth||600,copies=Math.max(2,Math.ceil((el.offsetWidth||1200)/w)+1);
+  run.innerHTML=`<div>${one}</div>`+`<div aria-hidden="true">${one}</div>`.repeat(copies-1);
+  run.style.setProperty('--w',w+'px');run.style.animationDuration=(w/SPEEDS[c.speed]).toFixed(2)+'s';return true}
+function ticker(){const c=tickerSet(),el=$('#ticker'),show=c.on&&c.lines.some(x=>x.trim())&&((screen==='home'&&c.home)||(screen==='check'&&c.check));
+  el.hidden=!show;if(show)fillTicker(el,c);else el.innerHTML='';document.body.style.setProperty('--tick',show?el.offsetHeight+'px':'0px')}
+const size=()=>['small','medium','large'].includes(load(K.size,'medium'))?load(K.size,'medium'):'medium';
+
 /* ───────── Check-in screen ───────── */
 let lastKey='';
 function tick(force){const now=new Date(),open=openNow(now);
   $('#date').textContent=`${DAYS[now.getDay()]}, ${MON[now.getMonth()]} ${now.getDate()}`;$('#time').textContent=fTime(now);
   const key=now.toDateString()+open.map(c=>c.id+c.name+c.c).join()+(open.length?'':mins(now));
   if(key===lastKey&&!force)return;lastKey=key;
+  const nx=open.length?null:nextClass(now);$('#hsub').textContent=open.length?`Open now for ${open.map(c=>c.name).join(' and ')}`:nx?`Next: ${nx.c.name}, ${nx.when==='today'?'':nx.when+' '}${tm(nx.c.o)}`:'';
   const n=$('.now');n.classList.toggle('open',!!open.length);
   if(open.length){$('h1',n).textContent=open.map(c=>c.name).join(' / ');$('p',n).textContent='Check-in is open. Tap your name.'}
   else{const x=nextClass(now);$('h1',n).textContent='Check-in is closed';$('p',n).textContent=x?`Next: ${x.c.name}, opens ${x.when==='today'?'at':x.when+' at'} ${tm(x.c.o)}`:'No classes on the schedule'}
@@ -89,7 +122,7 @@ function grid(open=openNow()){const p=prefs(),pr=programs(),l=log(),day=new Date
     return `<button class="tile${k?'':' plain'}${inn?' in':''}" data-in="${esc(s.id)}"${k?` style="--c:${esc(k.color)}"`:''}><span class="em">${k?esc(k.emoji):'👤'}</span><span class="nm">${esc(s.name)}</span>${ranksUp(s,pr)?belt(s.belt,s.stripes):''}</button>`};
   const want=new Set(open.flatMap(c=>classFor(c.name))),mine=all.filter(s=>(s.programs||[]).some(x=>want.has(x))),rest=all.filter(s=>!mine.includes(s));
   const block=(t,a)=>a.length?`<section class="sec">${t?`<h2>${esc(t)}</h2>`:''}<div class="grid">${a.map(tile).join('')}</div></section>`:'';
-  $('#grid').innerHTML=mine.length&&rest.length?block(open.map(c=>c.name).join(' / '),mine)+block('Everyone else',rest):block('',all)}
+  $('#grid').className=size();$('#grid').innerHTML=mine.length&&rest.length?block(open.map(c=>c.name).join(' / '),mine)+block('Everyone else',rest):block('',all)}
 function tap(id){if(!prefs()[id])return picker(id,()=>choose(id));choose(id)}
 function choose(id){const s=find(id),open=openNow();if(!s)return;
   if(!open.length){const x=nextClass();const v=sheet(`<h2>Check-in is closed</h2><p>${x?`${esc(x.c.name)} is next. Check-in opens ${x.when==='today'?'':esc(x.when)+' '}at ${tm(x.c.o)}.`:'There are no classes on the schedule.'}</p><div class="row end"><button class="btn go grow" data-x>OK</button></div>`);setTimeout(v.close,6000);return}
@@ -111,12 +144,13 @@ function picker(id,then){const s=find(id),cur=prefs()[id];let c=cur?.color||COLO
     if('ok'in b.dataset){const p=prefs();p[id]={color:c,emoji:e};if(store(K.prefs,p)){v.close();grid();then?then():admin()}}})}
 
 /* ───────── Admin ───────── */
-let tab='schedule',q='',view='active',lq='';
+let order='rank',tab='schedule',q='',view='active',lq='';
 function pinGate(){const v=sheet(`<h2>Staff PIN</h2><label for="pin">4 digits</label><input id="pin" class="f pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><p class="err" role="alert"></p><div class="row"><button class="btn grow" data-x>Cancel</button></div>`);
   const i=$('#pin',v);i.focus();i.oninput=()=>{if(i.value.length<4)return;if(i.value===(localStorage.getItem(K.pin)||'1234')){v.close();$('#admin').hidden=false;admin()}else{i.value='';$('.err',v).textContent='Wrong PIN. Try again.'}}}
 function admin(){const a=$('#admin');if(a.hidden)return;const y=a.scrollTop;
-  a.innerHTML=`<div class="abar"><div class="row"><h2>RMA staff</h2><button class="btn sm" data-act="exit">Back to check-in</button></div><div class="tabs" role="tablist">${[['schedule','Class schedule'],['students','Students and ranks'],['attendance','Attendance'],['data','Backup and settings']].map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${t}</button>`).join('')}</div></div><div class="body">${({schedule:vSchedule,students:vStudents,attendance:vAttendance,data:vData})[tab]()}</div>`;
-  a.scrollTop=y;if(tab==='schedule')wirePlan();
+  a.innerHTML=`<div class="abar"><div class="row"><h2>RMA staff</h2><button class="btn sm" data-act="exit">Back to check-in</button></div><div class="tabs" role="tablist">${[['schedule','Class schedule'],['students','Students and ranks'],['attendance','Attendance'],['ticker','Scrolling text'],['data','Backup and settings']].map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${t}</button>`).join('')}</div></div><div class="body">${({schedule:vSchedule,students:vStudents,attendance:vAttendance,ticker:vTicker,data:vData})[tab]()}</div>`;
+  a.scrollTop=y;if(tab==='schedule')wirePlan();if(tab==='ticker')wireTicker();
+  const so=$('#sort',a);if(so)so.onchange=()=>{order=so.value;$('#slist').innerHTML=studentRows()};
   const f=$('#q',a);if(f)f.oninput=()=>{q=f.value;$('#slist').innerHTML=studentRows()};const g=$('#lq',a);if(g)g.oninput=()=>{lq=g.value;$('#ltab').innerHTML=logTable()};
   const vw=$('#view',a);if(vw)vw.onchange=()=>{view=vw.value;$('#slist').innerHTML=studentRows()};const rf=$('#restore',a);if(rf)rf.onchange=()=>readFile(rf,restore);const mf=$('#merge',a);if(mf)mf.onchange=()=>readFile(mf,mergeRanks)}
 
@@ -170,10 +204,10 @@ const resetTs=()=>{const r=load(K.sync,null);return r&&r.rebuilt?new Date(r.when
 const wasReset=(s,t=resetTs())=>!!t&&!!s.beltDate&&Math.abs(new Date(s.beltDate)-t)<10000;
 function vStudents(){const pr=programs(),lost=students().filter(s=>s.active!==false&&ranksUp(s,pr)&&wasReset(s));
   return `${lost.length?`<div class="card alert"><h3>Check ${lost.length} rank date${lost.length>1?'s':''}</h3><p class="hint">When the app moved to this address on ${isoDate(load(K.sync,{}).when)}, belts and icons came across but the dates belts were earned started over. Import a file from the older app to fill them in, or open a student and set the date.</p><div class="row" style="margin-top:14px"><button class="btn" data-act="merge">Import rank dates</button></div></div>`:''}
-  <h3>Students and ranks</h3><div class="row"><input class="f grow" id="q" placeholder="Search students" aria-label="Search students" value="${esc(q)}" style="flex-basis:200px"><select class="f" id="view" aria-label="Show" style="width:210px">${[['active','On check-in screen'],['rank','Belt students'],['hold','On hold'],['off','Hidden'],['all','Everyone']].map(([k,t])=>`<option value="${k}"${view===k?' selected':''}>${t}</option>`).join('')}</select><button class="btn go" data-act="addstudent">Add a student</button></div><div id="slist" style="margin-top:12px">${studentRows()}</div>`}
+  <h3>Students and ranks</h3><div class="row"><input class="f grow" id="q" placeholder="Search students" aria-label="Search students" value="${esc(q)}" style="flex-basis:200px"><select class="f" id="view" aria-label="Show" style="width:210px">${[['active','On check-in screen'],['rank','Belt students'],['hold','On hold'],['off','Hidden'],['all','Everyone']].map(([k,t])=>`<option value="${k}"${view===k?' selected':''}>${t}</option>`).join('')}</select><select class="f" id="sort" aria-label="Sort by" style="width:210px">${[['rank','Sort by belt'],['time','Longest at belt first'],['name','Sort by name']].map(([k,t])=>`<option value="${k}"${order===k?' selected':''}>${t}</option>`).join('')}</select><button class="btn go" data-act="addstudent">Add a student</button></div><p class="hint" style="margin-top:12px">The time is how long each student has been at their belt. <span class="gr">Green</span> means they've passed the usual time for it.</p><div id="slist" style="margin-top:12px">${studentRows()}</div>`}
 function studentRows(){const pr=programs(),p=prefs(),F={active:s=>s.active!==false,off:s=>s.active===false,rank:s=>s.active!==false&&ranksUp(s,pr),hold:s=>s.hold,all:()=>true}[view];
-  const a=students().filter(s=>F(s)&&s.name.toLowerCase().includes(q.toLowerCase())).map(s=>[s,ranksUp(s,pr)]).sort(([a,x],[b,y])=>y-x||(x?b.belt-a.belt||(b.stripes||0)-(a.stripes||0):0)||a.name.localeCompare(b.name));
-  return a.map(([s,r])=>`<button class="st" data-act="student" data-id="${esc(s.id)}"><span class="av"${p[s.id]?` style="--c:${esc(p[s.id].color)}"`:''}>${esc(p[s.id]?.emoji||'👤')}</span><span><b>${esc(s.name)}</b>${s.hold?'<span class="tag">On hold</span>':''}${s.active===false?'<span class="tag">Hidden</span>':''}<small>${r?`${BELTS[s.belt].name}, ${wasReset(s)||!s.beltDate?'date needs checking':span(months(s.beltDate))}`:esc((s.programs||[]).join(', '))}</small></span>${r?belt(s.belt,s.stripes):''}</button>`).join('')||'<p class="hint">No students match.</p>'}
+  const a=students().filter(s=>F(s)&&s.name.toLowerCase().includes(q.toLowerCase())).map(s=>[s,ranksUp(s,pr)]).sort(([a,x],[b,y])=>order==='name'?a.name.localeCompare(b.name):y-x||(x&&order==='time'?String(a.beltDate||'9').localeCompare(String(b.beltDate||'9')):0)||(x?b.belt-a.belt||(b.stripes||0)-(a.stripes||0):0)||a.name.localeCompare(b.name));
+  return a.map(([s,r])=>`<button class="st" data-act="student" data-id="${esc(s.id)}"><span class="av"${p[s.id]?` style="--c:${esc(p[s.id].color)}"`:''}>${esc(p[s.id]?.emoji||'👤')}</span><span><b>${esc(s.name)}</b>${s.hold?'<span class="tag">On hold</span>':''}${s.active===false?'<span class="tag">Hidden</span>':''}<small>${r?`${BELTS[s.belt].name}${BELTS[s.belt].stripes&&s.stripes?`, ${s.stripes} stripe${s.stripes>1?'s':''}`:''}`:esc((s.programs||[]).join(', '))}</small></span>${r?`<span class="tir${BELTS[s.belt].months&&!wasReset(s)&&(since(s.beltDate)?.m||0)>=BELTS[s.belt].months?' ready':''}"><b>${wasReset(s)?'Check date':timeIn(s.beltDate)}</b><small>since ${isoDate(s.beltDate)}</small></span>${belt(s.belt,s.stripes)}`:'<span></span><span></span>'}</button>`).join('')||'<p class="hint">No students match.</p>'}
 function sightings(id,l=log()){const out=[];l.filter(e=>e.id===id&&e.belt).sort((a,b)=>a.ts<b.ts?-1:1).forEach(e=>{const x=out.at(-1),n=+e.stripes||0;if(x&&x.belt===e.belt&&x.stripes===n)x.last=e.ts;else out.push({belt:e.belt,stripes:n,first:e.ts,last:e.ts})});return out}
 function seenAll(s){const out=[];[...(s.seen||[]),...sightings(s.id)].forEach(e=>{const x=out.at(-1);if(x&&x.belt===e.belt&&x.stripes===e.stripes){if(e.last>x.last)x.last=e.last}else out.push({...e})});return out}
 function timeline(s){const li=(b,n,t,sub,x='')=>`<li>${belt(b,n)}<span>${t}<small>${sub}</small></span>${x}</li>`,rows=[];
@@ -184,7 +218,7 @@ function timeline(s){const li=(b,n,t,sub,x='')=>`<li>${belt(b,n)}<span>${t}<smal
   return `<ul class="tl">${rows.sort((a,b)=>String(b[0]||'').localeCompare(String(a[0]||''))).map(r=>r[1]).join('')}</ul>`}
 function studentSheet(id){const s=find(id);if(!s)return;const r=ranksUp(s),b=BELTS[s.belt]||BELTS[0],p=prefs()[id],see=r?seenAll(s):[];
   const v=sheet(`<div class="row"><span class="av"${p?` style="--c:${esc(p.color)}"`:''}>${esc(p?.emoji||'👤')}</span><h2 class="grow">${esc(s.name)}</h2><button class="btn sm" data-do="look">Change icon</button></div>
-   ${r?`<div style="margin-top:20px">${belt(s.belt,s.stripes).replace('class="belt"','class="belt" style="height:26px"')}</div><p>${b.name}${b.stripes?`, ${s.stripes||0} of ${MAX_STRIPES} stripes`:''}. ${wasReset(s)||!s.beltDate?'The date earned needs checking.':`${span(months(s.beltDate))} at this belt${b.months?`, usually ${b.months}`:''}.`}${s.hold?` On hold${s.holdNote?`: ${esc(s.holdNote)}`:''}.`:''}</p>
+   ${r?`<div style="margin-top:20px">${belt(s.belt,s.stripes).replace('class="belt"','class="belt" style="height:26px"')}</div><p>${b.name}${b.stripes?`, ${s.stripes||0} of ${MAX_STRIPES} stripes`:''}. ${wasReset(s)||!s.beltDate?'The date earned needs checking.':`${timeIn(s.beltDate)} at this belt${b.months?`, usually ${b.months} months`:''}.`}${s.hold?` On hold${s.holdNote?`: ${esc(s.holdNote)}`:''}.`:''}</p>
    <div class="row" style="margin-top:14px"><button class="btn go sm" data-do="promote"${BELTS[s.belt+1]?'':' disabled'}>Promote</button><button class="btn sm" data-do="stripe"${b.stripes&&(s.stripes||0)<MAX_STRIPES?'':' disabled'}>Add stripe</button><button class="btn sm" data-do="unstripe"${s.stripes&&b.stripes?'':' disabled'}>Remove stripe</button><button class="btn sm" data-do="demote"${s.belt?'':' disabled'}>Back one belt</button><button class="btn sm" data-do="hold">${s.hold?'Release hold':'Hold'}</button></div>
    <h3 style="font-size:26px;margin-top:26px">Rank timeline</h3>${timeline(s)}<div class="row" style="margin-top:12px"><button class="btn sm" data-do="past">Add a past belt</button></div>
    ${see.length?`<h3 style="font-size:26px;margin-top:26px">Rank at check-in</h3><p class="hint">What the check-in log showed. Handy for working out a missing date.</p><ul class="tl">${see.slice().reverse().map(x=>`<li>${belt(Math.max(beltNo(x.belt),0),x.stripes)}<span>${esc(x.belt)}${x.stripes?`, ${x.stripes} stripe${x.stripes>1?'s':''}`:''}<small>${isoDate(x.first)}${x.last!==x.first?` to ${isoDate(x.last)}`:''}</small></span></li>`).join('')}</ul>`:''}`:`<p>${esc((s.programs||[]).join(', '))}. No belts in ${(s.programs||[]).length>1?'these programs':'this program'}.</p>`}
@@ -219,6 +253,24 @@ function editSheet(id){const s=id?find(id):{name:'',programs:[],belt:0,stripes:0
     if(id)update(id,put);else{const x={id:newId(),name,programs:[],belt:0,stripes:0,beltDate:now,stripeDate:null,hold:false,holdNote:'',joined:now,active:true,history:[]};put(x);x.events=[];const a=students();a.push(x);store(K.students,a)}
     v.close();admin();grid();toast(id?'Saved':`${name} added`)}}
 
+/* Scrolling text tab */
+function vTicker(){const c=tickerSet(),sw=(k,t)=>`<label class="sw1"><input type="checkbox" data-k="${k}"${c[k]?' checked':''}> ${t}</label>`;
+  return `<h3>Scrolling text</h3><p class="hint">These messages scroll across the top of the iPad, one after another. Changes save as you type.</p>
+  <div class="ticker prev" id="tprev"></div>
+  <div class="tlines">${c.lines.map((x,i)=>`<div class="row"><input class="f grow" data-line="${i}" maxlength="160" aria-label="Message ${i+1}" value="${esc(x)}" placeholder="Type a message"><button class="x" data-up="${i}" aria-label="Move message ${i+1} up"${i?'':' disabled'}>↑</button><button class="x" data-rm="${i}" aria-label="Delete message ${i+1}">✕</button></div>`).join('')}</div>
+  <div class="row" style="margin-top:14px"><button class="btn go" data-add>Add a message</button></div>
+  <h3>Speed</h3><div class="chips">${Object.keys(SPEEDS).map(s=>`<button class="chip" data-speed="${s}" aria-pressed="${c.speed===s}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}</div>
+  <h3>Where it shows</h3>${sw('on','Scrolling text is on')}${sw('home','Show on the home page')}${sw('check','Show on the check-in screen')}`}
+function wireTicker(){const cur=()=>JSON.parse(JSON.stringify(tickerSet())),a=$('#admin');
+  const prev=()=>{const c=tickerSet();if(!c.on||!fillTicker($('#tprev'),c))$('#tprev').innerHTML=`<p>${c.on?'Add a message to see it here':'Scrolling text is off'}</p>`};prev();
+  const save=(c,redraw)=>{if(!store(K.ticker,c))return;ticker();redraw?admin():prev()};
+  $$('[data-line]',a).forEach(i=>i.oninput=()=>{const c=cur();c.lines[+i.dataset.line]=i.value;save(c)});
+  $$('[data-up]',a).forEach(b=>b.onclick=()=>{const c=cur(),i=+b.dataset.up;[c.lines[i-1],c.lines[i]]=[c.lines[i],c.lines[i-1]];save(c,1)});
+  $$('[data-rm]',a).forEach(b=>b.onclick=()=>{const c=cur(),old=cur();c.lines.splice(+b.dataset.rm,1);save(c,1);toast('Message deleted',()=>{store(K.ticker,old);ticker();admin()})});
+  $('[data-add]',a).onclick=()=>{const c=cur();c.lines.push('');save(c,1);$$('[data-line]',a).at(-1).focus()};
+  $$('[data-speed]',a).forEach(b=>b.onclick=()=>{const c=cur();c.speed=b.dataset.speed;save(c,1)});
+  $$('[data-k]',a).forEach(b=>b.onchange=()=>{const c=cur();c[b.dataset.k]=b.checked;save(c)})}
+
 /* Attendance */
 function vAttendance(){const l=log(),day=new Date().toDateString(),t=l.filter(e=>new Date(e.ts).toDateString()===day),cls=[...new Set(t.map(e=>e.class))];
   return `<h3>Today</h3><div class="nums"><div><b class="d">${t.length}</b><span>check-ins today</span></div><div><b class="d">${new Set(t.map(e=>e.id||e.name)).size}</b><span>students today</span></div><div><b class="d">${l.length}</b><span>check-ins saved</span></div></div>${cls.length?`<p class="hint">${cls.map(c=>`${esc(c)}: ${t.filter(e=>e.class===c).length}`).join(' &nbsp; ')}</p>`:''}
@@ -251,9 +303,10 @@ function vData(){const last=localStorage.getItem(K.last),old=!last||Date.now()-n
   ${freshCard()}
   <h3>Export for Excel</h3><div class="row"><button class="btn" data-act="csv">Attendance</button><button class="btn" data-act="rcsv">Students and ranks</button></div>
   <h3>Import rank dates</h3><p class="hint">Fills in belt dates, past belts and missing icons from an older app's backup or roster file. It never lowers a belt or removes anything.</p><div class="row" style="margin-top:12px"><button class="btn" data-act="merge">Choose a file</button></div>
+  <h3>Check-in button size</h3><div class="chips">${['small','medium','large'].map(s=>`<button class="chip" data-act="size" data-s="${s}" aria-pressed="${size()===s}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}</div>
   <h3>Staff PIN</h3><div class="row"><button class="btn" data-act="pin">Change PIN</button></div>
   <input type="file" id="restore" accept=".json,application/json" hidden>`}
-const capture=()=>({app:'rma-checkin',version:'3',savedAt:new Date().toISOString(),students:students(),log:log(),prefs:prefs(),pin:localStorage.getItem(K.pin),schedule:sched()});
+const capture=()=>({app:'rma-checkin',version:'3',savedAt:new Date().toISOString(),students:students(),log:log(),prefs:prefs(),pin:localStorage.getItem(K.pin),schedule:sched(),ticker:tickerSet(),size:size()});
 function snapshot(reason){const s=capture();if(!s.students.length&&!s.log.length)return;s.reason=reason;try{localStorage.setItem(K.auto,JSON.stringify(s))}catch(e){}}
 async function saveFile(text,name,type){const f=new File([text],name,{type});
   if(navigator.maxTouchPoints>1&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError')return false}}
@@ -268,7 +321,7 @@ async function exportRoster(){const p=prefs(),l=log(),r=[['Name','Programs','Ran
   if(await saveFile('\ufeff'+csv(r),`rma_roster_${ymd(new Date())}.csv`,'text/csv'))toast('Students and ranks exported')}
 function readFile(inp,fn){const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();r.onload=()=>fn(String(r.result));r.readAsText(f)}
 const parse=t=>{try{const b=JSON.parse(t);return b&&Array.isArray(b.students)&&b.students.every(s=>s&&s.id&&s.name)?b:null}catch(e){return null}};
-function apply(b){const ok=store(K.students,b.students)&&store(K.log,b.log||[])&&store(K.prefs,b.prefs||{});if(ok){if(b.pin)localStorage.setItem(K.pin,b.pin);if(b.schedule?.classes)store(K.sched,b.schedule)}admin();tick(true);return ok}
+function apply(b){const ok=store(K.students,b.students)&&store(K.log,b.log||[])&&store(K.prefs,b.prefs||{});if(ok){if(b.pin)localStorage.setItem(K.pin,b.pin);if(b.schedule?.classes)store(K.sched,b.schedule);if(b.ticker?.lines)store(K.ticker,b.ticker);if(b.size)store(K.size,b.size)}ticker();admin();tick(true);return ok}
 async function restore(t){const b=parse(t);if(!b)return toast("That file isn't a check-in backup.");if(!await ask('Restore this backup?',`From ${isoDate(b.savedAt)}: ${b.students.length} students, ${(b.log||[]).length} check-ins, ${Object.keys(b.prefs||{}).length} icons.\n\nIt replaces what's on this iPad now. You can undo it.`,'Restore'))return;blocked=false;snapshot('before restoring a backup');if(apply(b))toast('Backup restored')}
 function parseCSV(t){const R=[];let r=[],c='',Q=false;t=t.replace(/^\ufeff/,'');for(let i=0;i<t.length;i++){const x=t[i];if(Q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else Q=false}else c+=x}else if(x==='"')Q=true;else if(x===','){r.push(c);c=''}else if(x==='\n'){r.push(c.replace(/\r$/,''));R.push(r);r=[];c=''}else c+=x}if(c||r.length){r.push(c);R.push(r)}return R}
 // Match names between files: exact, a one- or two-letter typo, or a first name only one student has
@@ -295,16 +348,17 @@ const pickFile=(id,fn)=>{const i=document.createElement('input');i.type='file';i
 function changePin(){const v=sheet(`<h2>Change staff PIN</h2><label for="np">New 4-digit PIN</label><input class="f pin" id="np" inputmode="numeric" maxlength="4" autocomplete="off"><p class="err" role="alert"></p><div class="row"><button class="btn grow" data-x>Cancel</button><button class="btn go grow" data-ok>Save</button></div>`);$('[data-ok]',v).onclick=()=>{const n=$('#np',v).value;if(!/^\d{4}$/.test(n))return $('.err',v).textContent='Use exactly 4 digits.';localStorage.setItem(K.pin,n);v.close();toast('PIN changed')}}
 
 /* ───────── Wiring ───────── */
-const ACT={exit(){$('#admin').hidden=true;tick(true)},addclass(){classSheet(null)},editclass:b=>classSheet(b.dataset.id),addstudent(){editSheet(null)},student:b=>studentSheet(b.dataset.id),addentry:entrySheet,csv:exportLog,rcsv:exportRoster,backup,fresh,pin:changePin,
+const ACT={exit(){$('#admin').hidden=true;go('check')},addclass(){classSheet(null)},editclass:b=>classSheet(b.dataset.id),addstudent(){editSheet(null)},student:b=>studentSheet(b.dataset.id),addentry:entrySheet,csv:exportLog,rcsv:exportRoster,backup,fresh,pin:changePin,size(b){store(K.size,b.dataset.s);admin();tick(true)},
   restore(){pickFile('restore',restore)},merge(){pickFile('merge',mergeRanks)},
   async vault(){const v=load(K.vault,null);if(!v)return;const g=k=>{try{return JSON.parse(v.raw[k])}catch(e){return null}};if(await saveFile(JSON.stringify({app:'rma-checkin',version:'2',savedAt:v.savedAt,students:g(K.students)||[],log:g(K.log)||[],prefs:g(K.prefs)||{},pin:v.raw[K.pin]||null}),`rma_kiosk_before_update_${ymd(new Date(v.savedAt))}.json`,'application/json'))toast('Copy saved')},
   async undoauto(){const b=load(K.auto,null);if(!b?.students)return;if(await ask(`Go back to ${isoDate(b.savedAt)}?`,`Saved ${b.reason||'automatically'}: ${b.students.length} students, ${(b.log||[]).length} check-ins.`,'Go back')){snapshot('before undo');if(apply(b))toast('Restored')}},
   async delentry(b){const l=log(),i=l.findIndex(e=>e.ts===b.dataset.ts&&(e.id||'')===b.dataset.id);if(i<0)return;const e=l[i];l.splice(i,1);if(store(K.log,l)){admin();toast(`${e.name} removed`,()=>{const x=log();x.push(e);store(K.log,x);admin()})}}};
 $('#admin').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;$('#admin').scrollTop=0;return admin()}const b=e.target.closest('[data-act]');if(b&&ACT[b.dataset.act])ACT[b.dataset.act](b)});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-in]');if(b)tap(b.dataset.in)});
-$('.gear').onclick=pinGate;
+$('.gear').onclick=pinGate;$('#bcheck').onclick=()=>go('check');$('#bnew').onclick=()=>go('waiver');$('#bhome').onclick=()=>go('home');$('#wdone').onclick=()=>go('home');
+['pointerdown','scroll','keydown'].forEach(e=>addEventListener(e,idle,{passive:true,capture:true}));let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(ticker,150)});
 makeVault();students();prefs();log();
 if(blocked)toast('Some saved data could not be read. Nothing has been changed.');
 if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
-tick(true);setInterval(tick,1000);
+go('home');setInterval(tick,1000);document.fonts?.ready.then(ticker);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick(true)});
