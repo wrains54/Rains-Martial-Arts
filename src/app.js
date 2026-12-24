@@ -97,7 +97,8 @@ function idle(){clearTimeout(idleT);if(screen==='check')idleT=setTimeout(()=>{if
 /* ───────── Scrolling text ───────── */
 const SPEEDS={slow:45,normal:80,fast:130};
 /* Gap above the bar: iPads can blur the strip along the very top of the screen. */
-const DROPS=[['None',0],['Small',30],['Medium',60],['Large',95]];
+const DROPS=[['None',0],['Small',30],['Medium',60],['Large',95],['Extra large',130]];
+const dropOf=(c,scr)=>{const n=DROPS.map(d=>d[1]),h=n.includes(c.drop)?c.drop:60;return scr==='check'?(n.includes(c.dropCheck)?c.dropCheck:n[Math.min(n.indexOf(h)+1,n.length-1)]):h};
 const DEF_TICKER={drop:60,on:true,speed:'normal',home:true,check:true,lines:['Welcome to Rains Martial Arts','Tap Check In, then find your name','New here? Tap New Member to sign the waiver']};
 const tickerSet=()=>{const x=load(K.ticker,null);return x&&Array.isArray(x.lines)?{...DEF_TICKER,...x}:DEF_TICKER};
 function fillTicker(el,c){const lines=c.lines.map(x=>x.trim()).filter(Boolean);el.innerHTML='';if(!lines.length)return false;
@@ -106,7 +107,7 @@ function fillTicker(el,c){const lines=c.lines.map(x=>x.trim()).filter(Boolean);e
   run.innerHTML=`<div>${one}</div>`+`<div aria-hidden="true">${one}</div>`.repeat(copies-1);
   run.style.setProperty('--w',w+'px');run.style.animationDuration=(w/SPEEDS[c.speed]).toFixed(2)+'s';return true}
 function ticker(){const c=tickerSet(),el=$('#ticker'),show=c.on&&c.lines.some(x=>x.trim())&&((screen==='home'&&c.home)||(screen==='check'&&c.check));
-  el.style.setProperty('--drop',(DROPS.some(d=>d[1]===c.drop)?c.drop:60)+'px');el.classList.toggle('onhome',screen==='home');el.hidden=!show;if(show)fillTicker(el,c);else el.innerHTML='';document.body.style.setProperty('--tick',show?el.offsetHeight+'px':'0px')}
+  document.body.style.setProperty('--drop',dropOf(c,screen)+'px');el.classList.toggle('onhome',screen==='home');el.hidden=!show;if(show)fillTicker(el,c);else el.innerHTML='';document.body.style.setProperty('--tick',show?el.offsetHeight+'px':'0px');document.body.classList.toggle('noticker',!show)}
 const size=()=>['small','medium','large'].includes(load(K.size,'medium'))?load(K.size,'medium'):'medium';
 
 /* ───────── Student looks ───────── */
@@ -119,10 +120,12 @@ const avatar=k=>{const b=bgOf(k);return k?` style="--c:${b?b.tone:esc(k.color)}$
 /* A picture that won't load falls back to its still version, then to the plain color. */
 document.addEventListener('error',e=>{const i=e.target;if(i.classList?.contains('bgi')){if(/webp$/.test(i.src))i.src=i.src.replace(/webp$/,'jpg');else i.remove()}},true);
 
-/* Gold embroidery on black belts, check-in buttons only. SVG so it stays sharp and shrinks to fit long names. */
-const BLACK=BELTS.length-1,lastName=n=>{const w=String(n).trim().split(/\s+/);while(w.length>2&&/^(jr|sr|ii|iii|iv)\.?$/i.test(w.at(-1)))w.pop();return w.at(-1)};
-function stitched(s){const t=lastName(s.name).toUpperCase(),w=Math.ceil(t.length*9.4+20);
-  return belt(s.belt,s.stripes).replace('class="belt"','class="belt sewn"').replace(/<\/div>\s*$|<\/span>\s*$/,m=>`<svg viewBox="0 0 ${w} 20" aria-hidden="true"><defs><linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1.1" y2="1.1" spreadMethod="repeat"><stop offset="0" stop-color="#ffdf4d"/><stop offset=".62" stop-color="#ffd21f"/><stop offset="1" stop-color="#c98a00"/></linearGradient></defs><text x="${w/2}" y="15" text-anchor="middle">${esc(t)}</text></svg>${m}`)}
+/* Black belts: the full name is embroidered on the belt instead of printed on the button. SVG so it stays sharp and shrinks to fit. */
+const BLACK=BELTS.length-1,isBlack=s=>s.belt===BLACK&&ranksUp(s);
+const THREADS={gold:['Gold','#ffd21f','#c98a00'],white:['White','#ffffff','#b9bdc6'],silver:['Silver','#c3c9d4','#7f8794'],red:['Red','#ff4545','#b01217'],orange:['Orange','#ff9430','#c25a00'],green:['Green','#4ade80','#15803d'],teal:['Teal','#2dd4bf','#0f766e'],blue:['Blue','#5aa2ff','#1d5fd0'],purple:['Purple','#b98aff','#7a3fe0'],pink:['Pink','#ff7ac0','#cf2f86']};
+const threadOf=k=>typeof k?.thread==='string'&&Object.hasOwn(THREADS,k.thread)?k.thread:'gold';let sewn=0;
+function stitched(s,k){const t=s.name.trim().toUpperCase(),w=Math.ceil(t.length*9.9+18),[,c,d]=THREADS[threadOf(k)],g='th'+(++sewn);
+  return belt(s.belt,s.stripes).replace('class="belt"','class="belt sewn"').replace(/<\/(div|span)>\s*$/,m=>`<svg viewBox="0 0 ${w} 20" aria-hidden="true"><defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1.1" y2="1.1" spreadMethod="repeat"><stop offset="0" stop-color="${c}"/><stop offset=".62" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs><text x="${w/2}" y="15" text-anchor="middle" fill="url(#${g})" stroke="${d}">${esc(t)}</text></svg>${m}`)}
 
 /* ───────── Check-in screen ───────── */
 let lastKey='';
@@ -138,8 +141,8 @@ function tick(force){const now=new Date(),open=openNow(now);
 function grid(open=openNow()){const p=prefs(),pr=programs(),l=log(),day=new Date().toDateString();
   const all=students().filter(s=>s.active!==false).sort((a,b)=>a.name.localeCompare(b.name));
   if(!all.length){$('#grid').innerHTML=`<div class="empty"><h2>No students on this device</h2><p>Open settings to add students or restore a backup file.</p></div>`;return}
-  const tile=s=>{const k=p[s.id],inn=open.length&&open.some(c=>isIn(s.id,c.name,day,l)),w=k&&skin(k);
-    return `<button class="tile${k?w.cls:' plain'}${inn?' in':''}" data-in="${esc(s.id)}"${k?` style="${w.style}"`:''}>${k?w.img:''}<span class="em">${k?esc(k.emoji):'👤'}</span><span class="nm">${esc(s.name)}</span>${ranksUp(s,pr)?s.belt===BLACK?stitched(s):belt(s.belt,s.stripes):''}</button>`};
+  const tile=s=>{const k=p[s.id],inn=open.length&&open.some(c=>isIn(s.id,c.name,day,l)),w=k&&skin(k),bb=s.belt===BLACK&&ranksUp(s,pr);
+    return `<button class="tile${k?w.cls:' plain'}${inn?' in':''}${bb?' bb':''}" data-in="${esc(s.id)}"${bb?` aria-label="${esc(s.name)}"`:''}${k?` style="${w.style}"`:''}>${k?w.img:''}<span class="em">${k?esc(k.emoji):'👤'}</span>${bb?stitched(s,k):`<span class="nm">${esc(s.name)}</span>${ranksUp(s,pr)?belt(s.belt,s.stripes):''}`}</button>`};
   const want=new Set(open.flatMap(c=>classFor(c.name))),mine=all.filter(s=>(s.programs||[]).some(x=>want.has(x))),rest=all.filter(s=>!mine.includes(s));
   const block=(t,a)=>a.length?`<section class="sec">${t?`<h2>${esc(t)}</h2>`:''}<div class="grid">${a.map(tile).join('')}</div></section>`:'';
   $('#grid').className=size();$('#grid').innerHTML=mine.length&&rest.length?block(open.map(c=>c.name).join(' / '),mine)+block('Everyone else',rest):block('',all)}
@@ -157,17 +160,17 @@ function record(id,c){const s=find(id),l=log(),dup=isIn(id,c.name,new Date().toD
   o.innerHTML=`<div>${w.img?`<div class="frame">${w.img}<div class="em">${esc(p.emoji||'🥋')}</div></div>`:`<div class="em">${esc(p.emoji||'🥋')}</div>`}<h2>${esc(s.name)}</h2><p>${dup?'You already checked in for':'Checked in for'} ${esc(c.name)}</p>${r?belt(s.belt,s.stripes):''}${dup?'':'<button>Not you? Undo</button>'}</div>`;
   const end=()=>{clearTimeout(doneT);o.remove();grid()};o.onclick=e=>{if(e.target.tagName==='BUTTON'){store(K.log,log().filter(e=>!(e.id===id&&e.ts===ts)));toast('Check-in removed')}end()};
   document.body.append(o);clearTimeout(doneT);doneT=setTimeout(end,dup?2200:3200)}
-function picker(id,then){const s=find(id),cur=prefs()[id];let c=cur?.color||COLORS[0],e=cur?.emoji||EMOJIS[0],g=bgOf(cur)?.id||'',t=g?BG[g].group:'Colors';
+function picker(id,then){const s=find(id),cur=prefs()[id];let c=cur?.color||COLORS[0],e=cur?.emoji||EMOJIS[0],bb=isBlack(s),th=threadOf(cur),g=bgOf(cur)?.id||'',t=g?BG[g].group:'Colors';
   const v=sheet(`<div class="look"><h2>${then?'Pick your look, ':''}${esc(s.name)}</h2><div id="pvw"></div></div>
-   <span class="lab">Background</span><div class="chips bgt">${['Colors',...Object.keys(BGS)].map(k=>`<button class="chip" data-t="${k}">${k}</button>`).join('')}</div><div id="bgp"></div>
+   ${bb?`<span class="lab">Name color on the belt</span><div class="ths">${Object.entries(THREADS).map(([i,[n,x]])=>`<button data-h="${i}" aria-label="${n}" style="background:${x}"></button>`).join('')}</div>`:''}<span class="lab">Background</span><div class="chips bgt">${['Colors',...Object.keys(BGS)].map(k=>`<button class="chip" data-t="${k}">${k}</button>`).join('')}</div><div id="bgp"></div>
    <span class="lab">Icon</span><div class="sw">${EMOJIS.map((x,i)=>`<button data-e="${i}">${x}</button>`).join('')}</div><div class="row end stick"><button class="btn grow" data-x>Cancel</button><button class="btn go grow" data-ok>${then?'Save and check in':'Save'}</button></div>`,1);
   const panel=()=>{$('#bgp',v).innerHTML=t==='Colors'?`<div class="sw">${COLORS.map((x,i)=>`<button data-c="${i}" aria-label="Color ${i+1}" style="background:${x}"></button>`).join('')}</div>`
     :`<div class="bgs">${BGS[t].map(([i,n])=>`<button data-b="${i}"><span style="background-color:${BG[i].tone};background-image:${BG[i].css||`url(bg1/t/${i}.jpg)`}"></span>${n}</button>`).join('')}</div>`;$$('[data-t]',v).forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))};
-  const mark=()=>{$$('[data-c]',v).forEach(b=>b.setAttribute('aria-pressed',!g&&COLORS[b.dataset.c]===c));$$('[data-b]',v).forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===g));$$('[data-e]',v).forEach(b=>b.setAttribute('aria-pressed',EMOJIS[b.dataset.e]===e));
-    const w=skin({color:c,bg:g});$('#pvw',v).innerHTML=`<div class="tile${w.cls}" id="pv" style="${w.style}">${w.img}<span class="em">${esc(e)}</span><span class="nm">${esc(s.name)}</span></div>`};
+  const mark=()=>{$$('[data-c]',v).forEach(b=>b.setAttribute('aria-pressed',!g&&COLORS[b.dataset.c]===c));$$('[data-b]',v).forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===g));$$('[data-e]',v).forEach(b=>b.setAttribute('aria-pressed',EMOJIS[b.dataset.e]===e));$$('[data-h]',v).forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===th));
+    const w=skin({color:c,bg:g});$('#pvw',v).innerHTML=`<div class="tile${w.cls}${bb?' bb':''}" id="pv" style="${w.style}">${w.img}<span class="em">${esc(e)}</span>${bb?stitched(s,{thread:th}):`<span class="nm">${esc(s.name)}</span>`}</div>`};
   panel();mark();
-  v.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;if(d.t){t=d.t;panel();mark()}if(d.c){c=COLORS[d.c];g='';mark()}if(d.b){g=d.b;mark()}if(d.e){e=EMOJIS[d.e];mark()}
-    if('ok'in d){const p=prefs(),n={...p[id],color:c,emoji:e};if(g)n.bg=g;else delete n.bg;p[id]=n;if(store(K.prefs,p)){v.close();grid();then?then():admin()}}})}
+  v.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;if(d.t){t=d.t;panel();mark()}if(d.c){c=COLORS[d.c];g='';mark()}if(d.b){g=d.b;mark()}if(d.e){e=EMOJIS[d.e];mark()}if(d.h){th=d.h;mark()}
+    if('ok'in d){const p=prefs(),n={...p[id],color:c,emoji:e};if(g)n.bg=g;else delete n.bg;if(bb){if(th==='gold')delete n.thread;else n.thread=th}p[id]=n;if(store(K.prefs,p)){v.close();grid();then?then():admin()}}})}
 
 /* ───────── Admin ───────── */
 let order='rank',tab='schedule',q='',view='active',lq='';
@@ -286,7 +289,7 @@ function vTicker(){const c=tickerSet(),sw=(k,t)=>`<label class="sw1"><input type
   <div class="tlines">${c.lines.map((x,i)=>`<div class="row"><input class="f grow" data-line="${i}" maxlength="160" aria-label="Message ${i+1}" value="${esc(x)}" placeholder="Type a message"><button class="x" data-up="${i}" aria-label="Move message ${i+1} up"${i?'':' disabled'}>↑</button><button class="x" data-rm="${i}" aria-label="Delete message ${i+1}">✕</button></div>`).join('')}</div>
   <div class="row" style="margin-top:14px"><button class="btn go" data-add>Add a message</button></div>
   <h3>Speed</h3><div class="chips">${Object.keys(SPEEDS).map(s=>`<button class="chip" data-speed="${s}" aria-pressed="${c.speed===s}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}</div>
-  <h3>Space above it</h3><div class="chips">${DROPS.map(([l,n])=>`<button class="chip" data-drop="${n}" aria-pressed="${c.drop===n}">${l}</button>`).join('')}</div><p class="hint" style="margin-top:10px">If the words look blurry on the iPad, move them further down.</p>
+  ${[['home','Space at the top of the home page'],['check','Space at the top of the check-in screen']].map(([k,t])=>`<h3>${t}</h3><div class="chips">${DROPS.map(([l,n])=>`<button class="chip" data-drop="${n}" data-on="${k}" aria-pressed="${dropOf(c,k)===n}">${l}</button>`).join('')}</div>`).join('')}<p class="hint" style="margin-top:10px">If anything at the top looks blurry on the iPad, pick a bigger space.</p>
   <h3>Where it shows</h3>${sw('on','Scrolling text is on')}${sw('home','Show on the home page')}${sw('check','Show on the check-in screen')}`}
 function wireTicker(){const cur=()=>JSON.parse(JSON.stringify(tickerSet())),a=$('#admin');
   const prev=()=>{const c=tickerSet();if(!c.on||!fillTicker($('#tprev'),c))$('#tprev').innerHTML=`<p>${c.on?'Add a message to see it here':'Scrolling text is off'}</p>`};prev();
@@ -296,7 +299,7 @@ function wireTicker(){const cur=()=>JSON.parse(JSON.stringify(tickerSet())),a=$(
   $$('[data-rm]',a).forEach(b=>b.onclick=()=>{const c=cur(),old=cur();c.lines.splice(+b.dataset.rm,1);save(c,1);toast('Message deleted',()=>{store(K.ticker,old);ticker();admin()})});
   $('[data-add]',a).onclick=()=>{const c=cur();c.lines.push('');save(c,1);$$('[data-line]',a).at(-1).focus()};
   $$('[data-speed]',a).forEach(b=>b.onclick=()=>{const c=cur();c.speed=b.dataset.speed;save(c,1)});
-  $$('[data-drop]',a).forEach(b=>b.onclick=()=>{const c=cur();c.drop=+b.dataset.drop;save(c,1)});
+  $$('[data-drop]',a).forEach(b=>b.onclick=()=>{const c=cur();c.dropCheck=dropOf(c,'check');c[b.dataset.on==='check'?'dropCheck':'drop']=+b.dataset.drop;save(c,1)});
   $$('[data-k]',a).forEach(b=>b.onchange=()=>{const c=cur();c[b.dataset.k]=b.checked;save(c)})}
 
 /* Attendance */
@@ -363,7 +366,7 @@ async function mergeRanks(t){let src=[],b=parse(t);
     src=rows.filter(r=>r[i('Name')]).map(r=>({name:r[i('Name')],belt:beltNo(r[i('Belt')]),stripes:+r[i('Stripes')]||0,beltDate:/^\d{4}-\d\d-\d\d$/.test(r[i('Belt Earned')])?noon(r[i('Belt Earned')]):null,joined:/^\d{4}-\d\d-\d\d$/.test(r[i('Joined')]||'')?noon(r[i('Joined')]):null,history:[],look:i('Color')>=0&&r[i('Color')]?{color:r[i('Color')],emoji:r[i('Emoji')],bg:Object.values(BG).find(b=>b.name===r[i('Background')])?.id}:null}))}
   const a=students(),p=prefs(),pr=programs();let dates=0,past=0,looks=0;const diff=[];
   for(const f of src){const s=matchName(f.name,a);if(!s)continue;
-    if(f.look?.color&&!p[s.id]){p[s.id]={color:f.look.color,emoji:f.look.emoji||'🥋',...(bgOf(f.look)?{bg:f.look.bg}:{})};looks++}
+    if(f.look?.color&&!p[s.id]){p[s.id]={color:f.look.color,emoji:f.look.emoji||'🥋',...(bgOf(f.look)?{bg:f.look.bg}:{}),...(threadOf(f.look)!=='gold'?{thread:f.look.thread}:{})};looks++}
     if(f.joined&&(!s.joined||f.joined<s.joined))s.joined=f.joined;
     if(!ranksUp(s,pr))continue;
     (f.history||[]).forEach(h=>{if(!(s.history||[]).some(x=>x.belt===h.belt&&String(x.from).slice(0,10)===String(h.from).slice(0,10))){(s.history=s.history||[]).push(h);past++}});
