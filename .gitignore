@@ -5,3 +5,5 @@ __pycache__/
 
 # Claude Code local config
 .claude/
+
+node_modules/
