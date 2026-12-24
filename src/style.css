@@ -142,3 +142,7 @@ body.white{background:#fff}
 /* gold stitching on black belts */
 #grid .tile .belt.sewn{height:21px}#grid .tile:has(.sewn){padding-bottom:28px}
 .sewn svg{position:absolute;inset:0;width:100%;height:100%}.sewn text{font:700 14px Barlow,sans-serif;letter-spacing:.09em;fill:url(#gold);stroke:#7a5200;stroke-width:.35;paint-order:stroke}
+
+/* scrolling text sits below the top edge of the iPad */
+#ticker{height:calc(46px + var(--drop,0px));border-top:var(--drop,0px) solid var(--ink)}#ticker.onhome{border-top-color:#fff}
+#home>img{width:min(600px,74vw,calc((100vh - var(--tick,0px)) * .74))}#home{padding:20px 24px 30px;gap:clamp(24px,5.5vh,72px)}

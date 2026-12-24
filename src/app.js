@@ -96,7 +96,9 @@ function idle(){clearTimeout(idleT);if(screen==='check')idleT=setTimeout(()=>{if
 
 /* ───────── Scrolling text ───────── */
 const SPEEDS={slow:45,normal:80,fast:130};
-const DEF_TICKER={on:true,speed:'normal',home:true,check:true,lines:['Welcome to Rains Martial Arts','Tap Check In, then find your name','New here? Tap New Member to sign the waiver']};
+/* Gap above the bar: iPads can blur the strip along the very top of the screen. */
+const DROPS=[['None',0],['Small',30],['Medium',60],['Large',95]];
+const DEF_TICKER={drop:60,on:true,speed:'normal',home:true,check:true,lines:['Welcome to Rains Martial Arts','Tap Check In, then find your name','New here? Tap New Member to sign the waiver']};
 const tickerSet=()=>{const x=load(K.ticker,null);return x&&Array.isArray(x.lines)?{...DEF_TICKER,...x}:DEF_TICKER};
 function fillTicker(el,c){const lines=c.lines.map(x=>x.trim()).filter(Boolean);el.innerHTML='';if(!lines.length)return false;
   const run=document.createElement('div');run.className='run';const one=lines.map(x=>`<span>${esc(x)}</span><i></i>`).join('');
@@ -104,7 +106,7 @@ function fillTicker(el,c){const lines=c.lines.map(x=>x.trim()).filter(Boolean);e
   run.innerHTML=`<div>${one}</div>`+`<div aria-hidden="true">${one}</div>`.repeat(copies-1);
   run.style.setProperty('--w',w+'px');run.style.animationDuration=(w/SPEEDS[c.speed]).toFixed(2)+'s';return true}
 function ticker(){const c=tickerSet(),el=$('#ticker'),show=c.on&&c.lines.some(x=>x.trim())&&((screen==='home'&&c.home)||(screen==='check'&&c.check));
-  el.hidden=!show;if(show)fillTicker(el,c);else el.innerHTML='';document.body.style.setProperty('--tick',show?el.offsetHeight+'px':'0px')}
+  el.style.setProperty('--drop',(DROPS.some(d=>d[1]===c.drop)?c.drop:60)+'px');el.classList.toggle('onhome',screen==='home');el.hidden=!show;if(show)fillTicker(el,c);else el.innerHTML='';document.body.style.setProperty('--tick',show?el.offsetHeight+'px':'0px')}
 const size=()=>['small','medium','large'].includes(load(K.size,'medium'))?load(K.size,'medium'):'medium';
 
 /* ───────── Student looks ───────── */
@@ -284,6 +286,7 @@ function vTicker(){const c=tickerSet(),sw=(k,t)=>`<label class="sw1"><input type
   <div class="tlines">${c.lines.map((x,i)=>`<div class="row"><input class="f grow" data-line="${i}" maxlength="160" aria-label="Message ${i+1}" value="${esc(x)}" placeholder="Type a message"><button class="x" data-up="${i}" aria-label="Move message ${i+1} up"${i?'':' disabled'}>↑</button><button class="x" data-rm="${i}" aria-label="Delete message ${i+1}">✕</button></div>`).join('')}</div>
   <div class="row" style="margin-top:14px"><button class="btn go" data-add>Add a message</button></div>
   <h3>Speed</h3><div class="chips">${Object.keys(SPEEDS).map(s=>`<button class="chip" data-speed="${s}" aria-pressed="${c.speed===s}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}</div>
+  <h3>Space above it</h3><div class="chips">${DROPS.map(([l,n])=>`<button class="chip" data-drop="${n}" aria-pressed="${c.drop===n}">${l}</button>`).join('')}</div><p class="hint" style="margin-top:10px">If the words look blurry on the iPad, move them further down.</p>
   <h3>Where it shows</h3>${sw('on','Scrolling text is on')}${sw('home','Show on the home page')}${sw('check','Show on the check-in screen')}`}
 function wireTicker(){const cur=()=>JSON.parse(JSON.stringify(tickerSet())),a=$('#admin');
   const prev=()=>{const c=tickerSet();if(!c.on||!fillTicker($('#tprev'),c))$('#tprev').innerHTML=`<p>${c.on?'Add a message to see it here':'Scrolling text is off'}</p>`};prev();
@@ -293,6 +296,7 @@ function wireTicker(){const cur=()=>JSON.parse(JSON.stringify(tickerSet())),a=$(
   $$('[data-rm]',a).forEach(b=>b.onclick=()=>{const c=cur(),old=cur();c.lines.splice(+b.dataset.rm,1);save(c,1);toast('Message deleted',()=>{store(K.ticker,old);ticker();admin()})});
   $('[data-add]',a).onclick=()=>{const c=cur();c.lines.push('');save(c,1);$$('[data-line]',a).at(-1).focus()};
   $$('[data-speed]',a).forEach(b=>b.onclick=()=>{const c=cur();c.speed=b.dataset.speed;save(c,1)});
+  $$('[data-drop]',a).forEach(b=>b.onclick=()=>{const c=cur();c.drop=+b.dataset.drop;save(c,1)});
   $$('[data-k]',a).forEach(b=>b.onchange=()=>{const c=cur();c[b.dataset.k]=b.checked;save(c)})}
 
 /* Attendance */
