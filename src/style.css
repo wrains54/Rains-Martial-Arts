@@ -122,3 +122,19 @@ body.white{background:#fff}
 .gear:not(.light){position:fixed;top:calc(var(--tick,0px) + 17px);bottom:auto;right:18px;width:52px;height:52px}
 #kiosk header{padding-right:90px}
 #admin{z-index:20}
+
+/* student backgrounds: picture at the back, name on a solid plate so it always reads */
+.bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.tile.grad{background-size:100% 100%}
+.tile .em,.tile .nm{position:relative}
+#grid .tile.pic .nm,.tile.pic .nm{background:#0b0b0d;color:#fff;border-radius:7px;padding:3px 9px 4px;max-width:100%}
+.tile:active::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:inset 0 0 0 4px #fff}
+.av{background-size:cover;background-position:center}
+#done .frame{position:relative;width:min(400px,78vw);aspect-ratio:20/11;margin:0 auto 22px;border-radius:22px;overflow:hidden;display:grid;place-items:center;border:3px solid #fff}#done .frame .em{position:relative;font-size:104px}
+.look{position:sticky;top:-26px;z-index:3;background:var(--panel);margin:-26px -26px 0;padding:22px 26px 14px;border-bottom:1px solid var(--line)}
+#pvw{width:220px;margin:14px auto 0}#pvw .tile{min-height:120px}
+.bgt{margin-bottom:12px}
+.bgs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px}.bgs button{font-size:15px;font-weight:600;line-height:1.2;color:var(--mute)}.bgs span{display:block;aspect-ratio:20/11;border-radius:11px;background-size:cover;background-position:center;margin-bottom:6px}
+.bgs button[aria-pressed=true]{color:#fff}.bgs button[aria-pressed=true] span{outline:3px solid #fff;outline-offset:2px}
+.stick{position:sticky;bottom:-26px;z-index:3;background:var(--panel);margin:18px -26px -26px;padding:14px 26px 20px;border-top:1px solid var(--line)}.stick.end{margin-top:18px}
+@media(max-width:560px){.bgs{grid-template-columns:repeat(3,1fr)}}

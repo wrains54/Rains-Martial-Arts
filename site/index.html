@@ -124,6 +124,22 @@ body.white{background:#fff}
 .gear:not(.light){position:fixed;top:calc(var(--tick,0px) + 17px);bottom:auto;right:18px;width:52px;height:52px}
 #kiosk header{padding-right:90px}
 #admin{z-index:20}
+
+/* student backgrounds: picture at the back, name on a solid plate so it always reads */
+.bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.tile.grad{background-size:100% 100%}
+.tile .em,.tile .nm{position:relative}
+#grid .tile.pic .nm,.tile.pic .nm{background:#0b0b0d;color:#fff;border-radius:7px;padding:3px 9px 4px;max-width:100%}
+.tile:active::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:inset 0 0 0 4px #fff}
+.av{background-size:cover;background-position:center}
+#done .frame{position:relative;width:min(400px,78vw);aspect-ratio:20/11;margin:0 auto 22px;border-radius:22px;overflow:hidden;display:grid;place-items:center;border:3px solid #fff}#done .frame .em{position:relative;font-size:104px}
+.look{position:sticky;top:-26px;z-index:3;background:var(--panel);margin:-26px -26px 0;padding:22px 26px 14px;border-bottom:1px solid var(--line)}
+#pvw{width:220px;margin:14px auto 0}#pvw .tile{min-height:120px}
+.bgt{margin-bottom:12px}
+.bgs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px}.bgs button{font-size:15px;font-weight:600;line-height:1.2;color:var(--mute)}.bgs span{display:block;aspect-ratio:20/11;border-radius:11px;background-size:cover;background-position:center;margin-bottom:6px}
+.bgs button[aria-pressed=true]{color:#fff}.bgs button[aria-pressed=true] span{outline:3px solid #fff;outline-offset:2px}
+.stick{position:sticky;bottom:-26px;z-index:3;background:var(--panel);margin:18px -26px -26px;padding:14px 26px 20px;border-top:1px solid var(--line)}.stick.end{margin-top:18px}
+@media(max-width:560px){.bgs{grid-template-columns:repeat(3,1fr)}}
 </style></head><body><div class="ticker" id="ticker" hidden></div>
 <main id="home"><img src="logo-home.png" alt="Rains Martial Arts" width="1433" height="966"><div class="pair"><figure><button class="slab red" id="bcheck"><b>Check in</b></button><figcaption id="hsub"></figcaption></figure><figure><button class="slab" id="bnew"><b>New member</b></button><figcaption>First time here? Sign the waiver</figcaption></figure></div></main>
 <div id="waiver" hidden><div class="wbar"><h1>New member waiver</h1><a href="https://docs.google.com/forms/d/e/1FAIpQLSeLdhzmApSAMucKtEJwxGw4sC4qHzzOjAY1eor9z64eTN3LDg/viewform" target="_blank" rel="noopener">Form not loading?</a><button id="wdone">Back to home</button></div><div id="wframe"></div></div>
@@ -142,14 +158,17 @@ BELTS.forEach(b=>b.stripes=!!b.stripe);
 const MAX_STRIPES=2;
 const BASE_PROGRAMS=[['Young Warriors',1],['Kids Karate',1],['Adult Karate',1],['Kids Kickboxing',0],['Adult Kickboxing',0],["Women's Kickboxing",0]];
 const EXTRA_CLASSES=['Karate (All Ages)','Fight Night','Private Lesson','Open Gym'];
-const COLORS=['#b91c1c','#c2410c','#d97706','#ca8a04','#65a30d','#16a34a','#0d9488','#0891b2','#1d4ed8','#4f46e5','#7c3aed','#9333ea','#be185d','#db2777','#475569','#92400e'];
+const COLORS=['#b91c1c','#c2410c','#d97706','#ca8a04','#65a30d','#16a34a','#0d9488','#0891b2','#1d4ed8','#4f46e5','#7c3aed','#9333ea','#be185d','#db2777','#475569','#92400e','#141418','#7f1d1d','#14532d','#0f766e','#1e3a8a','#4c1d95','#831843','#57534e'];
+/* Backgrounds: [id, name, plain color behind it, gradient colors or 1 if it moves]. Pictures live in bg1/. A look keeps its color and icon; bg is an optional extra. */
+const BGS={"Gradients":[["g-rma","Red to black","#e3202c","#e3202c,#1a0507"],["g-heat","Heat","#ea580c","#ea580c,#9f1239"],["g-dusk","Dusk","#db2777","#db2777,#4c1d95"],["g-berry","Berry","#be185d","#be185d,#1e3a8a"],["g-ocean","Ocean","#0891b2","#0891b2,#1e3a8a"],["g-ice","Ice","#0284c7","#0284c7,#0f172a"],["g-mint","Jungle","#15803d","#15803d,#052e2b"],["g-slime","Slime","#4d7c0f","#4d7c0f,#0b1f0a"],["g-royal","Royal","#7c3aed","#7c3aed,#1e1b4b"],["g-gold","Bronze","#b45309","#b45309,#431407"],["g-smoke","Smoke","#64748b","#64748b,#0f172a"],["g-rainbow","Rainbow","#1d4ed8","#dc2626,#ca6a04,#15803d,#1d4ed8,#7e22ce"]],"Textures":[["carbon","Carbon fiber","#3c3d3f"],["redcarbon","Red carbon","#65070a"],["leather","Black leather","#211f21"],["brownleather","Brown leather","#623219"],["redleather","Red leather","#780d0f"],["pearl","White pearl","#36414f"],["blackpearl","Black pearl","#342c59"],["redpearl","Red pearl","#711428"],["bluepearl","Blue pearl","#1f2766"],["gold","Gold","#6d4b18"],["steel","Steel","#3e4147"],["diamond","Diamond plate","#404245"],["marble","Marble","#383128"],["wood","Wood","#683c1d"],["camo","Camo","#424629"],["tiger","Tiger","#7a380a"],["scales","Dragon scales","#79110c"]],"Scenes":[["nebula","Galaxy","#3b1f65"],["planet","Planet","#201722"],["forest","Forest","#3a4b45"],["deepsea","Deep sea","#0b4c6a"],["sunset","Sunset","#602536"],["redsun","Red sun","#4e3e37"],["city","City night","#261630"]],"Moving":[["ninja","Rooftop ninja","#3d2446",1],["fire","Fire","#6b2205",1],["bluefire","Blue fire","#0a2267",1],["explosion","Explosions","#613213",1],["lightning","Lightning","#292a5c",1],["lava","Lava","#723613",1],["warp","Warp speed","#0f0d25",1],["reef","Fish","#0e4f6c",1],["waves","Waves","#2a485b",1],["snow","Snowfall","#343d51",1],["aurora","Northern lights","#244961",1],["shimmer","Liquid pearl","#4d3838",1]]};
+const BG=Object.fromEntries(Object.entries(BGS).flatMap(([g,a])=>a.map(([id,name,tone,x])=>[id,{id,name,tone,group:g,css:typeof x==='string'?`linear-gradient(135deg,${x})`:'',live:x===1}])));
 const EMOJIS=['🥋','🥊','👊','💪','🏆','🎯','⚔️','🛡️','🔥','💥','⭐','🌟','🐉','🦁','🐯','🦅','🦊','🐺','🚀','⚡','🌈','🎮','🤖','🏅'];
 const CLASS_COLORS={'Kids Karate':'#b5141f','Karate (All Ages)':'#a3411a','Adult Karate':'#8a3324','Young Warriors':'#7a5a10','Kids Kickboxing':'#1f5fa8',"Women's Kickboxing":'#8b2f74','Adult Kickboxing':'#34457a','Fight Night':'#4a4a55'};
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const PLAN_DAYS=[1,2,3,4,5,6],DAY_START=16*60+30,DAY_END=20*60+30,LAST_END=21*60+30,STEP=15,ROW=27;
 
 /* ───────── Storage. Student keys are unchanged, so existing data is read in place ───────── */
-const K={students:'rma2_students',log:'rma2_log',prefs:'rma2_prefs',pin:'rma2_pin',sync:'rma2_sync_report',auto:'rma2_auto_backup',last:'rma2_last_backup',sched:'rma3_schedule',vault:'rma3_vault',state:'rma3_state',ticker:'rma3_ticker',size:'rma3_size'};
+const K={students:'rma2_students',log:'rma2_log',prefs:'rma2_prefs',pin:'rma2_pin',sync:'rma2_sync_report',auto:'rma2_auto_backup',last:'rma2_last_backup',sched:'rma3_schedule',vault:'rma3_vault',state:'rma3_state',ticker:'rma3_ticker',size:'rma3_size',motion:'rma3_motion'};
 const WAIVER='https://docs.google.com/forms/d/e/1FAIpQLSeLdhzmApSAMucKtEJwxGw4sC4qHzzOjAY1eor9z64eTN3LDg/viewform';
 let blocked=false;
 function load(k,fb){const raw=localStorage.getItem(k);if(raw===null)return fb;try{const v=JSON.parse(raw);return v===null?fb:v}catch(e){
@@ -235,6 +254,16 @@ function ticker(){const c=tickerSet(),el=$('#ticker'),show=c.on&&c.lines.some(x=
   el.hidden=!show;if(show)fillTicker(el,c);else el.innerHTML='';document.body.style.setProperty('--tick',show?el.offsetHeight+'px':'0px')}
 const size=()=>['small','medium','large'].includes(load(K.size,'medium'))?load(K.size,'medium'):'medium';
 
+/* ───────── Student looks ───────── */
+const moving=()=>load(K.motion,true)!==false&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bgOf=k=>k&&typeof k.bg==='string'&&Object.hasOwn(BG,k.bg)?BG[k.bg]:null;
+function skin(k,still){const b=bgOf(k);if(!b)return{cls:'',style:`--c:${esc(k?.color||'#25252c')}`,img:''};
+  if(b.css)return{cls:' grad',style:`--c:${b.tone};background-image:${b.css}`,img:''};
+  return{cls:' pic',style:`--c:${b.tone}`,img:`<img class="bgi" alt="" draggable="false" src="bg1/${b.id}.${b.live&&!still&&moving()?'webp':'jpg'}">`}}
+const avatar=k=>{const b=bgOf(k);return k?` style="--c:${b?b.tone:esc(k.color)}${b?`;background-image:${b.css||`url(bg1/t/${b.id}.jpg)`}`:''}"`:''};
+/* A picture that won't load falls back to its still version, then to the plain color. */
+document.addEventListener('error',e=>{const i=e.target;if(i.classList?.contains('bgi')){if(/webp$/.test(i.src))i.src=i.src.replace(/webp$/,'jpg');else i.remove()}},true);
+
 /* ───────── Check-in screen ───────── */
 let lastKey='';
 function tick(force){const now=new Date(),open=openNow(now);
@@ -249,8 +278,8 @@ function tick(force){const now=new Date(),open=openNow(now);
 function grid(open=openNow()){const p=prefs(),pr=programs(),l=log(),day=new Date().toDateString();
   const all=students().filter(s=>s.active!==false).sort((a,b)=>a.name.localeCompare(b.name));
   if(!all.length){$('#grid').innerHTML=`<div class="empty"><h2>No students on this device</h2><p>Open settings to add students or restore a backup file.</p></div>`;return}
-  const tile=s=>{const k=p[s.id],inn=open.length&&open.some(c=>isIn(s.id,c.name,day,l));
-    return `<button class="tile${k?'':' plain'}${inn?' in':''}" data-in="${esc(s.id)}"${k?` style="--c:${esc(k.color)}"`:''}><span class="em">${k?esc(k.emoji):'👤'}</span><span class="nm">${esc(s.name)}</span>${ranksUp(s,pr)?belt(s.belt,s.stripes):''}</button>`};
+  const tile=s=>{const k=p[s.id],inn=open.length&&open.some(c=>isIn(s.id,c.name,day,l)),w=k&&skin(k);
+    return `<button class="tile${k?w.cls:' plain'}${inn?' in':''}" data-in="${esc(s.id)}"${k?` style="${w.style}"`:''}>${k?w.img:''}<span class="em">${k?esc(k.emoji):'👤'}</span><span class="nm">${esc(s.name)}</span>${ranksUp(s,pr)?belt(s.belt,s.stripes):''}</button>`};
   const want=new Set(open.flatMap(c=>classFor(c.name))),mine=all.filter(s=>(s.programs||[]).some(x=>want.has(x))),rest=all.filter(s=>!mine.includes(s));
   const block=(t,a)=>a.length?`<section class="sec">${t?`<h2>${esc(t)}</h2>`:''}<div class="grid">${a.map(tile).join('')}</div></section>`:'';
   $('#grid').className=size();$('#grid').innerHTML=mine.length&&rest.length?block(open.map(c=>c.name).join(' / '),mine)+block('Everyone else',rest):block('',all)}
@@ -264,15 +293,21 @@ function choose(id){const s=find(id),open=openNow();if(!s)return;
 let doneT;
 function record(id,c){const s=find(id),l=log(),dup=isIn(id,c.name,new Date().toDateString(),l),p=prefs()[id]||{},r=ranksUp(s),ts=new Date().toISOString();
   if(!dup){l.push({id,name:s.name,class:c.name,ts,belt:r?BELTS[s.belt].name:'',stripes:r?(s.stripes||0):''});if(!store(K.log,l))return}
-  $('#done')?.remove();const o=document.createElement('div');o.id='done';o.setAttribute('role','status');o.style.setProperty('--c',p.color||'#b91c1c');
-  o.innerHTML=`<div><div class="em">${esc(p.emoji||'🥋')}</div><h2>${esc(s.name)}</h2><p>${dup?'You already checked in for':'Checked in for'} ${esc(c.name)}</p>${r?belt(s.belt,s.stripes):''}${dup?'':'<button>Not you? Undo</button>'}</div>`;
+  $('#done')?.remove();const o=document.createElement('div');o.id='done';o.setAttribute('role','status');const w=skin(p),bb=bgOf(p);o.style.setProperty('--c',bb?bb.tone:p.color||'#b91c1c');if(bb?.css)o.style.backgroundImage=bb.css;
+  o.innerHTML=`<div>${w.img?`<div class="frame">${w.img}<div class="em">${esc(p.emoji||'🥋')}</div></div>`:`<div class="em">${esc(p.emoji||'🥋')}</div>`}<h2>${esc(s.name)}</h2><p>${dup?'You already checked in for':'Checked in for'} ${esc(c.name)}</p>${r?belt(s.belt,s.stripes):''}${dup?'':'<button>Not you? Undo</button>'}</div>`;
   const end=()=>{clearTimeout(doneT);o.remove();grid()};o.onclick=e=>{if(e.target.tagName==='BUTTON'){store(K.log,log().filter(e=>!(e.id===id&&e.ts===ts)));toast('Check-in removed')}end()};
   document.body.append(o);clearTimeout(doneT);doneT=setTimeout(end,dup?2200:3200)}
-function picker(id,then){const s=find(id),cur=prefs()[id];let c=cur?.color||COLORS[0],e=cur?.emoji||EMOJIS[0];
-  const v=sheet(`<h2>${then?'Pick your look, ':''}${esc(s.name)}</h2><div style="width:176px;margin:18px auto 0"><div class="tile" id="pv"><span class="em"></span><span class="nm">${esc(s.name)}</span></div></div><span class="lab">Color</span><div class="sw">${COLORS.map((x,i)=>`<button data-c="${i}" aria-label="Color ${i+1}" style="background:${x}"></button>`).join('')}</div><span class="lab">Icon</span><div class="sw">${EMOJIS.map((x,i)=>`<button data-e="${i}">${x}</button>`).join('')}</div><div class="row end"><button class="btn grow" data-x>Cancel</button><button class="btn go grow" data-ok>${then?'Save and check in':'Save'}</button></div>`);
-  const draw=()=>{$('#pv',v).style.setProperty('--c',c);$('#pv .em',v).textContent=e;$$('[data-c]',v).forEach(b=>b.setAttribute('aria-pressed',COLORS[b.dataset.c]===c));$$('[data-e]',v).forEach(b=>b.setAttribute('aria-pressed',EMOJIS[b.dataset.e]===e))};draw();
-  v.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.c)c=COLORS[b.dataset.c];if(b.dataset.e)e=EMOJIS[b.dataset.e];draw();
-    if('ok'in b.dataset){const p=prefs();p[id]={color:c,emoji:e};if(store(K.prefs,p)){v.close();grid();then?then():admin()}}})}
+function picker(id,then){const s=find(id),cur=prefs()[id];let c=cur?.color||COLORS[0],e=cur?.emoji||EMOJIS[0],g=bgOf(cur)?.id||'',t=g?BG[g].group:'Colors';
+  const v=sheet(`<div class="look"><h2>${then?'Pick your look, ':''}${esc(s.name)}</h2><div id="pvw"></div></div>
+   <span class="lab">Background</span><div class="chips bgt">${['Colors',...Object.keys(BGS)].map(k=>`<button class="chip" data-t="${k}">${k}</button>`).join('')}</div><div id="bgp"></div>
+   <span class="lab">Icon</span><div class="sw">${EMOJIS.map((x,i)=>`<button data-e="${i}">${x}</button>`).join('')}</div><div class="row end stick"><button class="btn grow" data-x>Cancel</button><button class="btn go grow" data-ok>${then?'Save and check in':'Save'}</button></div>`,1);
+  const panel=()=>{$('#bgp',v).innerHTML=t==='Colors'?`<div class="sw">${COLORS.map((x,i)=>`<button data-c="${i}" aria-label="Color ${i+1}" style="background:${x}"></button>`).join('')}</div>`
+    :`<div class="bgs">${BGS[t].map(([i,n])=>`<button data-b="${i}"><span style="background-color:${BG[i].tone};background-image:${BG[i].css||`url(bg1/t/${i}.jpg)`}"></span>${n}</button>`).join('')}</div>`;$$('[data-t]',v).forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))};
+  const mark=()=>{$$('[data-c]',v).forEach(b=>b.setAttribute('aria-pressed',!g&&COLORS[b.dataset.c]===c));$$('[data-b]',v).forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===g));$$('[data-e]',v).forEach(b=>b.setAttribute('aria-pressed',EMOJIS[b.dataset.e]===e));
+    const w=skin({color:c,bg:g});$('#pvw',v).innerHTML=`<div class="tile${w.cls}" id="pv" style="${w.style}">${w.img}<span class="em">${esc(e)}</span><span class="nm">${esc(s.name)}</span></div>`};
+  panel();mark();
+  v.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;if(d.t){t=d.t;panel();mark()}if(d.c){c=COLORS[d.c];g='';mark()}if(d.b){g=d.b;mark()}if(d.e){e=EMOJIS[d.e];mark()}
+    if('ok'in d){const p=prefs(),n={...p[id],color:c,emoji:e};if(g)n.bg=g;else delete n.bg;p[id]=n;if(store(K.prefs,p)){v.close();grid();then?then():admin()}}})}
 
 /* ───────── Admin ───────── */
 let order='rank',tab='schedule',q='',view='active',lq='';
@@ -338,7 +373,7 @@ function vStudents(){const pr=programs(),lost=students().filter(s=>s.active!==fa
   <h3>Students and ranks</h3><div class="row"><input class="f grow" id="q" placeholder="Search students" aria-label="Search students" value="${esc(q)}" style="flex-basis:200px"><select class="f" id="view" aria-label="Show" style="width:210px">${[['active','On check-in screen'],['rank','Belt students'],['hold','On hold'],['off','Hidden'],['all','Everyone']].map(([k,t])=>`<option value="${k}"${view===k?' selected':''}>${t}</option>`).join('')}</select><select class="f" id="sort" aria-label="Sort by" style="width:210px">${[['rank','Sort by belt'],['time','Longest at belt first'],['name','Sort by name']].map(([k,t])=>`<option value="${k}"${order===k?' selected':''}>${t}</option>`).join('')}</select><button class="btn go" data-act="addstudent">Add a student</button></div><p class="hint" style="margin-top:12px">The time is how long each student has been at their belt. <span class="gr">Green</span> means they've passed the usual time for it.</p><div id="slist" style="margin-top:12px">${studentRows()}</div>`}
 function studentRows(){const pr=programs(),p=prefs(),F={active:s=>s.active!==false,off:s=>s.active===false,rank:s=>s.active!==false&&ranksUp(s,pr),hold:s=>s.hold,all:()=>true}[view];
   const a=students().filter(s=>F(s)&&s.name.toLowerCase().includes(q.toLowerCase())).map(s=>[s,ranksUp(s,pr)]).sort(([a,x],[b,y])=>order==='name'?a.name.localeCompare(b.name):y-x||(x&&order==='time'?String(a.beltDate||'9').localeCompare(String(b.beltDate||'9')):0)||(x?b.belt-a.belt||(b.stripes||0)-(a.stripes||0):0)||a.name.localeCompare(b.name));
-  return a.map(([s,r])=>`<button class="st" data-act="student" data-id="${esc(s.id)}"><span class="av"${p[s.id]?` style="--c:${esc(p[s.id].color)}"`:''}>${esc(p[s.id]?.emoji||'👤')}</span><span><b>${esc(s.name)}</b>${s.hold?'<span class="tag">On hold</span>':''}${s.active===false?'<span class="tag">Hidden</span>':''}<small>${r?`${BELTS[s.belt].name}${BELTS[s.belt].stripes&&s.stripes?`, ${s.stripes} stripe${s.stripes>1?'s':''}`:''}`:esc((s.programs||[]).join(', '))}</small></span>${r?`<span class="tir${BELTS[s.belt].months&&!wasReset(s)&&(since(s.beltDate)?.m||0)>=BELTS[s.belt].months?' ready':''}"><b>${wasReset(s)?'Check date':timeIn(s.beltDate)}</b><small>since ${isoDate(s.beltDate)}</small></span>${belt(s.belt,s.stripes)}`:'<span></span><span></span>'}</button>`).join('')||'<p class="hint">No students match.</p>'}
+  return a.map(([s,r])=>`<button class="st" data-act="student" data-id="${esc(s.id)}"><span class="av"${avatar(p[s.id])}>${esc(p[s.id]?.emoji||'👤')}</span><span><b>${esc(s.name)}</b>${s.hold?'<span class="tag">On hold</span>':''}${s.active===false?'<span class="tag">Hidden</span>':''}<small>${r?`${BELTS[s.belt].name}${BELTS[s.belt].stripes&&s.stripes?`, ${s.stripes} stripe${s.stripes>1?'s':''}`:''}`:esc((s.programs||[]).join(', '))}</small></span>${r?`<span class="tir${BELTS[s.belt].months&&!wasReset(s)&&(since(s.beltDate)?.m||0)>=BELTS[s.belt].months?' ready':''}"><b>${wasReset(s)?'Check date':timeIn(s.beltDate)}</b><small>since ${isoDate(s.beltDate)}</small></span>${belt(s.belt,s.stripes)}`:'<span></span><span></span>'}</button>`).join('')||'<p class="hint">No students match.</p>'}
 function sightings(id,l=log()){const out=[];l.filter(e=>e.id===id&&e.belt).sort((a,b)=>a.ts<b.ts?-1:1).forEach(e=>{const x=out.at(-1),n=+e.stripes||0;if(x&&x.belt===e.belt&&x.stripes===n)x.last=e.ts;else out.push({belt:e.belt,stripes:n,first:e.ts,last:e.ts})});return out}
 function seenAll(s){const out=[];[...(s.seen||[]),...sightings(s.id)].forEach(e=>{const x=out.at(-1);if(x&&x.belt===e.belt&&x.stripes===e.stripes){if(e.last>x.last)x.last=e.last}else out.push({...e})});return out}
 function timeline(s){const li=(b,n,t,sub,x='')=>`<li>${belt(b,n)}<span>${t}<small>${sub}</small></span>${x}</li>`,rows=[];
@@ -348,7 +383,7 @@ function timeline(s){const li=(b,n,t,sub,x='')=>`<li>${belt(b,n)}<span>${t}<smal
   if(s.stripeDate&&s.stripes&&!(s.events||[]).some(e=>e.ts===s.stripeDate))rows.push([s.stripeDate,li(s.belt,s.stripes,`Stripe ${s.stripes}`,`${BELTS[s.belt].name}, ${isoDate(s.stripeDate)}`)]);
   return `<ul class="tl">${rows.sort((a,b)=>String(b[0]||'').localeCompare(String(a[0]||''))).map(r=>r[1]).join('')}</ul>`}
 function studentSheet(id){const s=find(id);if(!s)return;const r=ranksUp(s),b=BELTS[s.belt]||BELTS[0],p=prefs()[id],see=r?seenAll(s):[];
-  const v=sheet(`<div class="row"><span class="av"${p?` style="--c:${esc(p.color)}"`:''}>${esc(p?.emoji||'👤')}</span><h2 class="grow">${esc(s.name)}</h2><button class="btn sm" data-do="look">Change icon</button></div>
+  const v=sheet(`<div class="row"><span class="av"${avatar(p)}>${esc(p?.emoji||'👤')}</span><h2 class="grow">${esc(s.name)}</h2><button class="btn sm" data-do="look">Change look</button></div>
    ${r?`<div style="margin-top:20px">${belt(s.belt,s.stripes).replace('class="belt"','class="belt" style="height:26px"')}</div><p>${b.name}${b.stripes?`, ${s.stripes||0} of ${MAX_STRIPES} stripes`:''}. ${wasReset(s)||!s.beltDate?'The date earned needs checking.':`${timeIn(s.beltDate)} at this belt${b.months?`, usually ${b.months} months`:''}.`}${s.hold?` On hold${s.holdNote?`: ${esc(s.holdNote)}`:''}.`:''}</p>
    <div class="row" style="margin-top:14px"><button class="btn go sm" data-do="promote"${BELTS[s.belt+1]?'':' disabled'}>Promote</button><button class="btn sm" data-do="stripe"${b.stripes&&(s.stripes||0)<MAX_STRIPES?'':' disabled'}>Add stripe</button><button class="btn sm" data-do="unstripe"${s.stripes&&b.stripes?'':' disabled'}>Remove stripe</button><button class="btn sm" data-do="demote"${s.belt?'':' disabled'}>Back one belt</button><button class="btn sm" data-do="hold">${s.hold?'Release hold':'Hold'}</button></div>
    <h3 style="font-size:26px;margin-top:26px">Rank timeline</h3>${timeline(s)}<div class="row" style="margin-top:12px"><button class="btn sm" data-do="past">Add a past belt</button></div>
@@ -435,9 +470,10 @@ function vData(){const last=localStorage.getItem(K.last),old=!last||Date.now()-n
   <h3>Export for Excel</h3><div class="row"><button class="btn" data-act="csv">Attendance</button><button class="btn" data-act="rcsv">Students and ranks</button></div>
   <h3>Import rank dates</h3><p class="hint">Fills in belt dates, past belts and missing icons from an older app's backup or roster file. It never lowers a belt or removes anything.</p><div class="row" style="margin-top:12px"><button class="btn" data-act="merge">Choose a file</button></div>
   <h3>Check-in button size</h3><div class="chips">${['small','medium','large'].map(s=>`<button class="chip" data-act="size" data-s="${s}" aria-pressed="${size()===s}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}</div>
+  <h3>Moving backgrounds</h3><div class="chips">${[[1,'On'],[0,'Off']].map(([n,l])=>`<button class="chip" data-act="motion" data-m="${n}" aria-pressed="${(load(K.motion,true)!==false)===!!n}">${l}</button>`).join('')}</div><p class="hint" style="margin-top:10px">Off shows a still picture instead. Use it if the iPad ever feels slow.</p>
   <h3>Staff PIN</h3><div class="row"><button class="btn" data-act="pin">Change PIN</button></div>
   <input type="file" id="restore" accept=".json,application/json" hidden>`}
-const capture=()=>({app:'rma-checkin',version:'3',savedAt:new Date().toISOString(),students:students(),log:log(),prefs:prefs(),pin:localStorage.getItem(K.pin),schedule:sched(),ticker:tickerSet(),size:size()});
+const capture=()=>({app:'rma-checkin',version:'3',savedAt:new Date().toISOString(),students:students(),log:log(),prefs:prefs(),pin:localStorage.getItem(K.pin),schedule:sched(),ticker:tickerSet(),size:size(),motion:load(K.motion,true)!==false});
 function snapshot(reason){const s=capture();if(!s.students.length&&!s.log.length)return;s.reason=reason;try{localStorage.setItem(K.auto,JSON.stringify(s))}catch(e){}}
 async function saveFile(text,name,type){const f=new File([text],name,{type});
   if(navigator.maxTouchPoints>1&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError')return false}}
@@ -447,12 +483,12 @@ const csv=r=>r.map(x=>x.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(','
 async function exportLog(){const l=log();if(!l.length)return toast('No check-ins to export yet.');const n=l.length,r=[['Date','Time','Name','Class','Belt','Stripes','Entered']];
   l.sort((a,b)=>a.ts<b.ts?-1:1).forEach(e=>{const t=new Date(e.ts);r.push([ymd(t),fTime(t),e.name,e.class,e.belt||'',e.stripes??'',e.manual?'Manual':'Kiosk'])});
   if(await saveFile(csv(r),`rma_attendance_${ymd(new Date())}.csv`,'text/csv')){setState({cv:{n}});admin();toast(`${n} check-ins exported`)}}
-async function exportRoster(){const p=prefs(),l=log(),r=[['Name','Programs','Ranks Up','Belt','Stripes','Belt Earned','Months In Rank','On Hold','Hold Note','Check-ins','Joined','On Kiosk','Color','Emoji','Past Belts']];
-  students().sort((a,b)=>a.name.localeCompare(b.name)).forEach(s=>{const k=ranksUp(s),b=BELTS[s.belt],q=p[s.id]||{};r.push([s.name,(s.programs||[]).join(' + '),k?'Yes':'No',k?b.name:'',k&&b.stripes?(s.stripes||0):'',k&&s.beltDate?ymd(new Date(s.beltDate)):'',k?months(s.beltDate).toFixed(1):'',s.hold?'Yes':'No',s.holdNote||'',l.filter(e=>e.id===s.id).length,s.joined?ymd(new Date(s.joined)):'',s.active===false?'No':'Yes',q.color||'',q.emoji||'',(s.history||[]).map(h=>`${h.belt}: ${h.from?ymd(new Date(h.from)):'?'}${h.to?' to '+ymd(new Date(h.to)):''}`).join('; ')])});
+async function exportRoster(){const p=prefs(),l=log(),r=[['Name','Programs','Ranks Up','Belt','Stripes','Belt Earned','Months In Rank','On Hold','Hold Note','Check-ins','Joined','On Kiosk','Color','Emoji','Background','Past Belts']];
+  students().sort((a,b)=>a.name.localeCompare(b.name)).forEach(s=>{const k=ranksUp(s),b=BELTS[s.belt],q=p[s.id]||{};r.push([s.name,(s.programs||[]).join(' + '),k?'Yes':'No',k?b.name:'',k&&b.stripes?(s.stripes||0):'',k&&s.beltDate?ymd(new Date(s.beltDate)):'',k?months(s.beltDate).toFixed(1):'',s.hold?'Yes':'No',s.holdNote||'',l.filter(e=>e.id===s.id).length,s.joined?ymd(new Date(s.joined)):'',s.active===false?'No':'Yes',q.color||'',q.emoji||'',bgOf(q)?.name||'',(s.history||[]).map(h=>`${h.belt}: ${h.from?ymd(new Date(h.from)):'?'}${h.to?' to '+ymd(new Date(h.to)):''}`).join('; ')])});
   if(await saveFile('\ufeff'+csv(r),`rma_roster_${ymd(new Date())}.csv`,'text/csv'))toast('Students and ranks exported')}
 function readFile(inp,fn){const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();r.onload=()=>fn(String(r.result));r.readAsText(f)}
 const parse=t=>{try{const b=JSON.parse(t);return b&&Array.isArray(b.students)&&b.students.every(s=>s&&s.id&&s.name)?b:null}catch(e){return null}};
-function apply(b){const ok=store(K.students,b.students)&&store(K.log,b.log||[])&&store(K.prefs,b.prefs||{});if(ok){if(b.pin)localStorage.setItem(K.pin,b.pin);if(b.schedule?.classes)store(K.sched,b.schedule);if(b.ticker?.lines)store(K.ticker,b.ticker);if(b.size)store(K.size,b.size)}ticker();admin();tick(true);return ok}
+function apply(b){const ok=store(K.students,b.students)&&store(K.log,b.log||[])&&store(K.prefs,b.prefs||{});if(ok){if(b.pin)localStorage.setItem(K.pin,b.pin);if(b.schedule?.classes)store(K.sched,b.schedule);if(b.ticker?.lines)store(K.ticker,b.ticker);if(typeof b.motion==='boolean')store(K.motion,b.motion);if(b.size)store(K.size,b.size)}ticker();admin();tick(true);return ok}
 async function restore(t){const b=parse(t);if(!b)return toast("That file isn't a check-in backup.");if(!await ask('Restore this backup?',`From ${isoDate(b.savedAt)}: ${b.students.length} students, ${(b.log||[]).length} check-ins, ${Object.keys(b.prefs||{}).length} icons.\n\nIt replaces what's on this iPad now. You can undo it.`,'Restore'))return;blocked=false;snapshot('before restoring a backup');if(apply(b))toast('Backup restored')}
 function parseCSV(t){const R=[];let r=[],c='',Q=false;t=t.replace(/^\ufeff/,'');for(let i=0;i<t.length;i++){const x=t[i];if(Q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else Q=false}else c+=x}else if(x==='"')Q=true;else if(x===','){r.push(c);c=''}else if(x==='\n'){r.push(c.replace(/\r$/,''));R.push(r);r=[];c=''}else c+=x}if(c||r.length){r.push(c);R.push(r)}return R}
 // Match names between files: exact, a one- or two-letter typo, or a first name only one student has
@@ -462,10 +498,10 @@ function matchName(name,list){const k=norm(name),x=list.find(s=>norm(s.name)===k
 async function mergeRanks(t){let src=[],b=parse(t);
   if(b)src=b.students.map(s=>({...s,look:(b.prefs||{})[s.id]}));
   else{const[h,...rows]=parseCSV(t),i=n=>(h||[]).indexOf(n);if(i('Name')<0||i('Belt Earned')<0)return toast("That file doesn't have rank dates in it.");
-    src=rows.filter(r=>r[i('Name')]).map(r=>({name:r[i('Name')],belt:beltNo(r[i('Belt')]),stripes:+r[i('Stripes')]||0,beltDate:/^\d{4}-\d\d-\d\d$/.test(r[i('Belt Earned')])?noon(r[i('Belt Earned')]):null,joined:/^\d{4}-\d\d-\d\d$/.test(r[i('Joined')]||'')?noon(r[i('Joined')]):null,history:[],look:i('Color')>=0&&r[i('Color')]?{color:r[i('Color')],emoji:r[i('Emoji')]}:null}))}
+    src=rows.filter(r=>r[i('Name')]).map(r=>({name:r[i('Name')],belt:beltNo(r[i('Belt')]),stripes:+r[i('Stripes')]||0,beltDate:/^\d{4}-\d\d-\d\d$/.test(r[i('Belt Earned')])?noon(r[i('Belt Earned')]):null,joined:/^\d{4}-\d\d-\d\d$/.test(r[i('Joined')]||'')?noon(r[i('Joined')]):null,history:[],look:i('Color')>=0&&r[i('Color')]?{color:r[i('Color')],emoji:r[i('Emoji')],bg:Object.values(BG).find(b=>b.name===r[i('Background')])?.id}:null}))}
   const a=students(),p=prefs(),pr=programs();let dates=0,past=0,looks=0;const diff=[];
   for(const f of src){const s=matchName(f.name,a);if(!s)continue;
-    if(f.look?.color&&!p[s.id]){p[s.id]={color:f.look.color,emoji:f.look.emoji||'🥋'};looks++}
+    if(f.look?.color&&!p[s.id]){p[s.id]={color:f.look.color,emoji:f.look.emoji||'🥋',...(bgOf(f.look)?{bg:f.look.bg}:{})};looks++}
     if(f.joined&&(!s.joined||f.joined<s.joined))s.joined=f.joined;
     if(!ranksUp(s,pr))continue;
     (f.history||[]).forEach(h=>{if(!(s.history||[]).some(x=>x.belt===h.belt&&String(x.from).slice(0,10)===String(h.from).slice(0,10))){(s.history=s.history||[]).push(h);past++}});
@@ -479,7 +515,7 @@ const pickFile=(id,fn)=>{const i=document.createElement('input');i.type='file';i
 function changePin(){const v=sheet(`<h2>Change staff PIN</h2><label for="np">New 4-digit PIN</label><input class="f pin" id="np" inputmode="numeric" maxlength="4" autocomplete="off"><p class="err" role="alert"></p><div class="row"><button class="btn grow" data-x>Cancel</button><button class="btn go grow" data-ok>Save</button></div>`);$('[data-ok]',v).onclick=()=>{const n=$('#np',v).value;if(!/^\d{4}$/.test(n))return $('.err',v).textContent='Use exactly 4 digits.';localStorage.setItem(K.pin,n);v.close();toast('PIN changed')}}
 
 /* ───────── Wiring ───────── */
-const ACT={exit(){$('#admin').hidden=true;go('check')},addclass(){classSheet(null)},editclass:b=>classSheet(b.dataset.id),addstudent(){editSheet(null)},student:b=>studentSheet(b.dataset.id),addentry:entrySheet,csv:exportLog,rcsv:exportRoster,backup,fresh,pin:changePin,size(b){store(K.size,b.dataset.s);admin();tick(true)},
+const ACT={motion(b){store(K.motion,b.dataset.m==='1');admin();grid()},exit(){$('#admin').hidden=true;go('check')},addclass(){classSheet(null)},editclass:b=>classSheet(b.dataset.id),addstudent(){editSheet(null)},student:b=>studentSheet(b.dataset.id),addentry:entrySheet,csv:exportLog,rcsv:exportRoster,backup,fresh,pin:changePin,size(b){store(K.size,b.dataset.s);admin();tick(true)},
   restore(){pickFile('restore',restore)},merge(){pickFile('merge',mergeRanks)},
   async vault(){const v=load(K.vault,null);if(!v)return;const g=k=>{try{return JSON.parse(v.raw[k])}catch(e){return null}};if(await saveFile(JSON.stringify({app:'rma-checkin',version:'2',savedAt:v.savedAt,students:g(K.students)||[],log:g(K.log)||[],prefs:g(K.prefs)||{},pin:v.raw[K.pin]||null}),`rma_kiosk_before_update_${ymd(new Date(v.savedAt))}.json`,'application/json'))toast('Copy saved')},
   async undoauto(){const b=load(K.auto,null);if(!b?.students)return;if(await ask(`Go back to ${isoDate(b.savedAt)}?`,`Saved ${b.reason||'automatically'}: ${b.students.length} students, ${(b.log||[]).length} check-ins.`,'Go back')){snapshot('before undo');if(apply(b))toast('Restored')}},
