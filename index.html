@@ -728,6 +728,7 @@
   </div>
 </div>
 
+<script src="/closures.js"></script>
 <script>
 (function () {
   'use strict';
@@ -816,7 +817,7 @@
     var now=new Date(),res=[],cur=new Date(now); cur.setHours(0,0,0,0);
     while(res.length<n){
       var day=cur.getDay();
-      sched.forEach(function(item){ if(item.day===day){ var dt=new Date(cur),t=parseHr(item.time); dt.setHours(t.h,t.m,0,0); if(dt>now) res.push(fmtDate(dt)+' | '+item.label); } });
+      if(!RMAClosures.isClosed(cur))sched.forEach(function(item){ if(item.day===day){ var dt=new Date(cur),t=parseHr(item.time); dt.setHours(t.h,t.m,0,0); if(dt>now) res.push(fmtDate(dt)+' | '+item.label); } });
       cur.setDate(cur.getDate()+1);
     }
     return res.slice(0,n);
@@ -858,6 +859,7 @@
 
   var rObs=new IntersectionObserver(function(e){ e.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('visible'); rObs.unobserve(en.target); } }); },{threshold:0.12});
   qsa('.reveal').forEach(function(el){ rObs.observe(el); });
+  RMAClosures.onUpdate(function(){var t=$('ftime'),v=t.value;if(!fclassEl.value)return;fclassEl.dispatchEvent(new Event('change'));t.value=v;if(t.selectedIndex<0)t.selectedIndex=0;});
 })();
 </script>
 </body>

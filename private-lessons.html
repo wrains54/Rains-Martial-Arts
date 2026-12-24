@@ -178,6 +178,7 @@
     </div>
   </div>
 
+  <script src="/closures.js"></script>
   <script>
   (function(){
     document.getElementById('year').textContent=new Date().getFullYear();
@@ -204,9 +205,10 @@
       ft.innerHTML='<option value="">Select a class first</option>';
       if(!fc.value||!SCHED[fc.value])return;
       function pt(t){var p=t.split(' '),c=p[0].split(':'),m=p[1],h=+c[0],mn=+c[1];if(m==='PM'&&h!==12)h+=12;if(m==='AM'&&h===12)h=0;return{h:h,m:mn};}
-      var now=new Date(),res=[],d=new Date(now),t=0;d.setHours(0,0,0,0);while(res.length<6&&t<60){var dw=d.getDay();SCHED[fc.value].forEach(function(x){if(x.day===dw){var nd=new Date(d),p=pt(x.time);nd.setHours(p.h,p.m,0,0);if(nd>now)res.push(d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' · '+x.label);}});d.setDate(d.getDate()+1);t++;}
+      var now=new Date(),res=[],d=new Date(now),t=0;d.setHours(0,0,0,0);while(res.length<6&&t<60){var dw=d.getDay();if(!RMAClosures.isClosed(d))SCHED[fc.value].forEach(function(x){if(x.day===dw){var nd=new Date(d),p=pt(x.time);nd.setHours(p.h,p.m,0,0);if(nd>now)res.push(d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' · '+x.label);}});d.setDate(d.getDate()+1);t++;}
       ft.innerHTML='<option value="">Choose a time</option>';res.slice(0,6).forEach(function(x){var op=document.createElement('option');op.value=op.textContent=x;ft.appendChild(op);});
     });
+    RMAClosures.onUpdate(function(){var t=ft,v=t.value;if(!fc.value)return;fc.dispatchEvent(new Event('change'));t.value=v;if(t.selectedIndex<0)t.selectedIndex=0;});
   })();
   </script>
 </body>

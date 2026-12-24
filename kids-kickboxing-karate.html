@@ -239,6 +239,7 @@
     </div>
   </div>
 
+  <script src="/closures.js"></script>
   <script>
   (function () {
     document.getElementById('year').textContent = new Date().getFullYear();
@@ -258,10 +259,11 @@
     ffor.addEventListener('change',function(){var c=ffor.value==='My Child';cnw.style.display=c?'block':'none';caw.style.display=c?'block':'none';fsn.required=c;fsa.required=c;});
     const SCHED={'Young Warriors':[{day:1,time:'5:45 PM',label:'Monday, 5:45 to 6:15 PM'},{day:3,time:'5:45 PM',label:'Wednesday, 5:45 to 6:15 PM'}],'Kids Karate':[{day:1,time:'4:30 PM',label:'Monday, 4:30 to 5:30 PM'},{day:3,time:'4:30 PM',label:'Wednesday, 4:30 to 5:30 PM'}],'Kids Kickboxing':[{day:2,time:'6:30 PM',label:'Tuesday, 6:30 to 7:30 PM'},{day:4,time:'6:30 PM',label:'Thursday, 6:30 to 7:30 PM'}],"Women's Kickboxing":[{day:1,time:'6:30 PM',label:'Monday, 6:30 to 7:30 PM'},{day:3,time:'6:30 PM',label:'Wednesday, 6:30 to 7:30 PM'}],'Karate (All Ages)':[{day:2,time:'5:30 PM',label:'Tuesday, 5:30 to 6:30 PM'},{day:4,time:'5:30 PM',label:'Thursday, 5:30 to 6:30 PM'}],'Adult Kickboxing':[{day:1,time:'7:30 PM',label:'Monday, 7:30 to 8:30 PM'},{day:2,time:'7:30 PM',label:'Tuesday, 7:30 to 8:30 PM'},{day:3,time:'7:30 PM',label:'Wednesday, 7:30 to 8:30 PM'},{day:4,time:'7:30 PM',label:'Thursday, 7:30 to 8:30 PM'}],'Private Lessons':[{day:null,time:null,label:'Contact us to schedule'}],'Fight Night':[{day:5,time:'7:00 PM',label:'Friday, 7:00 to 9:00 PM'}]};
     function parseTime(t){var p=t.split(' '),c=p[0].split(':'),m=p[1],h=+c[0],mn=+c[1];if(m==='PM'&&h!==12)h+=12;if(m==='AM'&&h===12)h=0;return{h:h,m:mn};}
-    function nextOcc(sched,n){var now=new Date(),res=[],d=new Date(now),tries=0;d.setHours(0,0,0,0);while(res.length<n&&tries<60){var dow=d.getDay();sched.forEach(function(s){if(s.day===dow){var nd=new Date(d),pt=parseTime(s.time);nd.setHours(pt.h,pt.m,0,0);if(nd>now)res.push(d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' · '+s.label);}});d.setDate(d.getDate()+1);tries++;}return res.slice(0,n);}
+    function nextOcc(sched,n){var now=new Date(),res=[],d=new Date(now),tries=0;d.setHours(0,0,0,0);while(res.length<n&&tries<60){var dow=d.getDay();if(!RMAClosures.isClosed(d))sched.forEach(function(s){if(s.day===dow){var nd=new Date(d),pt=parseTime(s.time);nd.setHours(pt.h,pt.m,0,0);if(nd>now)res.push(d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' · '+s.label);}});d.setDate(d.getDate()+1);tries++;}return res.slice(0,n);}
     const fclass=document.getElementById('fclass'),ftime=document.getElementById('ftime');
     function updateTimes(cls){ftime.innerHTML='';if(!cls||!SCHED[cls]){ftime.innerHTML='<option value="">Select a class first</option>';return;}if(cls==='Private Lessons'){ftime.innerHTML='<option value="Private Lesson, will contact to schedule">Private Lesson, will contact to schedule</option>';return;}var occ=nextOcc(SCHED[cls],6);if(!occ.length){ftime.innerHTML='<option value="">No upcoming times</option>';return;}ftime.innerHTML='<option value="">Choose a time</option>';occ.forEach(function(o){var opt=document.createElement('option');opt.value=opt.textContent=o;ftime.appendChild(opt);});}
     fclass.value='Kids Karate'; updateTimes('Kids Karate'); fclass.addEventListener('change',function(){updateTimes(fclass.value);});
+    RMAClosures.onUpdate(function(){var t=ftime,v=t.value;if(!fclass.value)return;fclass.dispatchEvent(new Event('change'));t.value=v;if(t.selectedIndex<0)t.selectedIndex=0;});
   })();
   </script>
 </body>
