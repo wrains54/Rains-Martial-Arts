@@ -140,6 +140,10 @@ body.white{background:#fff}
 .bgs button[aria-pressed=true]{color:#fff}.bgs button[aria-pressed=true] span{outline:3px solid #fff;outline-offset:2px}
 .stick{position:sticky;bottom:-26px;z-index:3;background:var(--panel);margin:18px -26px -26px;padding:14px 26px 20px;border-top:1px solid var(--line)}.stick.end{margin-top:18px}
 @media(max-width:560px){.bgs{grid-template-columns:repeat(3,1fr)}}
+
+/* gold stitching on black belts */
+#grid .tile .belt.sewn{height:21px}#grid .tile:has(.sewn){padding-bottom:28px}
+.sewn svg{position:absolute;inset:0;width:100%;height:100%}.sewn text{font:700 14px Barlow,sans-serif;letter-spacing:.09em;fill:url(#gold);stroke:#7a5200;stroke-width:.35;paint-order:stroke}
 </style></head><body><div class="ticker" id="ticker" hidden></div>
 <main id="home"><img src="logo-home.png" alt="Rains Martial Arts" width="1433" height="966"><div class="pair"><figure><button class="slab red" id="bcheck"><b>Check in</b></button><figcaption id="hsub"></figcaption></figure><figure><button class="slab" id="bnew"><b>New member</b></button><figcaption>First time here? Sign the waiver</figcaption></figure></div></main>
 <div id="waiver" hidden><div class="wbar"><h1>New member waiver</h1><a href="https://docs.google.com/forms/d/e/1FAIpQLSeLdhzmApSAMucKtEJwxGw4sC4qHzzOjAY1eor9z64eTN3LDg/viewform" target="_blank" rel="noopener">Form not loading?</a><button id="wdone">Back to home</button></div><div id="wframe"></div></div>
@@ -264,6 +268,11 @@ const avatar=k=>{const b=bgOf(k);return k?` style="--c:${b?b.tone:esc(k.color)}$
 /* A picture that won't load falls back to its still version, then to the plain color. */
 document.addEventListener('error',e=>{const i=e.target;if(i.classList?.contains('bgi')){if(/webp$/.test(i.src))i.src=i.src.replace(/webp$/,'jpg');else i.remove()}},true);
 
+/* Gold embroidery on black belts, check-in buttons only. SVG so it stays sharp and shrinks to fit long names. */
+const BLACK=BELTS.length-1,lastName=n=>{const w=String(n).trim().split(/\s+/);while(w.length>2&&/^(jr|sr|ii|iii|iv)\.?$/i.test(w.at(-1)))w.pop();return w.at(-1)};
+function stitched(s){const t=lastName(s.name).toUpperCase(),w=Math.ceil(t.length*9.4+20);
+  return belt(s.belt,s.stripes).replace('class="belt"','class="belt sewn"').replace(/<\/div>\s*$|<\/span>\s*$/,m=>`<svg viewBox="0 0 ${w} 20" aria-hidden="true"><defs><linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1.1" y2="1.1" spreadMethod="repeat"><stop offset="0" stop-color="#ffdf4d"/><stop offset=".62" stop-color="#ffd21f"/><stop offset="1" stop-color="#c98a00"/></linearGradient></defs><text x="${w/2}" y="15" text-anchor="middle">${esc(t)}</text></svg>${m}`)}
+
 /* ───────── Check-in screen ───────── */
 let lastKey='';
 function tick(force){const now=new Date(),open=openNow(now);
@@ -279,7 +288,7 @@ function grid(open=openNow()){const p=prefs(),pr=programs(),l=log(),day=new Date
   const all=students().filter(s=>s.active!==false).sort((a,b)=>a.name.localeCompare(b.name));
   if(!all.length){$('#grid').innerHTML=`<div class="empty"><h2>No students on this device</h2><p>Open settings to add students or restore a backup file.</p></div>`;return}
   const tile=s=>{const k=p[s.id],inn=open.length&&open.some(c=>isIn(s.id,c.name,day,l)),w=k&&skin(k);
-    return `<button class="tile${k?w.cls:' plain'}${inn?' in':''}" data-in="${esc(s.id)}"${k?` style="${w.style}"`:''}>${k?w.img:''}<span class="em">${k?esc(k.emoji):'👤'}</span><span class="nm">${esc(s.name)}</span>${ranksUp(s,pr)?belt(s.belt,s.stripes):''}</button>`};
+    return `<button class="tile${k?w.cls:' plain'}${inn?' in':''}" data-in="${esc(s.id)}"${k?` style="${w.style}"`:''}>${k?w.img:''}<span class="em">${k?esc(k.emoji):'👤'}</span><span class="nm">${esc(s.name)}</span>${ranksUp(s,pr)?s.belt===BLACK?stitched(s):belt(s.belt,s.stripes):''}</button>`};
   const want=new Set(open.flatMap(c=>classFor(c.name))),mine=all.filter(s=>(s.programs||[]).some(x=>want.has(x))),rest=all.filter(s=>!mine.includes(s));
   const block=(t,a)=>a.length?`<section class="sec">${t?`<h2>${esc(t)}</h2>`:''}<div class="grid">${a.map(tile).join('')}</div></section>`:'';
   $('#grid').className=size();$('#grid').innerHTML=mine.length&&rest.length?block(open.map(c=>c.name).join(' / '),mine)+block('Everyone else',rest):block('',all)}
