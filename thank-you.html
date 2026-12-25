@@ -3,124 +3,121 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>You're In! | Rains Martial Arts</title>
-  <meta name="robots" content="noindex" />
+  <title>Request received | Rains Martial Arts</title><meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#f3eee4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
   <link rel="icon" href="/favicon.ico" />
-  <style>
-    .ty-page {
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 24px;
-      text-align: center;
-      background: var(--bg);
-    }
-    .ty-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 48px 32px;
-      max-width: 420px;
-      width: 100%;
-      position: relative;
-      overflow: hidden;
-    }
-    .ty-card::before {
-      content: '';
-      position: absolute;
-      top: -80px; left: 50%;
-      transform: translateX(-50%);
-      width: 300px; height: 300px;
-      background: radial-gradient(circle, rgba(229,57,53,0.12), transparent 70%);
-      pointer-events: none;
-    }
-    .ty-icon {
-      font-size: 3.5rem;
-      margin-bottom: 20px;
-      display: block;
-      filter: drop-shadow(0 4px 12px rgba(229,57,53,0.3));
-    }
-    .ty-card h1 {
-      font-size: clamp(1.8rem, 6vw, 2.2rem);
-      margin-bottom: 14px;
-      color: #fff;
-    }
-    .ty-card p {
-      color: var(--text-2);
-      font-size: 1rem;
-      line-height: 1.65;
-      margin-bottom: 12px;
-    }
-    .ty-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 24px 0;
-    }
-    .ty-details {
-      background: rgba(229,57,53,0.07);
-      border: 1px solid rgba(229,57,53,0.2);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      text-align: left;
-      margin-bottom: 28px;
-    }
-    .ty-details li {
-      font-size: 0.9rem;
-      color: var(--text-2);
-      padding: 6px 0;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-    .ty-details li::before {
-      content: '✓';
-      color: var(--red);
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-    .ty-home {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-3);
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: color 0.15s;
-      margin-top: 20px;
-    }
-    .ty-home:hover { color: var(--red); }
-  </style>
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 </head>
 <body>
-  <div class="ty-page">
-    <div class="ty-card">
-      <span class="ty-icon">🥋</span>
-      <h1>You're All Set!</h1>
-      <p>Your free trial request has been received. We'll reach out shortly to confirm your class time.</p>
 
-      <div class="ty-divider"></div>
-
-      <ul class="ty-details" style="list-style:none;padding:0;">
-        <li>No gear or experience needed</li>
-        <li>Show up a few minutes early</li>
-        <li>Wear comfortable workout clothes</li>
-        <li>We'll handle the rest, welcome to RMA!</li>
-      </ul>
-
-      <a href="index.html" class="btn-primary" style="width:100%;display:flex;justify-content:center;">Back to Home</a>
-
-      <div style="margin-top:28px;display:flex;gap:16px;justify-content:center;">
-        <a href="https://www.instagram.com/rainsmartialarts/" target="_blank" rel="noopener" style="color:var(--text-3);font-size:0.82rem;font-weight:700;transition:color 0.15s;" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--text-3)'">Instagram</a>
-        <a href="https://www.facebook.com/profile.php?id=61583813382121" target="_blank" rel="noopener" style="color:var(--text-3);font-size:0.82rem;font-weight:700;transition:color 0.15s;" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--text-3)'">Facebook</a>
-        <a href="tel:9316449963" style="color:var(--text-3);font-size:0.82rem;font-weight:700;transition:color 0.15s;" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--text-3)'">(931) 644-9963</a>
-      </div>
+<header class="h-header">
+  <div class="h-header-inner">
+    <a href="index.html" class="h-logo" aria-label="Rains Martial Arts home"><img src="images/home/logo-black.png" alt="Rains Martial Arts" width="360" height="232" /></a>
+    <nav class="h-nav" aria-label="Main">
+      <a href="index.html#classes">Classes</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="about.html#coaches">Coaches</a>
+      <a href="about.html#faq">FAQ</a>
+      <a href="about.html#contact">Visit</a>
+    </nav>
+    <div class="h-right">
+      
+      <button class="h-menu" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer"><span></span><span></span><span></span></button>
     </div>
   </div>
+</header>
+
+<div class="nav-backdrop" id="navBackdrop"></div>
+<nav class="nav-drawer" id="navDrawer" aria-label="Menu" data-layer>
+  <div class="drawer-head">
+    <img src="images/home/logo-black.png" alt="" width="360" height="232" />
+    <button class="x-close" id="navClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#classes">Classes</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="about.html#coaches">Coaches</a></li>
+      <li><a href="about.html#faq">FAQ</a></li>
+      <li><a href="about.html#contact">Visit</a></li>
+  </ul>
+  <address>1227 N Washington Ave, Suite 201<br>Cookeville, TN 38501</address>
+</nav>
+
+<main>
+
+<div class="y-wrap">
+  <div>
+    <h1 id="tyTitle">We got it.</h1>
+    <p class="h-lede" id="tyLede" style="max-width:40ch">Your free trial request is in. We'll call or text to confirm your class time.</p>
+    <div class="h-lines" style="gap:4px">
+      <a class="h-link" href="sms:+19316449963">Text us at (931) 644-9963</a>
+      <a class="h-link" id="tyGuide" href="Parents-Guide-RMA.pdf" target="_blank" rel="noopener">Read the parent's guide (PDF)</a>
+      <a class="h-link" href="index.html">Back to the home page</a>
+    </div>
+  </div>
+  <div class="p-card" style="position:static">
+    <h2>Your visit</h2>
+    <dl class="p-times">
+      <div id="tyClassRow" hidden><dt>Class</dt><dd id="tyClass"></dd></div>
+      <div id="tyTimeRow" hidden><dt>Requested</dt><dd id="tyTime"></dd></div>
+      <div><dt>Where</dt><dd>1227 N Washington Ave, Suite 201<br>Upstairs from Irrationale, parking out front</dd></div>
+      <div id="tyWear"><dt>Wear</dt><dd>Comfortable workout clothes. No gear needed.</dd></div>
+      <div><dt>Arrive</dt><dd>A few minutes early</dd></div>
+    </dl>
+    <a class="h-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=1227+N+Washington+Ave+Suite+201+Cookeville+TN+38501" target="_blank" rel="noopener">Get directions</a>
+  </div>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), c = q.get('c'), t = q.get('t');
+  function $(id) { return document.getElementById(id); }
+  var known = ['Young Warriors', 'Kids Karate', 'Kids Kickboxing', 'Karate (All Ages)', "Women's Kickboxing", 'Adult Kickboxing', 'Fight Night', 'Private Lessons'];
+  if (known.indexOf(c) < 0) return;
+  $('tyClass').textContent = c; $('tyClassRow').hidden = false;
+  if (c !== 'Private Lessons' && t && /^[A-Za-z0-9 ,:]{1,70}$/.test(t)) { $('tyTime').textContent = t; $('tyTimeRow').hidden = false; }
+  if (known.indexOf(c) > 2) $('tyGuide').hidden = true;
+  if (c === 'Fight Night') { $('tyLede').textContent = 'See you Friday. Fight Night is drop in, so just show up.'; $('tyWear').hidden = true; }
+  if (c === 'Private Lessons') $('tyLede').textContent = "Your private lesson request is in. We'll call or text to set a time and go over rates.";
+})();
+</script>
+
+</main>
+
+<footer class="h-footer">
+  <div class="h-wrap">
+    <div class="h-big" aria-hidden="true">Rains<br>Martial Arts</div>
+    <nav aria-label="Classes">
+      <a href="young-warriors.html">Young Warriors</a>
+      <a href="kids-kickboxing-karate.html">Kids Karate</a>
+      <a href="kids-kickboxing.html">Kids Kickboxing</a>
+      <a href="adult-karate.html">Karate (All Ages)</a>
+      <a href="womens-kickboxing.html">Women's Kickboxing</a>
+      <a href="adult-kickboxing.html">Kickboxing &amp; Muay Thai</a>
+      <a href="fight-night.html">Fight Night</a>
+      <a href="private-lessons.html">Private Lessons</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="about.html#faq">FAQ</a>
+    </nav>
+    <div class="h-footer-links">
+      <a href="tel:+19316449963">(931) 644-9963</a>
+      <a href="mailto:rainsmartial@gmail.com">rainsmartial@gmail.com</a>
+      <a href="https://www.instagram.com/rainsmartialarts/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61583813382121" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@rainsmartialart" target="_blank" rel="noopener">TikTok</a>
+      <a href="Parents-Guide-RMA.pdf" target="_blank" rel="noopener">Parent's guide</a>
+    </div>
+    <p>&copy; <span data-year>2026</span> Rains Martial Arts. 1227 N Washington Ave, Suite 201, Cookeville, TN 38501.</p>
+  </div>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>

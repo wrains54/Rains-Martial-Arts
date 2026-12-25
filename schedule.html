@@ -3,216 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Class Schedule | Rains Martial Arts</title>
-  <meta name="description" content="Weekly class times for Rains Martial Arts in Cookeville, TN: karate, kickboxing, Muay Thai, Young Warriors and Fight Night." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <meta name="theme-color" content="#f4f4f5" />
+  <title>Class Schedule | Rains Martial Arts, Cookeville TN</title>
+  <meta name="description" content="Weekly class times at Rains Martial Arts in Cookeville, TN: karate, kickboxing, Muay Thai, Young Warriors and Fight Night." />
   <link rel="canonical" href="https://rainsmartialarts.com/schedule.html" />
-  <meta property="og:title" content="Class Schedule | Rains Martial Arts" />
-  <meta property="og:description" content="Weekly class times for Rains Martial Arts in Cookeville, TN: karate, kickboxing, Muay Thai, Young Warriors and Fight Night." />
-  <meta property="og:image" content="https://rainsmartialarts.com/images/STUDIO_1.webp" />
+  <meta property="og:title" content="Class Schedule | Rains Martial Arts, Cookeville TN" />
+  <meta property="og:description" content="Weekly class times at Rains Martial Arts in Cookeville, TN: karate, kickboxing, Muay Thai, Young Warriors and Fight Night." />
+  <meta property="og:image" content="https://rainsmartialarts.com/images/site/share-home.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://rainsmartialarts.com/schedule.html" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rains Martial Arts" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#f3eee4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
   <link rel="icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <style>.page-top{padding-top:96px}</style>
+  <link rel="manifest" href="/site.webmanifest" />
 </head>
 <body>
 
-  <header class="site-header" id="siteHeader">
-    <div class="hdr-inner">
-      <a href="index.html" class="hdr-logo" aria-label="Rains Martial Arts home">
-        <img src="images/REDBLACKTXTLOGO.png" alt="Rains Martial Arts" />
-      </a>
-      <div class="hdr-right">
-        <a class="hdr-trial" href="index.html#trial">Free Trial</a>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
+<!-- JANUARY SPECIAL: swaps itself for the free trial line on Feb 1, 2027 -->
+<button class="h-promo" type="button" data-open-trial data-promo="January special" data-promo-until="2027-02-01T00:00:00-06:00"><span>January special: your first month is $50</span><u>Claim it</u></button>
+<script>(function(){var e=document.currentScript.previousElementSibling;if(Date.now()>=Date.parse(e.getAttribute('data-promo-until'))){e.removeAttribute('data-promo');e.innerHTML='<span>Your first 3 classes are free</span><u>Book a trial</u>';}})();</script>
 
-  <div class="nav-backdrop" id="navBackdrop"></div>
-  <nav class="nav-drawer" id="navDrawer" aria-label="Main navigation">
-    <div class="drawer-head">
-      <img src="images/REDBLACKTXTLOGO.png" alt="RMA" class="drawer-logo" />
-      <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">×</button>
+<header class="h-header">
+  <div class="h-header-inner">
+    <a href="index.html" class="h-logo" aria-label="Rains Martial Arts home"><img src="images/home/logo-black.png" alt="Rains Martial Arts" width="360" height="232" /></a>
+    <nav class="h-nav" aria-label="Main">
+      <a href="index.html#classes">Classes</a>
+      <a href="schedule.html" aria-current="page">Schedule</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="about.html#coaches">Coaches</a>
+      <a href="about.html#faq">FAQ</a>
+      <a href="about.html#contact">Visit</a>
+    </nav>
+    <div class="h-right">
+      <button class="h-trial" type="button" data-open-trial>Free trial</button>
+      <button class="h-menu" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer"><span></span><span></span><span></span></button>
     </div>
-    <div class="drawer-links">
-      <a href="index.html" class="drawer-link">Home</a>
-      <a href="index.html#classes" class="drawer-link">Classes</a>
-      <a href="schedule.html" class="drawer-link">Schedule</a>
-      <a href="index.html#pricing" class="drawer-link">Pricing</a>
-      <a href="about.html#coaches" class="drawer-link">Coaches</a>
-      <a href="about.html#reviews" class="drawer-link">Reviews</a>
-      <a href="about.html#faq" class="drawer-link">FAQ</a>
-      <a href="about.html#contact" class="drawer-link">Contact</a>
-    </div>
-    <div class="drawer-footer">
-      <a class="btn-primary drawer-trial" href="index.html#trial">Book Free Trial</a>
-      <p class="drawer-address">1227 N Washington Ave, Suite 201<br>Cookeville, TN 38501</p>
-    </div>
-  </nav>
-
-  <main class="page-top">
-<section class="section" id="schedule">
-  <div class="section-head reveal">
-    <span class="kicker">Schedule</span>
-    <h2>Class Times</h2>
-    <p class="section-sub">Every class, every week. Book a free trial from any class page.</p>
   </div>
+</header>
 
-  <div class="schedule-list reveal" data-d="1">
-
-    <div class="sched-day open" id="sched-yw">
-      <button class="sched-day-btn" type="button" aria-expanded="true">
-        <span class="sched-day-name">Young Warriors</span>
-        <span class="sched-day-count">Ages 4 to 7</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item">
-          <span class="sched-dot"></span>
-          <span class="sched-time">Monday</span>
-          <span class="sched-name">5:45 to 6:15 PM</span>
-        </div>
-        <div class="sched-class-item">
-          <span class="sched-dot"></span>
-          <span class="sched-time">Wednesday</span>
-          <span class="sched-name">5:45 to 6:15 PM</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="sched-day open" id="sched-kk">
-      <button class="sched-day-btn" type="button" aria-expanded="true">
-        <span class="sched-day-name">Kids Karate</span>
-        <span class="sched-day-count">Ages 7+</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Monday</span><span class="sched-name">4:30 to 5:30 PM</span></div>
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Wednesday</span><span class="sched-name">4:30 to 5:30 PM</span></div>
-      </div>
-    </div>
-
-    <div class="sched-day open" id="sched-kkb">
-      <button class="sched-day-btn" type="button" aria-expanded="true">
-        <span class="sched-day-name">Kids Kickboxing</span>
-        <span class="sched-day-count">Ages 7+</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Tuesday</span><span class="sched-name">6:30 to 7:30 PM</span></div>
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Thursday</span><span class="sched-name">6:30 to 7:30 PM</span></div>
-      </div>
-    </div>
-
-    <div class="sched-day open" id="sched-wkb">
-      <button class="sched-day-btn" type="button" aria-expanded="true">
-        <span class="sched-day-name">Women's Kickboxing</span>
-        <span class="sched-day-count">Adults</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Monday</span><span class="sched-name">6:30 to 7:30 PM</span></div>
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Wednesday</span><span class="sched-name">6:30 to 7:30 PM</span></div>
-      </div>
-    </div>
-
-    <div class="sched-day open" id="sched-ak">
-      <button class="sched-day-btn" type="button" aria-expanded="true">
-        <span class="sched-day-name">Karate (All Ages)</span>
-        <span class="sched-day-count">Ages 8+</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Tuesday</span><span class="sched-name">5:30 to 6:30 PM</span></div>
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Thursday</span><span class="sched-name">5:30 to 6:30 PM</span></div>
-      </div>
-    </div>
-
-    <div class="sched-day open" id="sched-akb">
-      <button class="sched-day-btn" type="button" aria-expanded="true">
-        <span class="sched-day-name">Adult Kickboxing &amp; Muay Thai</span>
-        <span class="sched-day-count">Adults</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Monday</span><span class="sched-name">7:30 to 8:30 PM</span></div>
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Tuesday</span><span class="sched-name">7:30 to 8:30 PM</span></div>
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Wednesday</span><span class="sched-name">7:30 to 8:30 PM</span></div>
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Thursday</span><span class="sched-name">7:30 to 8:30 PM</span></div>
-      </div>
-    </div>
-
-    <div class="sched-day open" id="sched-fn">
-      <button class="sched-day-btn" type="button" aria-expanded="true">
-        <span class="sched-day-name">Fight Night</span>
-        <span class="sched-day-count">Adults · Friday</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Friday</span><span class="sched-name">7:00 PM · Kickboxing sparring</span></div>
-      </div>
-    </div>
-
-    <div class="sched-day open" id="sched-pl">
-      <button class="sched-day-btn" type="button" aria-expanded="true">
-        <span class="sched-day-name">Private Lessons</span>
-        <span class="sched-day-count">All Ages</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Flexible</span><span class="sched-name">Contact us to schedule</span></div>
-      </div>
-    </div>
-
+<div class="nav-backdrop" id="navBackdrop"></div>
+<nav class="nav-drawer" id="navDrawer" aria-label="Menu" data-layer>
+  <div class="drawer-head">
+    <img src="images/home/logo-black.png" alt="" width="360" height="232" />
+    <button class="x-close" id="navClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
+  <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#classes">Classes</a></li>
+      <li><a href="schedule.html" aria-current="page">Schedule</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="about.html#coaches">Coaches</a></li>
+      <li><a href="about.html#faq">FAQ</a></li>
+      <li><a href="about.html#contact">Visit</a></li>
+  </ul>
+  <button class="h-btn" type="button" data-open-trial>Book a free trial</button>
+  <address>1227 N Washington Ave, Suite 201<br>Cookeville, TN 38501</address>
+</nav>
 
-  <div style="margin-top:24px;text-align:center;">
-    <a class="btn-primary" href="index.html#trial">Reserve Your Spot</a>
+<main>
+
+<div class="p-title" data-hero>
+  <h1>Class schedule</h1>
+  <p class="h-sub">Same times every week. Your first 3 classes are free.</p>
+</div>
+<section class="h-sec" id="schedule" style="padding-top:0">
+  <div class="h-wrap">
+    <div class="t-week">
+    <section class="t-day">
+      <h2>Monday</h2>
+      <ul>
+        <li><span class="t-time">4:30 to 5:30 PM</span><a href="kids-kickboxing-karate.html">Kids Karate</a><span class="t-age">Ages 7 to 12</span><button class="t-book" type="button" data-open-trial data-class="Kids Karate" aria-label="Book free class: Kids Karate, Monday">Book free class</button></li>
+        <li><span class="t-time">5:45 to 6:15 PM</span><a href="young-warriors.html">Young Warriors</a><span class="t-age">Ages 4 to 7</span><button class="t-book" type="button" data-open-trial data-class="Young Warriors" aria-label="Book free class: Young Warriors, Monday">Book free class</button></li>
+        <li><span class="t-time">6:30 to 7:30 PM</span><a href="womens-kickboxing.html">Women's Kickboxing</a><span class="t-age">Women only</span><button class="t-book" type="button" data-open-trial data-class="Women's Kickboxing" aria-label="Book free class: Women's Kickboxing, Monday">Book free class</button></li>
+        <li><span class="t-time">7:30 to 8:30 PM</span><a href="adult-kickboxing.html">Kickboxing &amp; Muay Thai</a><span class="t-age">Ages 15 and up</span><button class="t-book" type="button" data-open-trial data-class="Adult Kickboxing" aria-label="Book free class: Kickboxing &amp; Muay Thai, Monday">Book free class</button></li>
+      </ul>
+    </section>
+    <section class="t-day">
+      <h2>Tuesday</h2>
+      <ul>
+        <li><span class="t-time">5:30 to 6:30 PM</span><a href="adult-karate.html">Karate, all ages</a><span class="t-age">Ages 8 and up</span><button class="t-book" type="button" data-open-trial data-class="Karate (All Ages)" aria-label="Book free class: Karate, all ages, Tuesday">Book free class</button></li>
+        <li><span class="t-time">6:30 to 7:30 PM</span><a href="kids-kickboxing.html">Kids Kickboxing</a><span class="t-age">Ages 7 to 14</span><button class="t-book" type="button" data-open-trial data-class="Kids Kickboxing" aria-label="Book free class: Kids Kickboxing, Tuesday">Book free class</button></li>
+        <li><span class="t-time">7:30 to 8:30 PM</span><a href="adult-kickboxing.html">Kickboxing &amp; Muay Thai</a><span class="t-age">Ages 15 and up</span><button class="t-book" type="button" data-open-trial data-class="Adult Kickboxing" aria-label="Book free class: Kickboxing &amp; Muay Thai, Tuesday">Book free class</button></li>
+      </ul>
+    </section>
+    <section class="t-day">
+      <h2>Wednesday</h2>
+      <ul>
+        <li><span class="t-time">4:30 to 5:30 PM</span><a href="kids-kickboxing-karate.html">Kids Karate</a><span class="t-age">Ages 7 to 12</span><button class="t-book" type="button" data-open-trial data-class="Kids Karate" aria-label="Book free class: Kids Karate, Wednesday">Book free class</button></li>
+        <li><span class="t-time">5:45 to 6:15 PM</span><a href="young-warriors.html">Young Warriors</a><span class="t-age">Ages 4 to 7</span><button class="t-book" type="button" data-open-trial data-class="Young Warriors" aria-label="Book free class: Young Warriors, Wednesday">Book free class</button></li>
+        <li><span class="t-time">6:30 to 7:30 PM</span><a href="womens-kickboxing.html">Women's Kickboxing</a><span class="t-age">Women only</span><button class="t-book" type="button" data-open-trial data-class="Women's Kickboxing" aria-label="Book free class: Women's Kickboxing, Wednesday">Book free class</button></li>
+        <li><span class="t-time">7:30 to 8:30 PM</span><a href="adult-kickboxing.html">Kickboxing &amp; Muay Thai</a><span class="t-age">Ages 15 and up</span><button class="t-book" type="button" data-open-trial data-class="Adult Kickboxing" aria-label="Book free class: Kickboxing &amp; Muay Thai, Wednesday">Book free class</button></li>
+      </ul>
+    </section>
+    <section class="t-day">
+      <h2>Thursday</h2>
+      <ul>
+        <li><span class="t-time">5:30 to 6:30 PM</span><a href="adult-karate.html">Karate, all ages</a><span class="t-age">Ages 8 and up</span><button class="t-book" type="button" data-open-trial data-class="Karate (All Ages)" aria-label="Book free class: Karate, all ages, Thursday">Book free class</button></li>
+        <li><span class="t-time">6:30 to 7:30 PM</span><a href="kids-kickboxing.html">Kids Kickboxing</a><span class="t-age">Ages 7 to 14</span><button class="t-book" type="button" data-open-trial data-class="Kids Kickboxing" aria-label="Book free class: Kids Kickboxing, Thursday">Book free class</button></li>
+        <li><span class="t-time">7:30 to 8:30 PM</span><a href="adult-kickboxing.html">Kickboxing &amp; Muay Thai</a><span class="t-age">Ages 15 and up</span><button class="t-book" type="button" data-open-trial data-class="Adult Kickboxing" aria-label="Book free class: Kickboxing &amp; Muay Thai, Thursday">Book free class</button></li>
+      </ul>
+    </section>
+    <section class="t-day">
+      <h2>Friday</h2>
+      <ul>
+        <li><span class="t-time">7:00 to 9:00 PM</span><a href="fight-night.html">Fight Night</a><span class="t-age">Sparring, drop in</span><button class="t-book" type="button" data-open-trial data-class="Fight Night" aria-label="Tell us you're coming: Fight Night, Friday">Tell us you're coming</button></li>
+      </ul>
+    </section>
+    </div>
+    <div class="t-note">
+      <p><strong>Private lessons</strong> are by appointment, any age. <a class="h-link" href="private-lessons.html">See private lessons</a></p>
+      <p>Trial forms skip days we're closed for holidays and weather.</p>
+    </div>
   </div>
 </section>
-  </main>
 
-  <footer class="site-footer">
-    <img src="images/REDBLACKTXTLOGO.png" alt="Rains Martial Arts" class="footer-logo" />
-    <p class="footer-text">1227 N Washington Ave, Suite 201 · Cookeville, TN 38501</p>
-    <div class="footer-links">
-      <a href="tel:9316449963" class="footer-link">(931) 644-9963</a>
-      <a href="mailto:rainsmartial@gmail.com" class="footer-link">Email Us</a>
-      <a href="https://www.instagram.com/rainsmartialarts/" target="_blank" rel="noopener" class="footer-link">Instagram</a>
-      <a href="https://www.facebook.com/profile.php?id=61583813382121" target="_blank" rel="noopener" class="footer-link">Facebook</a>
-      <a href="Parents-Guide-RMA.pdf" target="_blank" rel="noopener" class="footer-link">Parent's Guide</a>
+</main>
+
+<footer class="h-footer">
+  <div class="h-wrap">
+    <div class="h-big" aria-hidden="true">Rains<br>Martial Arts</div>
+    <nav aria-label="Classes">
+      <a href="young-warriors.html">Young Warriors</a>
+      <a href="kids-kickboxing-karate.html">Kids Karate</a>
+      <a href="kids-kickboxing.html">Kids Kickboxing</a>
+      <a href="adult-karate.html">Karate (All Ages)</a>
+      <a href="womens-kickboxing.html">Women's Kickboxing</a>
+      <a href="adult-kickboxing.html">Kickboxing &amp; Muay Thai</a>
+      <a href="fight-night.html">Fight Night</a>
+      <a href="private-lessons.html">Private Lessons</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="about.html#faq">FAQ</a>
+    </nav>
+    <div class="h-footer-links">
+      <a href="tel:+19316449963">(931) 644-9963</a>
+      <a href="mailto:rainsmartial@gmail.com">rainsmartial@gmail.com</a>
+      <a href="https://www.instagram.com/rainsmartialarts/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61583813382121" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@rainsmartialart" target="_blank" rel="noopener">TikTok</a>
+      <a href="Parents-Guide-RMA.pdf" target="_blank" rel="noopener">Parent's guide</a>
     </div>
-    <p class="footer-text" style="margin-top:14px">© <span id="year"></span> Rains Martial Arts. All rights reserved.</p>
-  </footer>
-
-  <div class="sticky-bar hidden" id="stickyBar">
-    <a class="sticky-btn" href="index.html#trial">Book Your Free Trial</a>
+    <p>&copy; <span data-year>2026</span> Rains Martial Arts. 1227 N Washington Ave, Suite 201, Cookeville, TN 38501.</p>
   </div>
+</footer>
 
-  <script>
-  (function(){
-    document.getElementById('year').textContent=new Date().getFullYear();
-    var ham=document.getElementById('hamburger'),bd=document.getElementById('navBackdrop'),dr=document.getElementById('navDrawer');
-    function openD(){ham.classList.add('open');bd.classList.add('open');dr.classList.add('open');ham.setAttribute('aria-expanded','true');}
-    function closeD(){ham.classList.remove('open');bd.classList.remove('open');dr.classList.remove('open');ham.setAttribute('aria-expanded','false');}
-    ham.addEventListener('click',openD);bd.addEventListener('click',closeD);document.getElementById('drawerClose').addEventListener('click',closeD);
-    document.querySelectorAll('.drawer-link').forEach(function(a){a.addEventListener('click',closeD);});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeD();});
-    var sb=document.getElementById('stickyBar');window.addEventListener('scroll',function(){sb.classList.toggle('hidden',window.scrollY<300);},{passive:true});
-    window.addEventListener('scroll',function(){document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>40);},{passive:true});
-    var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:0.1});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
-    document.querySelectorAll('.sched-day-btn').forEach(function(btn){btn.addEventListener('click',function(){var d=btn.closest('.sched-day'),o=d.classList.contains('open');d.classList.toggle('open',!o);btn.setAttribute('aria-expanded',String(!o));});});
-  })();
-  </script>
+<div class="h-sticky hidden" id="stickyBar"><button class="h-btn" type="button" data-open-trial>Book a free trial</button></div>
+
+<!-- BOOKING FORM (Netlify form "join") -->
+<div class="sheet" id="trialSheet" data-layer>
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-describedby="sheetDesc">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Book your free trial</h2>
+      <button class="x-close" id="sheetClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <p class="sheet-desc" id="sheetDesc">Your first 3 classes are free. No gear needed, all levels welcome.</p>
+    <form name="join" method="POST" action="/thank-you.html" data-netlify="true" data-netlify-honeypot="bot-field" id="trialForm">
+      <input type="hidden" name="form-name" value="join" />
+      <input type="hidden" name="promo" id="fpromo" value="" />
+      <p hidden><label>Don't fill: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <div class="f-row">
+        <label for="ffor">Who is it for?</label>
+        <select id="ffor" name="trialFor" required>
+          <option value="">Choose one</option>
+          <option value="Me">Me</option>
+          <option value="My Child">My child</option>
+          <option value="Me and my child">Me and my child</option>
+        </select>
+      </div>
+      <div class="f-pair">
+        <div class="f-row"><label for="fname">Your name</label><input type="text" id="fname" name="name" required autocomplete="name" /></div>
+        <div class="f-row"><label for="fage">Your age</label><input type="number" id="fage" name="yourAge" required min="1" max="120" inputmode="numeric" /></div>
+      </div>
+      <div class="f-pair" id="childFields" hidden>
+        <div class="f-row"><label for="fchildname">Child's name</label><input type="text" id="fchildname" name="studentName" autocomplete="off" /></div>
+        <div class="f-row"><label for="fchildage">Child's age</label><input type="number" id="fchildage" name="studentAge" min="4" max="17" inputmode="numeric" /></div>
+      </div>
+      <div class="f-row"><label for="fphone">Phone</label><input type="tel" id="fphone" name="phone" required placeholder="(931) 555-0123" autocomplete="tel" /></div>
+      <div class="f-row"><label for="femail">Email</label><input type="email" id="femail" name="email" required placeholder="you@example.com" autocomplete="email" /></div>
+      <div class="f-row">
+        <label for="fclass" id="fclassLabel">Class</label>
+        <select id="fclass" name="classInterest" required>
+          <option value="">Choose a class</option>
+          <option value="Young Warriors">Young Warriors (ages 4 to 7)</option>
+          <option value="Kids Karate">Kids Karate (ages 7 to 12)</option>
+          <option value="Kids Kickboxing">Kids Kickboxing (ages 7 to 14)</option>
+          <option value="Karate (All Ages)">Karate, all ages (8 and up)</option>
+          <option value="Women's Kickboxing">Women's Kickboxing</option>
+          <option value="Adult Kickboxing">Adult Kickboxing &amp; Muay Thai (15 and up)</option>
+          <option value="Private Lessons">Private Lessons</option>
+          <option value="Fight Night">Fight Night (Friday sparring)</option>
+        </select>
+      </div>
+      <p class="f-hint" id="ageHint" role="status" hidden></p>
+      <div class="f-row">
+        <label for="ftime">First class</label>
+        <select id="ftime" name="classTime" required><option value="">Pick a class first</option></select>
+      </div>
+      <div class="f-row" id="ownClassRow" hidden>
+        <label for="fownclass">Your own class <span>(optional)</span></label>
+        <select id="fownclass" name="parentClass">
+          <option value="">Not sure yet</option>
+          <option value="Karate (All Ages)">Karate, all ages (train together)</option>
+          <option value="Women's Kickboxing">Women's Kickboxing</option>
+          <option value="Adult Kickboxing">Adult Kickboxing &amp; Muay Thai</option>
+        </select>
+      </div>
+      <div class="f-row"><label for="fnotes">Anything we should know? <span>(optional)</span></label><textarea id="fnotes" name="notes" rows="3" placeholder="Experience, questions, or another child's name and age"></textarea></div>
+      <div class="f-fail" id="sendFail" role="alert" tabindex="-1" hidden>That didn't send. Your answers are still here, so try again, or text us at <a href="sms:+19316449963">(931) 644-9963</a>.</div>
+      <button type="submit" class="h-btn" id="fsend">Request my free trial</button>
+    </form>
+  </div>
+</div>
+<script src="/closures.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

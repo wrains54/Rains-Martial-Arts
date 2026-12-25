@@ -24,12 +24,12 @@ The website of Rains Martial Arts, a martial arts studio. It explains the progra
 
 - Address: 1227 N Washington Ave, Suite 201, Cookeville, TN 38501, upstairs from Irrationale, with parking out front. Phone and text: (931) 644-9963.
 - Programs: Young Warriors (ages 4 to 7), Kids Karate, Kids Kickboxing, Karate (All Ages, 8+), Women's Kickboxing, Adult Kickboxing & Muay Thai, Fight Night, Private Lessons.
-- Fight Night is Friday sparring for students cleared by the instructor. It isn't for complete beginners.
+- Fight Night is Friday kickboxing sparring, 7:00 to 9:00 PM. It's drop in and nobody needs clearance first (confirmed by William, December 2026).
 - Class times live in the page HTML and change over time. Read them from the pages, not from this file.
 
 ## Capabilities and Constraints
 
-- Plain HTML pages sharing `style.css`, with no build step. Netlify functions live in `netlify/functions/`.
+- Plain HTML pages sharing `site.css` and `site.js`, with no build step. Netlify functions live in `netlify/functions/`.
 - Trial forms ask for the booker's age, and for the child's name and age when booking for a child.
 - Trial forms skip closed days through `closures.js`: holidays, plus Putnam County Schools weather closings.
 - Membership is $100 a month, one price for every student, on a 3 month agreement. The first 3 classes are free before signing anything.
