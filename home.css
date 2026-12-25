@@ -1,0 +1,235 @@
+/* ================================================================
+   RAINS MARTIAL ARTS — HOME PAGE
+   Loaded after style.css, only on index.html. The trial form sheet
+   and the menu drawer still come from style.css.
+   ================================================================ */
+
+body.home {
+  background: #fff;
+  color: #1d1d1f;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.01em;
+}
+body.home h1, body.home h2, body.home h3 {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: inherit;
+}
+
+/* ---------- Header ---------- */
+.h-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 900;
+  height: calc(52px + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+  background: rgba(0, 0, 0, 0.42);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  transition: background 0.3s ease, border-color 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+.h-header.light {
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+.h-header-inner {
+  height: 52px; max-width: 1080px; margin: 0 auto; padding: 0 16px 0 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.h-logo { display: flex; align-items: center; height: 52px; }
+.h-logo img { height: 30px; width: auto; }
+.h-logo .logo-dark { display: none; }
+.h-header.light .logo-light { display: none; }
+.h-header.light .logo-dark { display: block; }
+
+.h-nav { display: none; gap: 28px; }
+.h-nav a { font-size: 0.82rem; font-weight: 500; color: rgba(255,255,255,0.82); transition: color 0.2s; }
+.h-nav a:hover { color: #fff; }
+.h-header.light .h-nav a { color: rgba(0,0,0,0.72); }
+.h-header.light .h-nav a:hover { color: #000; }
+
+.h-right { display: flex; align-items: center; gap: 6px; }
+.h-trial {
+  border: 0; cursor: pointer;
+  background: #e53935; color: #fff;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0;
+  padding: 7px 14px; border-radius: 999px;
+}
+.h-menu {
+  width: 44px; height: 44px; border: 0; background: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+}
+.h-menu span { display: block; width: 18px; height: 1.5px; background: #fff; border-radius: 2px; transition: background 0.3s; }
+.h-header.light .h-menu span { background: #1d1d1f; }
+
+@media (min-width: 900px) {
+  .h-nav { display: flex; }
+  .h-menu { display: none; }
+}
+
+/* ---------- Hero ---------- */
+.h-hero {
+  position: relative; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
+  background: #000; color: #fff;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.h-hero video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.h-hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.05) 35%, rgba(0,0,0,0.55) 65%, rgba(0,0,0,0.88) 100%);
+}
+.h-hero-content {
+  position: relative; z-index: 1; text-align: center;
+  width: 100%; max-width: 760px;
+  padding: 0 24px calc(56px + env(safe-area-inset-bottom));
+}
+.h-eyebrow {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.7); margin-bottom: 14px;
+}
+.h-hero h1 {
+  font-size: clamp(2.6rem, 11.5vw, 5.2rem);
+  line-height: 1.02; margin-bottom: 16px;
+}
+.h-hero p.h-lede {
+  font-size: clamp(1.05rem, 4.4vw, 1.35rem); line-height: 1.45;
+  color: rgba(255,255,255,0.82); margin: 0 auto 28px; max-width: 30ch;
+}
+.h-actions { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+/* January special chip (hides itself Feb 1) */
+.h-promo {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: 22px; padding: 8px 14px 8px 8px;
+  border: 1px solid rgba(255,255,255,0.22); border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: #fff; font-size: 0.86rem; font-weight: 500; cursor: pointer;
+}
+.h-promo b {
+  background: #e53935; color: #fff; font-weight: 600; font-size: 0.72rem;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 4px 9px; border-radius: 999px;
+}
+
+/* ---------- Buttons & links ---------- */
+.h-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; cursor: pointer;
+  background: #e53935; color: #fff;
+  font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em;
+  padding: 15px 30px; border-radius: 999px; min-width: 220px;
+  transition: background 0.2s, transform 0.2s;
+}
+.h-btn:hover { background: #c62828; }
+.h-btn:active { transform: scale(0.98); }
+.h-link { font-size: 1.02rem; font-weight: 500; color: #e53935; }
+.h-link:hover { text-decoration: underline; }
+.h-hero .h-link { color: #fff; }
+.h-link::after { content: " \203A"; }
+
+/* ---------- Sections ---------- */
+.h-sec { padding: 72px 0; }
+.h-wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.h-sec h2 { font-size: clamp(2rem, 8.5vw, 3.4rem); line-height: 1.05; }
+.h-sec .h-sub { font-size: 1.1rem; color: #6e6e73; margin-top: 10px; line-height: 1.45; }
+.h-head { margin-bottom: 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; }
+.h-grey { background: #f5f5f7; }
+.h-dark { background: #000; color: #f5f5f7; }
+.h-dark .h-sub { color: #a1a1a6; }
+.h-center { text-align: center; }
+
+/* ---------- Class tiles ---------- */
+.h-tiles {
+  display: flex; gap: 14px;
+  overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  padding: 4px 24px 8px; scroll-padding: 0 24px;
+  scrollbar-width: none;
+}
+.h-tiles::-webkit-scrollbar { display: none; }
+.h-tile {
+  position: relative; flex: 0 0 74%; max-width: 300px;
+  aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden;
+  scroll-snap-align: start; background: #111; color: #fff;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+.h-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.h-tile:hover img { transform: scale(1.04); }
+.h-tile::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.78) 100%);
+}
+.h-tile-text { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 1; }
+.h-tile-text small { display: block; font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.78); margin-bottom: 4px; letter-spacing: 0; }
+.h-tile-text strong { display: block; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+
+@media (min-width: 900px) {
+  .h-tiles {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    overflow: visible; max-width: 1080px; margin: 0 auto; padding: 4px 24px 0;
+  }
+  .h-tile { max-width: none; }
+}
+
+/* ---------- Membership ---------- */
+.h-price { font-size: clamp(4.5rem, 24vw, 8rem); font-weight: 700; letter-spacing: -0.06em; line-height: 1; margin: 18px 0 4px; }
+.h-price span { font-size: 0.24em; font-weight: 600; letter-spacing: -0.02em; color: #6e6e73; margin-left: 4px; }
+.h-kicker { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #e53935; }
+.h-note {
+  display: inline-block; margin: 22px auto 0; padding: 10px 16px; border-radius: 14px;
+  background: #fff; font-size: 0.95rem; color: #1d1d1f;
+}
+.h-note strong { color: #e53935; font-weight: 600; }
+.h-sec .h-actions { margin-top: 30px; }
+
+/* ---------- Coaches ---------- */
+.h-feature { display: grid; gap: 32px; align-items: center; }
+.h-feature img { width: 100%; border-radius: 24px; aspect-ratio: 1 / 1; object-fit: cover; }
+.h-feature .h-actions { align-items: flex-start; margin-top: 24px; }
+.h-dark .h-link { color: #ff6b66; }
+@media (min-width: 900px) {
+  .h-feature { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .h-feature.flip > :first-child { order: 2; }
+}
+
+/* ---------- Review ---------- */
+.h-quote { font-size: clamp(1.5rem, 6.6vw, 2.4rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; max-width: 24ch; margin: 18px auto 16px; }
+.h-stars { color: #e53935; letter-spacing: 3px; font-size: 1rem; }
+.h-who { color: #6e6e73; font-size: 0.98rem; }
+
+/* ---------- Quick links ---------- */
+.h-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.h-chips a {
+  padding: 11px 18px; border-radius: 999px; background: #fff;
+  border: 1px solid rgba(0,0,0,0.1); font-size: 0.95rem; font-weight: 500; color: #1d1d1f;
+  transition: border-color 0.2s;
+}
+.h-chips a:hover { border-color: #1d1d1f; }
+
+/* ---------- Footer ---------- */
+.h-footer { background: #f5f5f7; border-top: 1px solid rgba(0,0,0,0.08); padding: 28px 0 calc(100px + env(safe-area-inset-bottom)); font-size: 0.8rem; color: #6e6e73; }
+.h-footer .h-wrap { display: flex; flex-direction: column; gap: 12px; }
+.h-footer a { color: #424245; }
+.h-footer a:hover { text-decoration: underline; }
+.h-footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+@media (min-width: 900px) { .h-footer { padding-bottom: 28px; } }
+
+/* ---------- Sticky booking bar (phones) ---------- */
+.h-sticky {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 800;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255,255,255,0.8);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid rgba(0,0,0,0.08);
+  transition: transform 0.35s ease;
+}
+.h-sticky.hidden { transform: translateY(110%); }
+.h-sticky .h-btn { width: 100%; padding: 14px; }
+@media (min-width: 900px) { .h-sticky { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .h-tile img, .h-sticky, .h-header { transition: none; }
+}
