@@ -96,7 +96,7 @@
       </div>
     </div>
     <div class="h-frame">
-      <video id="heroVideo" muted loop playsinline preload="none" poster="videos/hero-poster.jpg" aria-label="Students training at Rains Martial Arts">
+      <video id="heroVideo" muted loop playsinline preload="auto" poster="videos/hero-poster.jpg" aria-label="Students training at Rains Martial Arts">
         <source src="videos/hero-small.mp4" type="video/mp4" />
       </video>
       <button class="h-pause" id="heroPause" type="button" hidden></button>
@@ -127,7 +127,7 @@
       <a class="h-tile" href="young-warriors.html"><span class="h-tile-img"><img src="images/home/yw.webp" alt="Young Warriors class lined up in uniform" width="800" height="1000" loading="lazy" /><span class="h-tag">Ages 4 to 7</span></span><span class="h-tile-text"><strong>Young Warriors</strong></span></a>
       <a class="h-tile" href="kids-kickboxing-karate.html"><span class="h-tile-img"><img src="images/home/kids-karate.webp" alt="Kids Karate students in fighting stance" width="800" height="1000" loading="lazy" /><span class="h-tag">Ages 7 to 12</span></span><span class="h-tile-text"><strong>Kids Karate</strong></span></a>
       <a class="h-tile" href="kids-kickboxing.html"><span class="h-tile-img"><img src="images/home/kids-kickboxing.webp" alt="Kids Kickboxing student with three medals" width="800" height="1000" loading="lazy" /><span class="h-tag">Ages 7 to 14</span></span><span class="h-tile-text"><strong>Kids Kickboxing</strong></span></a>
-      <a class="h-tile" href="adult-karate.html"><span class="h-tile-img"><img src="images/site/karate-tile.webp" alt="Karate student in a deep stance" width="516" height="724" loading="lazy" /><span class="h-tag">Ages 8 and up</span></span><span class="h-tile-text"><strong>Karate, all ages</strong></span></a>
+      <a class="h-tile" href="adult-karate.html"><span class="h-tile-img"><img src="images/site/karate-tile.webp" alt="Two adults sparring in karate uniforms" width="800" height="1000" loading="lazy" /><span class="h-tag">Ages 8 and up</span></span><span class="h-tile-text"><strong>Karate, all ages</strong></span></a>
     </div>
   </div>
   <div class="h-group">
@@ -145,7 +145,7 @@
 
 <section class="h-sec">
   <div class="h-wrap h-feature">
-    <div class="h-frame"><img src="images/site/karate.webp" alt="Karate students of different ages punching in line while a coach watches" width="1200" height="727" loading="lazy" /></div>
+    <div class="h-frame wide"><img src="images/site/karate-family.webp" alt="Adults and kids from the karate program together in uniform" width="1300" height="805" loading="lazy" /></div>
     <div>
       <h2>Train with your kid</h2>
       <p class="h-sub">Karate on Tuesday and Thursday is one class for ages 8 and up, 5:30 to 6:30 PM. Parents and kids learn on the same mat, matched by size and experience.</p>
@@ -312,6 +312,20 @@
   </div>
 </div>
 <script src="/closures.js"></script>
+
+<!-- JANUARY POP-UP: opens once per visit, removes itself on Feb 1, 2027 -->
+<div class="sheet promo-pop" id="promoPop" data-layer data-promo-until="2027-02-01T00:00:00-06:00">
+  <div class="sheet-backdrop" id="promoBackdrop"></div>
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" aria-describedby="promoText">
+    <button class="x-close" id="promoClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <p class="promo-top">January special</p>
+    <h2 id="promoTitle">First month <b>$50</b></h2>
+    <p id="promoText">Regular price is $100. Try 3 classes free first, then join by January 31.</p>
+    <button class="h-btn" type="button" data-open-trial data-promo="January special">Claim it</button>
+    <button class="promo-no" id="promoNo" type="button">No thanks</button>
+  </div>
+</div>
+<script>(function(){var e=document.getElementById('promoPop');if(Date.now()>=Date.parse(e.getAttribute('data-promo-until')))e.remove();})();</script>
 <script src="site.js"></script>
 </body>
 </html>

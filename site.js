@@ -66,10 +66,13 @@
         : '<svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>';
     };
     video.addEventListener('play', paint); video.addEventListener('pause', paint);
-    pause.addEventListener('click', function () { if (video.paused) video.play(); else video.pause(); });
+    var stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var start = function () { if (stopped || !video.paused) return; var p = video.play(); if (p && p.catch) p.catch(function () {}); };
+    pause.addEventListener('click', function (e) { e.stopPropagation(); stopped = !video.paused; if (stopped) video.pause(); else start(); });
     pause.hidden = false;
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
-    paint();
+    video.muted = true; start(); paint();
+    /* Phones in low power mode block autoplay until the first tap, so try again then */
+    document.addEventListener('click', start);
   }
 
   /* ---- Booking bar on phones: shows once the hero is gone ---- */
@@ -157,6 +160,17 @@
   $('sheetClose').addEventListener('click', function () { hide(); });
   $('sheetBackdrop').addEventListener('click', function () { hide(); });
   if (location.hash === '#trial') { history.replaceState(null, '', location.pathname + location.search); openForm(null); }
+
+  /* ---- January pop-up: once per visit, home page only ---- */
+  var pop = $('promoPop');
+  if (pop) {
+    $('promoClose').addEventListener('click', function () { hide(); });
+    $('promoNo').addEventListener('click', function () { hide(); });
+    $('promoBackdrop').addEventListener('click', function () { hide(); });
+    var seen = false;
+    try { seen = sessionStorage.getItem('promoSeen') === '1'; sessionStorage.setItem('promoSeen', '1'); } catch (e) {}
+    if (!seen && !openLayer && !location.hash) setTimeout(function () { if (!openLayer) show(pop, null, $('promoClose')); }, 700);
+  }
 
   /* Checks, in plain words, next to the field */
   function problem(el) {
