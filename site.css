@@ -123,7 +123,7 @@ h1, h2, h3 {
   border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); background: #222;
 }
 /* lift the dim gym footage a little */
-.h-frame video { filter: brightness(1.1) contrast(1.05) saturate(1.2); }
+.h-frame video { filter: brightness(1.03) saturate(1.1); }
 .h-pause {
   position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; cursor: pointer;
   background: var(--paper); border: 2px solid var(--ink); display: grid; place-items: center;
