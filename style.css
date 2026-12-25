@@ -1836,3 +1836,58 @@ a.contact-item:hover { border-color: rgba(229,57,53,0.35); box-shadow: var(--sha
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ----------------------------------------------------------------
+   January special (hero card + pricing note). Remove after Jan 2027.
+---------------------------------------------------------------- */
+.promo-card {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 0 18px;
+  padding: 16px 20px;
+  text-align: left;
+  font: inherit;
+  color: #fff;
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  cursor: pointer;
+  transition: transform 0.2s var(--easing), box-shadow 0.2s var(--easing);
+}
+.promo-card:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(0,0,0,0.4); }
+.promo-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.promo-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.promo-main {
+  display: block;
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  line-height: 1.1;
+  margin: 4px 0 6px;
+}
+.promo-sub { display: block; font-size: 0.92rem; font-weight: 500; opacity: 0.95; }
+.promo-cta { display: block; margin-top: 10px; font-size: 0.9rem; font-weight: 800; }
+
+.pricing-promo {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--red-dark);
+  background: var(--red-glow);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: -6px 0 20px;
+}
+@media (max-height: 720px) {
+  .promo-card { padding: 12px 16px; margin-bottom: 12px; }
+  .promo-sub { display: none; }
+  .promo-cta { margin-top: 4px; }
+}

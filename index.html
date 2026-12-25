@@ -103,6 +103,14 @@
   </video>
   <div class="hero-overlay"></div>
   <div class="hero-content">
+    <!-- JANUARY SPECIAL: hides itself on Feb 1, 2027 -->
+    <button class="promo-card" type="button" data-open-trial data-promo="January special" data-promo-until="2027-02-01T00:00:00-06:00">
+      <span class="promo-kicker">January Special</span>
+      <span class="promo-main">Your first month is $50</span>
+      <span class="promo-sub">Join by January 31. Try 3 classes free first.</span>
+      <span class="promo-cta">Book your free trial &rsaquo;</span>
+    </button>
+    <script>(function(){var e=document.currentScript.previousElementSibling;if(Date.now()>=Date.parse(e.getAttribute('data-promo-until')))e.remove();})();</script>
     <div class="hero-badge">
       <span class="hero-badge-dot"></span>
       Cookeville, TN
@@ -463,6 +471,8 @@
       <div class="pricing-name">Membership</div>
       <div class="pricing-price">$100<span> / month</span></div>
       <div class="pricing-desc">One price for every student, kids and adults alike. Unlimited classes in your enrolled program.</div>
+      <div class="pricing-promo" data-promo-until="2027-02-01T00:00:00-06:00"><strong>January special:</strong> your first month is $50 when you join by January 31.</div>
+      <script>(function(){var e=document.currentScript.previousElementSibling;if(Date.now()>=Date.parse(e.getAttribute('data-promo-until')))e.remove();})();</script>
       <button class="btn-primary" type="button" data-open-trial>Start Free Trial</button>
     </div>
   </div>
@@ -769,13 +779,18 @@
   qsa('.drawer-link').forEach(function(a){ a.addEventListener('click', closeNav); });
 
   var sheet = $('trialSheet'), sheetBackdrop = $('sheetBackdrop'), sheetClose = $('sheetClose');
-  function openSheet(preselect) {
+  function openSheet(preselect, promo) {
     sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
     if (preselect) { var s=$('fclass'); if(s){ s.value=preselect; populateTimes(preselect); } }
     var promoField=$('fpromo'), title=$('sheetTitle'), desc=$('sheetDesc');
     if(promoField) promoField.value='';
     if(title) title.textContent='Book Your Free Trial';
     if(desc) desc.textContent='Your first 3 classes are free. No gear needed, all levels welcome.';
+    if(promo){
+      if(promoField) promoField.value=promo;
+      if(title) title.textContent='Claim Your January Special';
+      if(desc) desc.textContent='Try 3 classes free first. Join by January 31 and your first month is $50.';
+    }
     setTimeout(function(){ var f=qs('input:not([type=hidden])',sheet); if(f) f.focus(); }, 400);
   }
   function closeSheet() { sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
@@ -785,7 +800,7 @@
   document.addEventListener('click', function(e){
     var btn = e.target.closest('[data-open-trial]');
     if (!btn) return;
-    e.preventDefault(); closeNav(); openSheet(btn.dataset.class||null);
+    e.preventDefault(); closeNav(); openSheet(btn.dataset.class||null, btn.dataset.promo||null);
   });
 
   var ffor=$('ffor'), childFields=$('childFields'), fchildname=$('fchildname'), fchildage=$('fchildage');
