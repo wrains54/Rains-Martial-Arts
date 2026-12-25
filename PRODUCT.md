@@ -35,6 +35,7 @@ The website of Rains Martial Arts, a martial arts studio. It explains the progra
 - Membership is $100 a month, one price for every student, on a 3 month agreement. The first 3 classes are free before signing anything.
 - The January special (first month $50) removes itself on February 1, 2027.
 - One membership covers unlimited group classes in every program, Fight Night included. Private lessons are not included (confirmed by William, December 2026).
+- Fight Night is $10 to drop in for non-members (confirmed by William, December 2026).
 
 ## Brand Commitments
 

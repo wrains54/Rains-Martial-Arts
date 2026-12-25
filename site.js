@@ -93,7 +93,7 @@
   function copy() {
     var promo = $('fpromo').value, c = cls.value, t, d, b;
     if (c === 'Private Lessons') { t = 'Book a private lesson'; d = "Tell us what you want to work on. We'll reach out to set a time and go over rates."; b = 'Request a lesson'; }
-    else if (c === 'Fight Night') { t = 'Come to Fight Night'; d = 'Friday kickboxing sparring, 7:00 to 9:00 PM. Drop in, no clearance needed. If you have never trained, start with a regular class first.'; b = "Tell us you're coming"; }
+    else if (c === 'Fight Night') { t = 'Come to Fight Night'; d = 'Friday kickboxing sparring, 7:00 to 9:00 PM. Drop in, no clearance needed. $10, or included with membership. If you have never trained, start with a regular class first.'; b = "Tell us you're coming"; }
     else if (promo) { t = 'Claim your January special'; d = 'Try 3 classes free first. Join by January 31 and your first month is $50.'; b = 'Request my free trial'; }
     else { t = 'Book your free trial'; d = FREE; b = 'Request my free trial'; }
     $('sheetTitle').textContent = t; $('sheetDesc').textContent = d; send.textContent = b;

@@ -85,7 +85,7 @@
   $('tyClass').textContent = c; $('tyClassRow').hidden = false;
   if (c !== 'Private Lessons' && t && /^[A-Za-z0-9 ,:]{1,70}$/.test(t)) { $('tyTime').textContent = t; $('tyTimeRow').hidden = false; }
   if (known.indexOf(c) > 2) $('tyGuide').hidden = true;
-  if (c === 'Fight Night') { $('tyLede').textContent = 'See you Friday. Fight Night is drop in, so just show up.'; $('tyWear').hidden = true; }
+  if (c === 'Fight Night') { $('tyLede').textContent = 'See you Friday. Fight Night is drop in, so just show up. It is $10, or included with membership.'; $('tyWear').hidden = true; }
   if (c === 'Private Lessons') $('tyLede').textContent = "Your private lesson request is in. We'll call or text to set a time and go over rates.";
 })();
 </script>
