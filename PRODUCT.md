@@ -17,7 +17,7 @@ The website of Rains Martial Arts, a martial arts studio. It explains the progra
 ## Positioning
 
 - The owners teach. Co-founders and co-head coaches William Rains and Charles Reece coach the classes themselves.
-- The coaches have the credentials: William is an IKF World Champion and 2nd Degree Black Belt who studied in Thailand; Charles is a 5th Degree Black Belt with over 50 years of experience.
+- The coaches have the credentials: William is an IKF World Champion and 3rd Degree Black Belt who studied in Thailand; Charles is a 5th Degree Black Belt with over 50 years of experience.
 - Beginners are expected and looked after: patient coaching, no experience needed, first 3 classes free.
 
 ## Operating Context
