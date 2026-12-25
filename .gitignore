@@ -3,7 +3,19 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Claude Code local config
-.claude/
+# Claude Code local config, except the shared Impeccable setup
+.claude/*
+!.claude/settings.json
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/impeccable/
+!.claude/agents/
+.claude/agents/*
+!.claude/agents/impeccable-*.md
+
+# Impeccable per-machine files
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
 
 node_modules/
