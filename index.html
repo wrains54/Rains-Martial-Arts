@@ -6,7 +6,7 @@
   <title>Rains Martial Arts | Karate &amp; Kickboxing in Cookeville, TN</title>
   <meta name="description" content="Karate, Kickboxing and Muay Thai in Cookeville, TN for kids, teens, and adults. Your first 3 classes are free, with no gear and no commitment needed to start." />
   <meta name="keywords" content="Martial Arts Cookeville TN, Karate Cookeville, Kickboxing Cookeville, Muay Thai Cookeville, Kids Martial Arts, Self Defense Cookeville" />
-  <meta name="theme-color" content="#f4f4f5" />
+  <meta name="theme-color" content="#f3eee4" />
   <link rel="canonical" href="https://rainsmartialarts.com/" />
   <meta property="og:title" content="Rains Martial Arts | Cookeville, TN" />
   <meta property="og:description" content="Karate, Kickboxing and Muay Thai for kids, teens, and adults in Cookeville, TN. Your first 3 classes are free." />
@@ -22,65 +22,79 @@
   <meta name="geo.region" content="US-TN" />
   <meta name="geo.placename" content="Cookeville" />
   <meta name="geo.position" content="36.179334;-85.496551" />
+  <script>
+  /* Old links to sections that moved off the home page */
+  (function () {
+    var m = { schedule: 'schedule.html', coaches: 'about.html#coaches', testimonials: 'about.html#reviews', faq: 'about.html#faq', contact: 'about.html#contact', why: 'about.html#why' };
+    var h = location.hash.slice(1);
+    if (m[h]) location.replace(m[h]);
+  })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=League+Spartan:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E6%AD%A6%E9%81%93&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
   <link rel="icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SportsActivityLocation","@id":"https://rainsmartialarts.com/#business","name":"Rains Martial Arts","url":"https://rainsmartialarts.com/","logo":"https://rainsmartialarts.com/images/REDBLACKTXTLOGO.png","image":"https://rainsmartialarts.com/images/STUDIO_1.webp","description":"Rains Martial Arts in Cookeville, TN offers kids and adult martial arts programs, kickboxing, karate, private lessons, and weekly Fight Night focused on real skill, discipline, and fitness.","telephone":"+19316449963","email":"rainsmartial@gmail.com","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"1227 N Washington Ave, Suite 201","addressLocality":"Cookeville","addressRegion":"TN","postalCode":"38501","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":36.179333541375414,"longitude":-85.49655093051408},"sameAs":["https://www.facebook.com/profile.php?id=61583813382121","https://www.instagram.com/rainsmartialarts/","https://www.tiktok.com/@rainsmartialart"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"15:00","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"19:00","closes":"21:00"}]}
   </script>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need any experience to start?","acceptedAnswer":{"@type":"Answer","text":"None at all. Most of our students walked in with zero experience. Every class is built so a complete beginner can follow along on day one."}},{"@type":"Question","name":"How do the 3 free classes work?","acceptedAnswer":{"@type":"Answer","text":"Your first 3 classes are completely free with no commitment and nothing to sign. Book a free trial, come in, and try it out."}},{"@type":"Question","name":"What should I wear and do I need gear?","acceptedAnswer":{"@type":"Answer","text":"For your free trial, just wear comfortable workout clothes you can move in. No gear needed to start."}},{"@type":"Question","name":"What happens on my first visit?","acceptedAnswer":{"@type":"Answer","text":"We are upstairs from Irrationale at 1227 N Washington Ave, Suite 201, with parking out front. Come a few minutes early, meet William or Charles, and jump in. You are welcome to watch your first class from the side if you prefer."}},{"@type":"Question","name":"What ages do you teach?","acceptedAnswer":{"@type":"Answer","text":"We teach ages 4 and up, from Young Warriors for ages 4 to 7 through adult kickboxing and Muay Thai, plus an all ages karate class for ages 8 and up."}},{"@type":"Question","name":"Is there a long contract?","acceptedAnswer":{"@type":"Answer","text":"Memberships run on a simple 3 month agreement with no hidden fees, and you try your first 3 classes free before you sign anything."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"Membership is $100 per month for unlimited classes. It is the same price for every student, whether kids or adults."}},{"@type":"Question","name":"Is martial arts safe for my child?","acceptedAnswer":{"@type":"Answer","text":"Yes. Classes are coached directly by William and Charles, who scale intensity to age and level in a supervised, supportive room."}},{"@type":"Question","name":"Where are you located?","acceptedAnswer":{"@type":"Answer","text":"1227 N Washington Ave, Suite 201, Cookeville, TN 38501. Call or text (931) 644-9963."}}]}
-  </script>
 </head>
-<body>
+<body class="home">
+
+<!-- JANUARY SPECIAL MARQUEE: the promo lines and the promo form hide themselves on Feb 1, 2027 -->
+<button class="h-marquee" id="promoBar" type="button" data-open-trial data-promo="January special" data-promo-until="2027-02-01T00:00:00-06:00" aria-label="January special: your first month is $50. Book a free trial">
+  <span class="h-marquee-track" aria-hidden="true">
+    <span class="promo-only">January special: first month $50</span><span>First 3 classes free</span><span>Ages 4 and up</span><span>Cookeville, TN</span>
+    <span class="promo-only">January special: first month $50</span><span>First 3 classes free</span><span>Ages 4 and up</span><span>Cookeville, TN</span>
+  </span>
+</button>
+<script>(function(){var e=document.currentScript.previousElementSibling;if(Date.now()>=Date.parse(e.getAttribute('data-promo-until'))){e.removeAttribute('data-promo');e.setAttribute('aria-label','Book a free trial');e.querySelectorAll('.promo-only').forEach(function(s){s.remove();});}})();</script>
 
 <!-- HEADER -->
-<header class="site-header" id="siteHeader">
-  <div class="hdr-inner">
-    <a href="#home" class="hdr-logo" aria-label="Rains Martial Arts Home">
-      <img src="images/REDBLACKTXTLOGO.png" alt="Rains Martial Arts" />
+<header class="h-header" id="siteHeader">
+  <div class="h-header-inner">
+    <a href="#home" class="h-logo" aria-label="Rains Martial Arts home">
+      <img src="images/home/logo-black.png" alt="Rains Martial Arts" />
     </a>
-    <nav class="hdr-nav" aria-label="Primary">
+    <nav class="h-nav" aria-label="Primary">
       <a href="#classes">Classes</a>
-      <a href="#schedule">Schedule</a>
-      <a href="#coaches">Coaches</a>
-      <a href="#pricing">Memberships</a>
-      <a href="#testimonials">Reviews</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="#pricing">Pricing</a>
+      <a href="about.html#coaches">Coaches</a>
+      <a href="about.html#faq">FAQ</a>
+      <a href="about.html#contact">Visit</a>
     </nav>
-    <div class="hdr-right">
-      <button class="hdr-trial" id="trialOpen" type="button" data-open-trial>Free Trial</button>
-      <button class="hamburger" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">
+    <div class="h-right">
+      <button class="h-trial" type="button" data-open-trial>Free trial</button>
+      <button class="h-menu" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
 </header>
 
-<!-- NAV DRAWER -->
+<!-- MENU DRAWER -->
 <div class="nav-backdrop" id="navBackdrop"></div>
 <nav class="nav-drawer" id="navDrawer" aria-hidden="true">
   <div class="drawer-head">
-    <img src="images/REDBLACKTXTLOGO.png" alt="RMA" class="drawer-logo" />
-    <button class="drawer-close" id="navClose" type="button">&times;</button>
+    <img src="images/home/logo-black.png" alt="RMA" class="drawer-logo" />
+    <button class="drawer-close" id="navClose" type="button" aria-label="Close menu">&times;</button>
   </div>
   <ul class="drawer-links">
-    <li><a href="#home"         class="drawer-link">Home</a></li>
-    <li><a href="#classes"      class="drawer-link">Classes</a></li>
-    <li><a href="#schedule"     class="drawer-link">Schedule</a></li>
-    <li><a href="#coaches"      class="drawer-link">Coaches</a></li>
-    <li><a href="#pricing"      class="drawer-link">Memberships</a></li>
-    <li><a href="#testimonials" class="drawer-link">Reviews</a></li>
-    <li><a href="#faq"          class="drawer-link">FAQ</a></li>
-    <li><a href="#contact"      class="drawer-link">Contact</a></li>
+    <li><a href="#classes" class="drawer-link">Classes</a></li>
+    <li><a href="schedule.html" class="drawer-link">Schedule</a></li>
+    <li><a href="#pricing" class="drawer-link">Pricing</a></li>
+    <li><a href="about.html#coaches" class="drawer-link">Coaches</a></li>
+    <li><a href="about.html#reviews" class="drawer-link">Reviews</a></li>
+    <li><a href="about.html#faq" class="drawer-link">FAQ</a></li>
+    <li><a href="about.html#contact" class="drawer-link">Visit</a></li>
   </ul>
   <div class="drawer-footer">
-    <button class="btn-primary drawer-trial" type="button" data-open-trial>Book Free Trial</button>
+    <button class="btn-primary drawer-trial" type="button" data-open-trial>Book a free trial</button>
     <div class="drawer-socials">
       <a href="https://www.facebook.com/profile.php?id=61583813382121" target="_blank" rel="noopener" aria-label="Facebook">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2V12h2.3l-.4 3h-1.9v7A10 10 0 0 0 22 12z"/></svg>
@@ -96,571 +110,150 @@
   </div>
 </nav>
 
+<main>
+
 <!-- HERO -->
-<section class="hero" id="home">
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="videos/hero-poster.jpg">
-    <source src="videos/hero.mp4" type="video/mp4" />
-  </video>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <!-- JANUARY SPECIAL: hides itself on Feb 1, 2027 -->
-    <button class="promo-card" type="button" data-open-trial data-promo="January special" data-promo-until="2027-02-01T00:00:00-06:00">
-      <span class="promo-kicker">January Special</span>
-      <span class="promo-main">Your first month is $50</span>
-      <span class="promo-sub">Join by January 31. Try 3 classes free first.</span>
-      <span class="promo-cta">Book your free trial &rsaquo;</span>
-    </button>
-    <script>(function(){var e=document.currentScript.previousElementSibling;if(Date.now()>=Date.parse(e.getAttribute('data-promo-until')))e.remove();})();</script>
-    <div class="hero-badge">
-      <span class="hero-badge-dot"></span>
-      Cookeville, TN
+<section class="h-hero" id="home">
+  <div class="h-hero-grid">
+    <div>
+      <p class="h-kicker"><b>Est. 2025</b> &middot; Cookeville, TN</p>
+      <div class="h-title-row">
+        <h1>Old school <em>martial arts.</em></h1>
+        <span class="h-kanji" aria-hidden="true">武道</span>
+      </div>
+      <p class="h-lede">Karate, kickboxing and Muay Thai for kids, teens and adults. Your first 3 classes are free.</p>
+      <div class="h-actions">
+        <button class="h-btn" type="button" data-open-trial>Book a free trial</button>
+        <a class="h-btn ghost" href="#classes">See classes</a>
+      </div>
     </div>
-    <h1 class="hero-title">
-      Cookeville's Home for<br>
-      <span class="red">Real Striking.</span>
-    </h1>
-    <p class="hero-sub">Karate, Kickboxing and Muay Thai for kids, teens, and adults. Your first 3 classes are free, no gear and no commitment.</p>
-    <p class="hero-trust">Trained by an <strong>IKF World Champion</strong> and a <strong>5th Degree Black Belt</strong> with 50+ years on the mat.</p>
-    <div class="hero-ctas">
-      <button class="btn-primary" type="button" data-open-trial>Start Free Trial</button>
-      <a href="#classes" class="btn-ghost">View Classes</a>
+    <div class="h-frame">
+      <video autoplay muted loop playsinline preload="auto" poster="videos/hero-poster.jpg">
+        <source src="videos/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="h-seal" aria-hidden="true"><span><b>RMA</b><small>Est. 2025</small></span></div>
     </div>
-    <a class="hero-text-link" href="sms:+19316449963">Not ready to book? Text us a question &rsaquo;</a>
   </div>
-  <a class="scroll-down" href="#stats" aria-label="Scroll down">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg>
-  </a>
 </section>
 
-<!-- STATS -->
-<div class="stats-strip" id="stats">
-  <div class="stat">
-    <span style="font-family:'League Spartan',sans-serif;font-weight:900;font-size:clamp(1.3rem,4vw,1.9rem);color:var(--red);display:block;line-height:1;">WORLD</span>
-    <span class="stat-label">Champion<br>Head Coach</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num" data-count="50">0</span><span style="color:var(--text-2);font-family:'League Spartan',sans-serif;font-weight:900;font-size:clamp(1rem,3vw,1.4rem);">+</span>
-    <span class="stat-label">Years<br>Experience</span>
-  </div>
-  <div class="stat">
-    <span style="font-family:'League Spartan',sans-serif;font-weight:900;font-size:clamp(1.3rem,4vw,1.9rem);color:var(--red);display:block;line-height:1;">FREE</span>
-    <span class="stat-label">First 3<br>Classes</span>
-  </div>
-  <div class="stat">
-    <span style="font-family:'League Spartan',sans-serif;font-weight:900;font-size:clamp(1.3rem,4vw,1.9rem);color:var(--gold);display:block;line-height:1;">5.0&#9733;</span>
-    <span class="stat-label">Google<br>Rated</span>
+<!-- PROOF -->
+<div class="h-proof">
+  <div class="h-proof-inner">
+    <div><b>IKF</b><span>World champion coach</span></div>
+    <div><b>50+</b><span>Years on the mat</span></div>
+    <div><b>5.0&#9733;</b><span>Rated on Google</span></div>
   </div>
 </div>
 
 <!-- CLASSES -->
-<section class="section" id="classes">
-  <div class="section-head reveal">
-    <span class="kicker">Programs</span>
-    <h2>Find Your Class</h2>
-    <p class="section-sub">8 programs for every age and experience level. Tap a class to learn more.</p>
+<section class="h-sec" id="classes">
+  <div class="h-wrap h-head">
+    <div>
+      <h2>Find your class</h2>
+      <p class="h-sub">Ages 4 and up. No experience needed.</p>
+    </div>
+    <a class="h-link" href="schedule.html">Full schedule</a>
   </div>
-
-  <div class="scroll-hint-row" aria-hidden="true">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    Swipe to explore
-  </div>
-
-  <div class="classes-track" role="list">
-
-    <div class="class-card reveal" data-d="1" role="listitem">
-      <img class="class-card-img" src="images/YOUNG_WARRIORS_1.jpeg" alt="Young Warriors" loading="lazy" />
-      <div class="class-card-body">
-        <div class="class-card-tag">Ages 4 to 7</div>
-        <div class="class-card-title">Young Warriors</div>
-        <div class="class-card-time">Mon &amp; Wed · 5:45 to 6:15 PM<br>Movement, focus &amp; confidence foundations.</div>
-        <a href="young-warriors.html" class="btn-primary">Learn More</a>
-      </div>
-    </div>
-
-    <div class="class-card reveal" data-d="2" role="listitem">
-      <img class="class-card-img" src="images/KIDS_K.jpeg" alt="Kids Karate" loading="lazy" />
-      <div class="class-card-body">
-        <div class="class-card-tag">Kids · Ages 7+</div>
-        <div class="class-card-title">Kids Karate</div>
-        <div class="class-card-time">Mon &amp; Wed · 4:30 to 5:30 PM<br>Discipline, forms, sparring &amp; belt rank.</div>
-        <a href="kids-kickboxing-karate.html" class="btn-primary">Learn More</a>
-      </div>
-    </div>
-
-    <div class="class-card reveal" data-d="3" role="listitem">
-      <img class="class-card-img" src="images/FIN_Medals.jpeg" alt="Kids Kickboxing" loading="lazy" />
-      <div class="class-card-body">
-        <div class="class-card-tag">Kids · Ages 7+</div>
-        <div class="class-card-title">Kids Kickboxing</div>
-        <div class="class-card-time">Tue &amp; Thu · 6:30 to 7:30 PM<br>Cardio, combinations &amp; real technique.</div>
-        <a href="kids-kickboxing.html" class="btn-primary">Learn More</a>
-      </div>
-    </div>
-
-    <div class="class-card reveal" data-d="1" role="listitem">
-      <img class="class-card-img" src="images/Ladies_KB.jpg" alt="Women's Kickboxing" loading="lazy" />
-      <div class="class-card-body">
-        <div class="class-card-tag">Adults · Women</div>
-        <div class="class-card-title">Women's Kickboxing</div>
-        <div class="class-card-time">Mon &amp; Wed · 6:30 to 7:30 PM<br>Empowering, high-energy, all levels.</div>
-        <a href="womens-kickboxing.html" class="btn-primary">Learn More</a>
-      </div>
-    </div>
-
-    <div class="class-card reveal" data-d="2" role="listitem">
-      <img class="class-card-img" src="images/ADULT_K.jpg" alt="Karate class for all ages" loading="lazy" />
-      <div class="class-card-body">
-        <div class="class-card-tag">All Ages · 8+</div>
-        <div class="class-card-title">Karate</div>
-        <div class="class-card-time">Tue &amp; Thu · 5:30 to 6:30 PM<br>Kids, teens &amp; adults train together.</div>
-        <a href="adult-karate.html" class="btn-primary">Learn More</a>
-      </div>
-    </div>
-
-    <div class="class-card reveal" data-d="3" role="listitem">
-      <img class="class-card-img" src="images/IMG_4066.jpg" alt="Adult Kickboxing & Muay Thai" loading="lazy" />
-      <div class="class-card-body">
-        <div class="class-card-tag">Adults · Muay Thai</div>
-        <div class="class-card-title">Adult Kickboxing</div>
-        <div class="class-card-time">Mon to Thu · 7:30 to 8:30 PM<br>Striking, clinch &amp; real Muay Thai.</div>
-        <a href="adult-kickboxing.html" class="btn-primary">Learn More</a>
-      </div>
-    </div>
-
-    <div class="class-card reveal" data-d="1" role="listitem">
-      <img class="class-card-img" src="images/Ryker_Mits.jpg" alt="Private Lessons" loading="lazy" style="object-position:top;" />
-      <div class="class-card-body">
-        <div class="class-card-tag">All Ages</div>
-        <div class="class-card-title">Private Lessons</div>
-        <div class="class-card-time">By Appointment<br>One-on-one focused coaching.</div>
-        <a href="private-lessons.html" class="btn-primary">Learn More</a>
-      </div>
-    </div>
-
-    <div class="class-card reveal" data-d="2" role="listitem">
-      <img class="class-card-img" src="images/FIGHT_NIGHT.jpeg" alt="Fight Night" loading="lazy" />
-      <div class="class-card-body">
-        <div class="class-card-tag">Adults · Friday</div>
-        <div class="class-card-title">Fight Night</div>
-        <div class="class-card-time">Friday · 7:00 PM<br>Kickboxing sparring &amp; competition prep.</div>
-        <a href="fight-night.html" class="btn-primary">Learn More</a>
-      </div>
-    </div>
-
+  <div class="h-tiles">
+    <a class="h-tile" href="young-warriors.html"><span class="h-tile-img"><img src="images/home/yw.webp" alt="Young Warriors class" loading="lazy" /><span class="h-tag">Ages 4 to 7</span></span><span class="h-tile-text"><strong>Young Warriors</strong><i>&rarr;</i></span></a>
+    <a class="h-tile" href="kids-kickboxing-karate.html"><span class="h-tile-img"><img src="images/home/kids-karate.webp" alt="Kids Karate students" loading="lazy" /><span class="h-tag">Ages 7 and up</span></span><span class="h-tile-text"><strong>Kids Karate</strong><i>&rarr;</i></span></a>
+    <a class="h-tile" href="kids-kickboxing.html"><span class="h-tile-img"><img src="images/home/kids-kickboxing.webp" alt="Kids Kickboxing student with medals" loading="lazy" /><span class="h-tag">Ages 7 and up</span></span><span class="h-tile-text"><strong>Kids Kickboxing</strong><i>&rarr;</i></span></a>
+    <a class="h-tile" href="adult-karate.html"><span class="h-tile-img"><img src="images/home/karate.webp" alt="Karate sparring" loading="lazy" /><span class="h-tag">All ages 8 and up</span></span><span class="h-tile-text"><strong>Karate</strong><i>&rarr;</i></span></a>
+    <a class="h-tile" href="womens-kickboxing.html"><span class="h-tile-img"><img src="images/home/womens.webp" alt="Women's Kickboxing class" loading="lazy" /><span class="h-tag">Adults</span></span><span class="h-tile-text"><strong>Women's Kickboxing</strong><i>&rarr;</i></span></a>
+    <a class="h-tile" href="adult-kickboxing.html"><span class="h-tile-img"><img src="images/home/adult-kickboxing.webp" alt="Adult Kickboxing and Muay Thai" loading="lazy" /><span class="h-tag">Adults</span></span><span class="h-tile-text"><strong>Kickboxing &amp; Muay Thai</strong><i>&rarr;</i></span></a>
+    <a class="h-tile" href="private-lessons.html"><span class="h-tile-img"><img src="images/home/private.webp" alt="Private lesson on pads" loading="lazy" /><span class="h-tag">One on one</span></span><span class="h-tile-text"><strong>Private Lessons</strong><i>&rarr;</i></span></a>
+    <a class="h-tile" href="fight-night.html"><span class="h-tile-img"><img src="images/home/fight-night.webp" alt="Fight Night group" loading="lazy" /><span class="h-tag red">Fridays, drop in</span></span><span class="h-tile-text"><strong>Fight Night</strong><i>&rarr;</i></span></a>
   </div>
 </section>
 
-<div class="section-divider"></div>
+<div class="h-belt" aria-hidden="true"></div>
 
-<!-- SCHEDULE -->
-<section class="section" id="schedule">
-  <div class="section-head reveal">
-    <span class="kicker">Schedule</span>
-    <h2>Class Times</h2>
-    <p class="section-sub">Tap any class to see its weekly schedule.</p>
-  </div>
-
-  <div class="schedule-list reveal" data-d="1">
-
-    <div class="sched-day" id="sched-yw">
-      <button class="sched-day-btn" type="button" aria-expanded="false">
-        <span class="sched-day-name">Young Warriors</span>
-        <span class="sched-day-count">Ages 4 to 7</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item">
-          <span class="sched-dot"></span>
-          <span class="sched-time">Monday</span>
-          <span class="sched-name">5:45 to 6:15 PM</span>
-        </div>
-        <div class="sched-class-item">
-          <span class="sched-dot"></span>
-          <span class="sched-time">Wednesday</span>
-          <span class="sched-name">5:45 to 6:15 PM</span>
-        </div>
+<!-- MEMBERSHIP -->
+<section class="h-sec" id="pricing">
+  <div class="h-wrap h-plans">
+    <div class="h-plan">
+      <h3>Membership</h3>
+      <div class="h-price">$100<span>a month</span></div>
+      <p>Same price for kids and adults. Try 3 classes free before you sign anything.</p>
+      <div class="h-actions">
+        <button class="h-btn red" type="button" data-open-trial>Book a free trial</button>
       </div>
     </div>
-
-    <div class="sched-day" id="sched-kk">
-      <button class="sched-day-btn" type="button" aria-expanded="false">
-        <span class="sched-day-name">Kids Karate</span>
-        <span class="sched-day-count">Ages 7+</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Monday</span><span class="sched-name">4:30 to 5:30 PM</span></div>
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Wednesday</span><span class="sched-name">4:30 to 5:30 PM</span></div>
-      </div>
-    </div>
-
-    <div class="sched-day" id="sched-kkb">
-      <button class="sched-day-btn" type="button" aria-expanded="false">
-        <span class="sched-day-name">Kids Kickboxing</span>
-        <span class="sched-day-count">Ages 7+</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Tuesday</span><span class="sched-name">6:30 to 7:30 PM</span></div>
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Thursday</span><span class="sched-name">6:30 to 7:30 PM</span></div>
-      </div>
-    </div>
-
-    <div class="sched-day" id="sched-wkb">
-      <button class="sched-day-btn" type="button" aria-expanded="false">
-        <span class="sched-day-name">Women's Kickboxing</span>
-        <span class="sched-day-count">Adults</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Monday</span><span class="sched-name">6:30 to 7:30 PM</span></div>
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Wednesday</span><span class="sched-name">6:30 to 7:30 PM</span></div>
-      </div>
-    </div>
-
-    <div class="sched-day" id="sched-ak">
-      <button class="sched-day-btn" type="button" aria-expanded="false">
-        <span class="sched-day-name">Karate (All Ages)</span>
-        <span class="sched-day-count">Ages 8+</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Tuesday</span><span class="sched-name">5:30 to 6:30 PM</span></div>
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Thursday</span><span class="sched-name">5:30 to 6:30 PM</span></div>
-      </div>
-    </div>
-
-    <div class="sched-day" id="sched-akb">
-      <button class="sched-day-btn" type="button" aria-expanded="false">
-        <span class="sched-day-name">Adult Kickboxing &amp; Muay Thai</span>
-        <span class="sched-day-count">Adults</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Monday</span><span class="sched-name">7:30 to 8:30 PM</span></div>
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Tuesday</span><span class="sched-name">7:30 to 8:30 PM</span></div>
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Wednesday</span><span class="sched-name">7:30 to 8:30 PM</span></div>
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Thursday</span><span class="sched-name">7:30 to 8:30 PM</span></div>
-      </div>
-    </div>
-
-    <div class="sched-day" id="sched-fn">
-      <button class="sched-day-btn" type="button" aria-expanded="false">
-        <span class="sched-day-name">Fight Night</span>
-        <span class="sched-day-count">Adults · Friday</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Friday</span><span class="sched-name">7:00 PM · Kickboxing sparring</span></div>
-      </div>
-    </div>
-
-    <div class="sched-day" id="sched-pl">
-      <button class="sched-day-btn" type="button" aria-expanded="false">
-        <span class="sched-day-name">Private Lessons</span>
-        <span class="sched-day-count">All Ages</span>
-        <svg class="sched-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sched-classes">
-        <div class="sched-class-item"><span class="sched-dot"></span><span class="sched-time">Flexible</span><span class="sched-name">Contact us to schedule</span></div>
-      </div>
-    </div>
-
-  </div>
-
-  <div style="margin-top:24px;text-align:center;">
-    <button class="btn-primary" type="button" data-open-trial>Reserve Your Spot</button>
+    <button class="h-special" type="button" data-open-trial data-promo="January special" data-promo-until="2027-02-01T00:00:00-06:00">
+      <small>January special</small>
+      <strong>First month $50</strong>
+      <span>For new members who join by January 31.</span>
+      <em>Claim it &rarr;</em>
+    </button>
+    <script>(function(){var e=document.currentScript.previousElementSibling;if(Date.now()>=Date.parse(e.getAttribute('data-promo-until')))e.remove();})();</script>
   </div>
 </section>
-
-<div class="section-divider"></div>
-
-<!-- BENEFITS -->
-<section class="section" id="why">
-  <div class="section-head reveal">
-    <span class="kicker">Why Train</span>
-    <h2>Why People Train Here</h2>
-    <p class="section-sub">A few things our students and parents tell us they came for.</p>
-  </div>
-  <div class="benefits-grid">
-    <div class="benefit-card reveal" data-d="1">
-      <span class="benefit-icon">🥋</span>
-      <div class="benefit-title">Real Technique</div>
-      <div class="benefit-text">Every class is built around technique you can actually use. You learn proper form from day one and build on it every week.</div>
-    </div>
-    <div class="benefit-card reveal" data-d="2">
-      <span class="benefit-icon">💪</span>
-      <div class="benefit-title">A Serious Workout</div>
-      <div class="benefit-text">Expect to sweat. Most students notice they are stronger and in better shape within the first month.</div>
-    </div>
-    <div class="benefit-card reveal" data-d="3">
-      <span class="benefit-icon">🧠</span>
-      <div class="benefit-title">Focus &amp; Discipline</div>
-      <div class="benefit-text">Kids learn to listen, follow through, and stick with hard things. Parents tell us they see it at home and at school.</div>
-    </div>
-    <div class="benefit-card reveal" data-d="4">
-      <span class="benefit-icon">🏆</span>
-      <div class="benefit-title">Confidence</div>
-      <div class="benefit-text">Confidence comes from doing hard things and getting better at them. That is what every class here is set up to do.</div>
-    </div>
-    <div class="benefit-card reveal" data-d="1">
-      <span class="benefit-icon">👨‍👩‍👧‍👦</span>
-      <div class="benefit-title">Family Friendly</div>
-      <div class="benefit-text">We teach ages 4 and up. Plenty of our families have a kid in one class and a parent in another.</div>
-    </div>
-    <div class="benefit-card reveal" data-d="2">
-      <span class="benefit-icon">🌱</span>
-      <div class="benefit-title">Beginners Welcome</div>
-      <div class="benefit-text">Most of our students walked in with zero experience. Nobody expects you to know anything on day one.</div>
-    </div>
-  </div>
-</section>
-
-<div class="section-divider"></div>
 
 <!-- COACHES -->
-<section class="section" id="coaches">
-  <div class="section-head reveal">
-    <span class="kicker">Your Coaches</span>
-    <h2>Meet the Team</h2>
-    <p class="section-sub">You are not handed off to a rotating cast of assistants. William and Charles coach the classes themselves.</p>
-  </div>
-
-  <div class="coach-grid">
-
-    <div class="coach-card reveal" data-d="1">
-      <div class="coach-photo-wrap">
-        <img class="coach-photo" src="images/WILL_1.JPEG" alt="William Rains, head coach at Rains Martial Arts" loading="lazy" />
-        <span class="coach-badge">🏆 IKF World Champion</span>
+<section class="h-sec" style="padding-top:24px">
+  <div class="h-wrap h-feature">
+    <figure class="h-photo">
+      <img src="images/home/coaches.webp" alt="William Rains and Charles Reece" loading="lazy" />
+      <figcaption>William Rains &amp; Charles Reece</figcaption>
+    </figure>
+    <div>
+      <h2>Coached by the founders</h2>
+      <p class="h-sub">William Rains is an IKF World Champion. Charles Reece is a 5th degree black belt with 50 years on the mat.</p>
+      <div class="h-actions">
+        <a class="h-link" href="about.html#coaches">Meet the coaches</a>
       </div>
-      <div class="coach-body">
-        <div class="coach-name">William Rains</div>
-        <div class="coach-role">Co-Founder &amp; Co-Head Coach</div>
-        <p class="coach-bio">William co-founded Rains Martial Arts to teach martial arts the way it is meant to be taught: real technique, real conditioning, and a room where beginners feel welcome from day one. He coaches across karate, kickboxing, and Muay Thai, and is known for being patient and calm while still pushing students to get better every class. 2nd Degree Black Belt, Over a decade of training, studied in Thailand, IKF World Champion.</p>
-      </div>
-    </div>
-
-    <div class="coach-card reveal" data-d="2">
-      <img class="coach-photo" src="images/W_C.png" alt="Charles Reece, coach at Rains Martial Arts" loading="lazy" />
-      <div class="coach-body">
-        <div class="coach-name">Charles Reece</div>
-        <div class="coach-role">Co-Founder &amp; Co-Head Coach</div>
-        <p class="coach-bio">Charles brings over 50 Years of martial arts experience, 5th Degree Black Belt, and an old school style to the mat. He works hands-on with students of every level, breaking technique down so it clicks, then drilling it until it holds up under pressure. Kids and adults alike train sharper with him in the room.</p>
-      </div>
-    </div>
-
-  </div>
-
-  <div style="margin-top:24px;text-align:center;">
-    <button class="btn-primary" type="button" data-open-trial>Train With Us, First 3 Free</button>
-  </div>
-</section>
-
-<div class="section-divider"></div>
-
-<!-- PRICING -->
-<section class="section" id="pricing">
-  <div class="section-head reveal">
-    <span class="kicker">Memberships</span>
-    <h2>Simple, Honest Pricing</h2>
-    <p class="section-sub">Memberships run on a simple 3 month agreement with no hidden fees. Try your first 3 classes free before you sign anything.</p>
-  </div>
-
-  <div class="pricing-cards single">
-    <div class="pricing-card featured reveal" data-d="1">
-      <div class="pricing-name">Membership</div>
-      <div class="pricing-price">$100<span> / month</span></div>
-      <div class="pricing-desc">One price for every student, kids and adults alike. Unlimited classes in your enrolled program.</div>
-      <div class="pricing-promo" data-promo-until="2027-02-01T00:00:00-06:00"><strong>January special:</strong> your first month is $50 when you join by January 31.</div>
-      <script>(function(){var e=document.currentScript.previousElementSibling;if(Date.now()>=Date.parse(e.getAttribute('data-promo-until')))e.remove();})();</script>
-      <button class="btn-primary" type="button" data-open-trial>Start Free Trial</button>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- TESTIMONIALS -->
-<section class="section" id="testimonials">
-  <div class="section-head reveal">
-    <span class="kicker">Reviews</span>
-    <h2>What Our Members Say</h2>
-    <div class="rating-badge">
-      <span class="rating-stars">★★★★★</span>
-      <span class="rating-text"><strong>5.0</strong> on Google &middot; 9 reviews</span>
-    </div>
-  </div>
-
-  <div class="testi-wrapper reveal" data-d="1">
-    <div class="testi-track" id="testiTrack">
-
-      <div class="testi-slide">
-        <div class="testi-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-quote">Will is a dynamic duo of fun and precision with skills and forms</p>
-          <div class="testi-author">Parent of Karate Student</div>
-        </div>
-      </div>
-
-      <div class="testi-slide">
-        <div class="testi-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-quote">Will is the big brother I've never had, Will is patient, calm, and doesn't rush you</p>
-          <div class="testi-author">Ally, Kids Karate Student</div>
-        </div>
-      </div>
-
-      <div class="testi-slide">
-        <div class="testi-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-quote">Rains Martial Arts has made learning and practicing combat sports fun and interactive. Coming from someone with zero kickboxing experience, Will has made classes beginner friendly while also making it intense and entertaining</p>
-          <div class="testi-author">Jake, Adult Kickboxing Student</div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="testi-controls">
-      <button class="testi-btn" id="testiPrev" aria-label="Previous">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <div class="testi-dots" id="testiDots"></div>
-      <button class="testi-btn" id="testiNext" aria-label="Next">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <div style="margin-top:24px;text-align:center;">
-    <a class="btn-ghost" href="https://www.google.com/maps/place/Rains+Martial+Arts/@36.1792723,-85.4985994,877m/data=!3m1!1e3!4m8!3m7!1s0x88671936f97d9145:0xd39c05c8092f1df7!8m2!3d36.1792723!4d-85.4960245!9m1!1b1!16s%2Fg%2F11mslp9gz0?entry=ttu&g_ep=EgoyMDI2MDMxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Read Google Reviews</a>
+<!-- REVIEW -->
+<section class="h-sec h-review">
+  <div class="h-wrap">
+    <div class="h-stars" aria-label="5 stars">★★★★★</div>
+    <p class="h-quote">&ldquo;Beginner friendly while also making it intense and entertaining.&rdquo;</p>
+    <p class="h-who">Jake, Adult Kickboxing &middot; 5.0 on Google</p>
+    <a class="h-link" href="about.html#reviews">Read more reviews</a>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- FAQ -->
-<section class="section" id="faq">
-  <div class="section-head reveal">
-    <span class="kicker">FAQ</span>
-    <h2>Common Questions</h2>
-    <p class="section-sub">Most people ask us the same handful of things before their first class. Here are the answers.</p>
-  </div>
-
-  <div class="faq-list reveal" data-d="1">
-
-    <details class="faq-item">
-      <summary>Do I need any experience to start?</summary>
-      <div class="faq-answer">None at all. Most of our students walked in with zero experience. Every class is built so a complete beginner can follow along on day one, and nobody expects you to know anything when you start.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>How do the 3 free classes work?</summary>
-      <div class="faq-answer">Your first 3 classes are completely free with no commitment and nothing to sign. Book a free trial, come in, and try it out. If it is not for you, that is fine, there is no pressure to join.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>What should I wear and do I need gear?</summary>
-      <div class="faq-answer">For your free trial, just wear comfortable workout clothes you can move in. No gear needed to start. If you decide to join, we will point you to the right gloves or uniform for your program.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>What happens on my first visit?</summary>
-      <div class="faq-answer">We are upstairs from Irrationale at 1227 N Washington Ave, Suite 201, with parking out front. Come a few minutes early, introduce yourself to William or Charles, and jump in. Prefer to watch your first one from the side? That is completely fine, no pressure.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>What ages do you teach?</summary>
-      <div class="faq-answer">We teach ages 4 and up. Young Warriors is built for ages 4 to 7, kids programs run from age 7, and adults have kickboxing and Muay Thai. Karate on Tuesdays and Thursdays is one class for ages 8 and up, so parents and kids can train together.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>Is there a long contract?</summary>
-      <div class="faq-answer">No long lock-in. Memberships run on a simple 3 month agreement with no hidden fees. You try your first 3 classes free before you sign anything.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>How much does it cost?</summary>
-      <div class="faq-answer">Membership is $100/month for unlimited classes in your program. Same price for every student, kids and adults alike. No hidden fees.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>Is martial arts safe for my child?</summary>
-      <div class="faq-answer">Yes. Classes are coached directly by William and Charles, who scale intensity to age and level. Kids learn control and discipline alongside technique, in a supervised, supportive room.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>Where are you located?</summary>
-      <div class="faq-answer">1227 N Washington Ave, Suite 201, Cookeville, TN 38501. Upstairs from Irrationale!</div>
-    </details>
-
-  </div>
-</section>
-
-<!-- CTA BANNER -->
-<div class="cta-banner-wrap">
-  <div class="cta-banner-inner reveal">
-    <h2>Ready to Start?</h2>
-    <p>Try your first 3 classes free. No commitment, no gear needed.</p>
-    <button class="btn-primary" type="button" data-open-trial>Start Your Free Trial</button>
-    <a class="cta-text-link" href="sms:+19316449963">or text us at (931) 644-9963</a>
-  </div>
-</div>
-
-<!-- CONTACT -->
-<section class="section" id="contact">
-  <div class="section-head reveal">
-    <span class="kicker">Contact</span>
-    <h2>Come Visit Us</h2>
-  </div>
-  <div class="contact-info">
-    <a class="contact-item" href="tel:9316449963">
-      <div class="ci-icon">📞</div>
-      <div><span class="ci-label">Phone</span><span class="ci-value">(931) 644-9963</span></div>
-    </a>
-    <a class="contact-item" href="mailto:rainsmartial@gmail.com">
-      <div class="ci-icon">✉️</div>
-      <div><span class="ci-label">Email</span><span class="ci-value">rainsmartial@gmail.com</span></div>
-    </a>
-    <div class="contact-item">
-      <div class="ci-icon">📍</div>
-      <div><span class="ci-label">Address</span><span class="ci-value">1227 N Washington Ave, Suite 201<br>Cookeville, TN 38501</span></div>
+<!-- VISIT -->
+<section class="h-sec">
+  <div class="h-wrap h-feature flip h-visit">
+    <img src="images/home/studio.webp" alt="Front doors of Rains Martial Arts" loading="lazy" />
+    <div>
+      <h2>Come train with us</h2>
+      <p class="h-sub">1227 N Washington Ave, Suite 201, Cookeville. Upstairs from Irrationale.</p>
+      <div class="h-lines">
+        <a class="h-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=1227+N+Washington+Ave+Suite+201+Cookeville+TN+38501" target="_blank" rel="noopener">Get directions</a>
+        <a class="h-link" href="sms:+19316449963">Text us at (931) 644-9963</a>
+        <a class="h-link" href="schedule.html">See the schedule</a>
+        <a class="h-link" href="about.html#faq">Read the FAQ</a>
+      </div>
     </div>
   </div>
-  <div class="map-wrap">
-    <iframe src="https://www.google.com/maps?q=1227%20N%20Washington%20Ave%2C%20Cookeville%2C%20TN&output=embed" width="100%" height="260" style="border:0;display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Rains Martial Arts location"></iframe>
-  </div>
-  <div class="social-row">
-    <a class="social-link" href="https://www.facebook.com/profile.php?id=61583813382121" target="_blank" rel="noopener" aria-label="Facebook">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2V12h2.3l-.4 3h-1.9v7A10 10 0 0 0 22 12z"/></svg>
-    </a>
-    <a class="social-link" href="https://www.instagram.com/rainsmartialarts/" target="_blank" rel="noopener" aria-label="Instagram">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3h10zm-5 3.5A4.5 4.5 0 1 0 16.5 12 4.5 4.5 0 0 0 12 7.5zm0 7.3A2.8 2.8 0 1 1 14.8 12 2.8 2.8 0 0 1 12 14.8zm4.8-8.9a1.1 1.1 0 1 1-1.1-1.1 1.1 1.1 0 0 1 1.1 1.1z"/></svg>
-    </a>
-    <a class="social-link" href="https://www.tiktok.com/@rainsmartialart" target="_blank" rel="noopener" aria-label="TikTok">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.7 2h3.2c.2 1.6 1.4 3 3 3.4v3.2c-1.3-.1-2.6-.5-3.7-1.2v7.4a6 6 0 1 1-6-6c.4 0 .8 0 1.2.1v3.3a2.7 2.7 0 1 0 2.7 2.7V2z"/></svg>
-    </a>
-  </div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
-<footer class="site-footer">
-  <img src="images/REDBLACKTXTLOGO.png" alt="Rains Martial Arts" class="footer-logo" />
-  <div class="footer-links">
-    <a class="footer-link" href="#classes">Classes</a>
-    <a class="footer-link" href="#schedule">Schedule</a>
-    <a class="footer-link" href="#coaches">Coaches</a>
-    <a class="footer-link" href="#pricing">Memberships</a>
-    <a class="footer-link" href="#faq">FAQ</a>
-    <a class="footer-link" href="#contact">Contact</a>
-    <a class="footer-link" href="mailto:rainsmartial@gmail.com">Email</a>
-    <a class="footer-link" href="Parents-Guide-RMA.pdf" target="_blank" rel="noopener">Parent's Guide</a>
+<footer class="h-footer">
+  <div class="h-wrap">
+    <div class="h-big" aria-hidden="true">Rains<br>Martial Arts</div>
+    <div class="h-footer-links">
+      <a href="tel:9316449963">(931) 644-9963</a>
+      <a href="mailto:rainsmartial@gmail.com">rainsmartial@gmail.com</a>
+      <a href="https://www.instagram.com/rainsmartialarts/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61583813382121" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@rainsmartialart" target="_blank" rel="noopener">TikTok</a>
+      <a href="Parents-Guide-RMA.pdf" target="_blank" rel="noopener">Parent's guide</a>
+    </div>
+    <p>&copy; <span id="footerYear"></span> Rains Martial Arts. 1227 N Washington Ave, Suite 201, Cookeville, TN 38501.</p>
   </div>
-  <p class="footer-text">&copy; <span id="footerYear"></span> Rains Martial Arts &bull; 1227 N Washington Ave, Cookeville, TN &bull; (931) 644-9963</p>
 </footer>
 
-<!-- STICKY BAR -->
-<div class="sticky-bar" id="stickyBar">
-  <button class="sticky-btn" type="button" data-open-trial>Book Your Free Trial</button>
+<!-- STICKY BOOKING BAR -->
+<div class="h-sticky hidden" id="stickyBar">
+  <button class="h-btn" type="button" data-open-trial>Book a free trial</button>
 </div>
 
 <!-- TRIAL FORM BOTTOM SHEET -->
@@ -753,30 +346,17 @@
   var yr = $('footerYear');
   if (yr) yr.textContent = new Date().getFullYear();
 
-  var header = $('siteHeader');
-  window.addEventListener('scroll', function () {
-    header.classList.toggle('scrolled', window.scrollY > 20);
-  }, { passive: true });
-
-  var stickyBar = $('stickyBar');
-  var heroEl = qs('.hero');
-  if (heroEl) {
+  // The booking bar shows once the hero is out of view
+  var stickyBar = $('stickyBar'), heroEl = qs('.h-hero');
+  if (heroEl && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (e) {
       stickyBar.classList.toggle('hidden', e[0].isIntersecting);
-    }, { threshold: 0.1 }).observe(heroEl);
+    }, { rootMargin: '-60px 0px 0px 0px', threshold: 0 }).observe(heroEl);
   }
-
-  var slides = qsa('.hero-slide'), si = 0;
-  function nextSlide() {
-    slides[si].classList.remove('active');
-    si = (si + 1) % slides.length;
-    slides[si].classList.add('active');
-  }
-  if (slides.length > 1) setInterval(nextSlide, 5500);
 
   var navToggle = $('navToggle'), navDrawer = $('navDrawer'), navBackdrop = $('navBackdrop'), navClose = $('navClose');
-  function openNav() { navDrawer.classList.add('open'); navBackdrop.classList.add('open'); navToggle.classList.add('open'); navDrawer.setAttribute('aria-hidden','false'); navToggle.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
-  function closeNav() { navDrawer.classList.remove('open'); navBackdrop.classList.remove('open'); navToggle.classList.remove('open'); navDrawer.setAttribute('aria-hidden','true'); navToggle.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+  function openNav() { navDrawer.classList.add('open'); navBackdrop.classList.add('open'); navDrawer.setAttribute('aria-hidden','false'); navToggle.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+  function closeNav() { navDrawer.classList.remove('open'); navBackdrop.classList.remove('open'); navDrawer.setAttribute('aria-hidden','true'); navToggle.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
   navToggle.addEventListener('click', openNav);
   navClose.addEventListener('click', closeNav);
   navBackdrop.addEventListener('click', closeNav);
@@ -855,30 +435,13 @@
 
   var fclassEl=$('fclass');
   if(fclassEl) fclassEl.addEventListener('change',function(){ populateTimes(fclassEl.value); });
-
-  qsa('.sched-day-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var day=btn.closest('.sched-day'), isOpen=day.classList.contains('open');
-      day.classList.toggle('open',!isOpen); btn.setAttribute('aria-expanded',String(!isOpen));
-    });
-  });
-
-  var track=$('testiTrack'),prevBtn=$('testiPrev'),nextBtn=$('testiNext'),dotsEl=$('testiDots');
-  var tSlides=qsa('.testi-slide',track), cur=0, total=tSlides.length;
-  if(dotsEl){ tSlides.forEach(function(_,i){ var d=document.createElement('button'); d.className='testi-dot'+(i===0?' active':''); d.setAttribute('aria-label','Testimonial '+(i+1)); d.addEventListener('click',function(){ goTo(i); }); dotsEl.appendChild(d); }); }
-  function goTo(idx){ cur=(idx+total)%total; track.style.transform='translateX(-'+(cur*100)+'%)'; qsa('.testi-dot',dotsEl).forEach(function(d,i){ d.classList.toggle('active',i===cur); }); }
-  if(prevBtn) prevBtn.addEventListener('click',function(){ goTo(cur-1); });
-  if(nextBtn) nextBtn.addEventListener('click',function(){ goTo(cur+1); });
-  var swipeX=null;
-  if(track){ track.addEventListener('touchstart',function(e){ swipeX=e.touches[0].clientX; },{passive:true}); track.addEventListener('touchend',function(e){ if(swipeX===null)return; var dx=e.changedTouches[0].clientX-swipeX; if(Math.abs(dx)>40)goTo(dx<0?cur+1:cur-1); swipeX=null; },{passive:true}); }
-
-  function animateCounter(el){ var target=+el.dataset.count,start=performance.now(),dur=1800; function tick(now){ var p=Math.min((now-start)/dur,1),ease=1-Math.pow(1-p,3); el.textContent=Math.round(ease*target); if(p<1)requestAnimationFrame(tick); } requestAnimationFrame(tick); }
-  var cObs=new IntersectionObserver(function(e){ e.forEach(function(en){ if(en.isIntersecting){ animateCounter(en.target); cObs.unobserve(en.target); } }); },{threshold:0.5});
-  qsa('[data-count]').forEach(function(el){ cObs.observe(el); });
-
-  var rObs=new IntersectionObserver(function(e){ e.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('visible'); rObs.unobserve(en.target); } }); },{threshold:0.12});
-  qsa('.reveal').forEach(function(el){ rObs.observe(el); });
   RMAClosures.onUpdate(function(){var t=$('ftime'),v=t.value;if(!fclassEl.value)return;fclassEl.dispatchEvent(new Event('change'));t.value=v;if(t.selectedIndex<0)t.selectedIndex=0;});
+
+  // Links like about.html "Book a free trial" land here with #trial
+  if (location.hash === '#trial') {
+    history.replaceState(null, '', location.pathname + location.search);
+    openSheet(null, null);
+  }
 })();
 </script>
 </body>
