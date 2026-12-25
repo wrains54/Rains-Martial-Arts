@@ -34,7 +34,7 @@ The website of Rains Martial Arts, a martial arts studio. It explains the progra
 - Trial forms skip closed days through `closures.js`: holidays, plus Putnam County Schools weather closings.
 - Membership is $100 a month, one price for every student, on a 3 month agreement. The first 3 classes are free before signing anything.
 - The January special (first month $50) removes itself on February 1, 2027.
-- Open: the home page describes membership both as "unlimited classes" and as unlimited classes "in your enrolled program". Confirm which is right before reusing either line.
+- One membership covers unlimited group classes in every program (confirmed by William, December 2026). Private lessons are arranged separately.
 
 ## Brand Commitments
 
