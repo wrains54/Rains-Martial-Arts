@@ -315,12 +315,6 @@ h1, h2, h3 {
 .p-title { max-width: 1240px; margin: 0 auto; padding: 44px 18px 0; }
 .p-title h1 { font-size: clamp(3rem, 14vw, 5.6rem); }
 
-/* ---------- Privacy page ---------- */
-.l-text { max-width: 1240px; }
-.l-text > * { max-width: 66ch; }
-.l-text h2 { font-size: 1.7rem; margin-top: 36px; }
-.l-text p { margin-top: 10px; color: var(--ink-2); }
-
 /* ---------- Schedule: the timetable on the wall ---------- */
 .t-week { display: grid; gap: 28px; margin-top: 34px; }
 .t-day { background: var(--card); border: 2px solid var(--ink); }
@@ -428,8 +422,6 @@ h1, h2, h3 {
 .f-fail { margin-top: 18px; padding: 14px; border: 2px solid #a91c24; font-weight: 600; }
 .f-fail a { text-decoration: underline; }
 .sheet form .h-btn { width: calc(100% - 5px); margin-top: 24px; }
-.f-legal { margin-top: 16px; font-size: 0.9rem; color: var(--ink-2); }
-.f-legal a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .h-btn[disabled] { opacity: 0.65; cursor: progress; transform: none; }
 @media (min-width: 640px) {
   .sheet-panel { left: 50%; right: auto; bottom: auto; top: 50%; width: 560px; max-height: 90dvh; border: 3px solid var(--ink); box-shadow: 12px 12px 0 var(--red); padding: 28px 32px 34px; opacity: 0; transform: translate(-50%, -46%); transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s; }

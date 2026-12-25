@@ -186,7 +186,6 @@
     if (el.type === 'tel' && v.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '').length !== 10) return 'Please enter a 10 digit phone number.';
     if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Please check the email, like you@example.com.';
     if (el.id === 'fchildage' && v && (+v < 4 || +v > 17)) return 'Classes start at age 4. For 18 and up, choose "Me".';
-    if (el.id === 'fage' && v && +v < 13) return 'Ask a parent to fill this out.';
     if (el.type === 'number' && !el.checkValidity()) return 'Please enter an age in whole years.';
     return '';
   }
