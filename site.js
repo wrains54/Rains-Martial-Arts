@@ -56,6 +56,15 @@
     each('#navDrawer li a', function (a) { a.addEventListener('click', function () { hide(true); }); });
   }
 
+  /* ---- Home buttons: if they came from the home page, go back to the same spot on it ---- */
+  each('[data-back]', function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || location.hash || history.length < 2 || !document.referrer) return;
+      var from = new URL(document.referrer);
+      if (from.origin === location.origin && /\/(index\.html|home\.html)?$/.test(from.pathname)) { e.preventDefault(); history.back(); }
+    });
+  });
+
   /* ---- Hero video ---- */
   var video = $('heroVideo'), pause = $('heroPause');
   if (video && pause) {
@@ -77,7 +86,7 @@
 
   /* ---- Booking bar on phones: shows once the hero is gone ---- */
   var bar = $('stickyBar'), hero = document.querySelector('[data-hero]');
-  if (bar && hero && 'IntersectionObserver' in window) {
+  if (bar && hero && !bar.hasAttribute('data-always') && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (e) {
       var hidden = e[0].isIntersecting;
       bar.classList.toggle('hidden', hidden); bar.inert = hidden;

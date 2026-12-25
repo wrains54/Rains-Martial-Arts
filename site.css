@@ -262,14 +262,19 @@ h1, h2, h3 {
   transition: transform 0.3s ease;
 }
 .h-sticky.hidden { transform: translateY(115%); }
-.h-sticky .h-btn { width: 100%; box-shadow: none; }
+.h-sticky { display: flex; gap: 10px; }
+.h-sticky .h-btn { flex: 1; min-width: 0; box-shadow: none; }
+.h-sticky .h-home + .h-btn { padding-left: 10px; padding-right: 10px; }
 @media (min-width: 900px) { .h-sticky { display: none; } }
 
 
 /* ---------- Class pages ---------- */
 .p-hero { padding: 26px 18px 44px; max-width: 1240px; margin: 0 auto; }
-.p-back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink-2); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--rule); }
-.p-back:hover { color: var(--red); }
+.p-back, .h-home { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px 0 14px; background: var(--card); border: 2px solid var(--ink); font-family: var(--display); font-size: 1.08rem; line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; }
+.p-back { justify-self: start; align-self: flex-start; margin-bottom: 14px; }
+.p-back:hover, .h-home:hover { background: var(--ink); color: var(--paper); }
+.p-back svg, .h-home svg { width: 20px; height: 20px; flex: none; }
+.h-home { flex: none; }
 .p-hero-grid { display: grid; gap: 30px; align-items: center; margin-top: 8px; }
 .p-hero h1 { font-size: clamp(3rem, 14vw, 5.6rem); }
 .p-hero .h-lede { max-width: 42ch; }
