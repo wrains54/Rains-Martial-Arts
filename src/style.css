@@ -142,7 +142,10 @@ body.white{background:#fff}
 /* black belts: name embroidered on a taller belt */
 .tile .belt.sewn,#grid .tile .belt.sewn{height:26px}#grid .tile.bb,.tile.bb{padding-bottom:32px}#grid .tile.bb .em{font-size:calc(var(--em)*1.15)}
 #grid.large .tile .belt.sewn{height:32px}#grid.large .tile.bb{padding-bottom:38px}
-.sewn svg{position:absolute;inset:0;width:100%;height:100%}.sewn text{font:700 13px Barlow,sans-serif;letter-spacing:.07em;stroke-width:.3;paint-order:stroke}
+.sw{position:absolute;inset:0;display:flex;justify-content:flex-end;font-weight:inherit}
+.sewn svg{flex:1 1 0;min-width:0;height:100%}
+.degs{flex:none;display:flex;gap:var(--dg,4px);height:100%;padding:0 13px 0 5px}.belt .degs s{position:static;flex:none;width:var(--dw,6px);height:100%;background:repeating-linear-gradient(45deg,var(--t) 0 1.6px,var(--t2) 1.6px 2.4px)}
+.degs.many{--dw:3px;--dg:3px}#grid.small .degs{--dw:4px;--dg:3px;padding-right:7px}#grid.small .degs.many,.st .degs.many,.tl .degs.many{--dw:2px;--dg:2px}#grid.large .degs:not(.many){--dw:8px;--dg:5px}#done .degs{--dw:9px;--dg:6px}.tl .degs{--dw:4px;--dg:2px;padding:0 5px 0 0}.sewn text{font:700 13px Barlow,sans-serif;letter-spacing:.07em;stroke-width:.3;paint-order:stroke}
 .ths{display:grid;grid-template-columns:repeat(10,1fr);gap:9px}.ths button{aspect-ratio:1;border-radius:50%}.ths button[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:560px){.ths{grid-template-columns:repeat(5,1fr)}}
 
@@ -153,3 +156,4 @@ body.white{background:#fff}
 body.noticker header{padding-top:calc(12px + var(--drop,0px))}body.noticker .gear:not(.light){top:calc(17px + var(--drop,0px))}
 
 .gapr{display:flex;gap:10px;align-items:center;max-width:520px;padding:10px 0;border-bottom:1px solid var(--line)}.gapr span{flex:1;font-size:17px;font-weight:600}.gapr small{display:block;color:var(--mute);font-size:15px;font-weight:500;margin-top:2px}.gapr .btn{min-width:92px}
+@media(max-width:700px){#grid .degs{--dw:3px;--dg:2px;padding:0 6px 0 3px}#grid .degs.many{--dw:2px;--dg:1px}}
