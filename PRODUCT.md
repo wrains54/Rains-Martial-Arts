@@ -33,7 +33,7 @@ The website of Rains Martial Arts, a martial arts studio. It explains the progra
 - Trial forms ask for the booker's age, and for the child's name and age when booking for a child.
 - Trial forms skip closed days through `closures.js`: holidays, plus Putnam County Schools weather closings.
 - Membership is $100 a month, one price for every student, on a 3 month agreement. The first 3 classes are free before signing anything.
-- The January special (first month $50) was taken off the site on December 26, 2026 because it isn't ready. William likes how it looked and may bring it back: the strip on every page, the home page pop-up and the $50 box by pricing are all in commit 976f53c. Do not put it back until he says so, and update the dates when you do.
+- The January special (first month $50) removes itself on February 1, 2027.
 - One membership covers unlimited group classes in every program, Fight Night included. Private lessons are not included (confirmed by William, December 2026).
 - Fight Night is $10 to drop in for non-members (confirmed by William, December 2026).
 

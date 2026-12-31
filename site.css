@@ -217,7 +217,6 @@ h1, h2, h3 {
 .h-special em { font-style: normal; font-weight: 700; margin-top: 18px; text-decoration: underline; text-underline-offset: 6px; }
 @media (min-width: 900px) {
   .h-plans { grid-template-columns: 1.4fr 1fr; }
-  .h-plan:only-child { grid-column: 1 / -1; }
   .h-plan, .h-special { padding: 44px 40px; }
 }
 
